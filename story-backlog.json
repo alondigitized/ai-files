@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "description": "Ranked backlog for the daily story runner. 'pending' = eligible for next run. 'in_progress' = currently being drafted. 'published' = committed to main. 'rejected' = failed source-critic or gates (will not be retried without manual intervention). Scores: 0-10 on importance/rigor/reportability/readerValue/fitWithArchive; composite is the weighted average (all equal weight). freshnessScore decays over time and is recomputed each run.",
   "gates": {
     "minCompositeScore": 7.5,
@@ -3206,9 +3206,71 @@
       "startedAt": "2026-11-28T02:16:51-08:00",
       "publishedAt": "2026-11-28T03:11:06-08:00",
       "prUrl": "https://github.com/alondigitized/ai-files/pull/115"
+    },
+    {
+      "slug": "google-workspace-agent-mcp",
+      "status": "pending",
+      "priority": 1,
+      "side": "dark",
+      "workingTitle": "Is or Is Driven By",
+      "thesis": "On 24 Nov 2026 Google published the Workspace AI Tools Addendum to the Google APIs Terms of Service (last modified 24 Nov) and made eight Workspace MCP servers and the Workspace CLI generally available. Clause 1: a GWS Access Tool 'must use a Google MCP where the GWS Access Tool is or is driven by an AI Agent, an AI Harness or an AI model or service employing an AI model', and 'You may not obfuscate or otherwise allow any GWS Access Tool to avoid classification'. Technical enforcement begins 1 Feb 2027: agents calling REST directly are held to Standard Tier quotas regardless of tier; billing begins 1 Apr 2027. Data rules: process only 'to fulfill active, user-authorized tasks'; no storing 'Google Technical Information' (defined to include vector embeddings, memory indexes, user profiles, organizational graphs, and stated to 'not include any user data') for more than 30 days; delete on disconnect; Google may restrict access or suspend. Google's rationale (Cloud blog, Chandu Thota and Brad Calder): 'Traditional REST APIs were built for human-paced apps where a valid OAuth token implied user intent ... a valid token is no longer enough.' The classification begins with a developer-ticked OAuth setting, 'Use this client for an AI-powered agent' (is_agentic); MCP servers reject clients without it. Thesis candidate: for twenty years a token meant a person had said yes; Google's new contract says that is no longer true once a machine holds it, and draws a legal line around software by whether an AI drives it, a line that starts with a checkbox the builder ticks. Must carry: Google's safety rationale in its own words (human confirmation before send, DLP, audit); enforcement not yet in effect; do NOT repeat Techstackups' claim that the Gmail MCP 'can't send email' - Google's current tool reference lists send_message/reply/forward as GA on /mcp/v1 with confirmation.",
+      "whyNow": "Addendum, GA and Workspace Updates post all dated 24 Nov 2026 (6 days). Enforcement date 1 Feb 2027. Overlap scan main + 104 daily/* branches for mcp server/gmail/workspace/oauth agent: zero story hits. Distinct from llms-txt-agent-supply-chain (agent install instructions) and agent-incident stories: this is the platform drawing a contractual boundary around agents. Dark Vol VII fit: what we handed our agents (our inboxes, our tokens) and the platform deciding what that consent now means.",
+      "sources": [
+        {
+          "url": "https://workspace.google.com/terms/ai-tools/",
+          "date": "2026-11-24",
+          "type": "primary"
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise",
+          "date": "2026-11-24",
+          "type": "primary"
+        },
+        {
+          "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+          "date": "2026-11-24",
+          "type": "primary"
+        },
+        {
+          "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+          "date": "2026-11",
+          "type": "primary"
+        },
+        {
+          "url": "https://developers.google.com/workspace/guides/mcp-server-tools",
+          "date": "2026-11",
+          "type": "primary"
+        },
+        {
+          "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+          "date": "2026-11",
+          "type": "primary"
+        },
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/guides/quotas",
+          "date": "2026-11",
+          "type": "primary"
+        },
+        {
+          "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
+          "date": "2026-11-26",
+          "type": "secondary"
+        }
+      ],
+      "scores": {
+        "importance": 7.5,
+        "rigor": 9,
+        "reportability": 7,
+        "readerValue": 8.5,
+        "fitWithArchive": 7.5
+      },
+      "compositeScore": 7.6,
+      "freshnessScore": 10,
+      "addedAt": "2026-11-30",
+      "notes": "Conservatively scored: a policy/terms story, not an incident - no victim, enforcement not yet live; drama must come from the definitional problem (what counts as 'driven by' AI) and the meaning of consent, not invented harm. Secondary (Techstackups, 26 Nov) contains at least one claim contradicted by Google's current docs (Gmail MCP send tools) - use only for leads, verify everything against Google primaries. Anti-detection claims ('Google has not said how it will detect') must be phrased as what the published documents do not describe."
     }
   ],
-  "lastRefreshed": "2026-11-29",
+  "lastRefreshed": "2026-11-30",
   "sweepLog": [
     {
       "date": "2026-09-08",
@@ -3575,6 +3637,12 @@
       "query": "AI incident OR lawsuit OR breakthrough November 28 2026 (+ one re-query on chatbot lawsuit/investigation axis; + one targeted query and primary reads on the Talkie FUTURE HOOK)",
       "itemsAdded": 1,
       "note": "Backlog entered with ZERO pending items (like-company-gemini published PR #115). First query returned only digests (marketingprofs 6/13 Nov, thisweekinnlp, Neuron 18 Nov, aiweekly 14 Nov). Re-query surfaced: Apple removed MiniMax's Talkie after TBIJ/ABC investigation (27 Nov); Oregon + Virginia AG suits vs xAI over Grok sexual imagery (23 Nov; follow-up of published grok-deepfake-crisis thread, not added); Oregon v OpenAI (17 Nov; overlaps state-ags-openai-template / california-openai-cyber-suit, not added). ADDED talkie-app-store-rating (7.8, dark) after reading both TBIJ stories in full. Overlap scan main + 103 daily/* branches: zero talkie/minimax story hits. FUTURE HOOKS: eSafety Talkie investigation outcome; Reuters 26 Nov MiniMax data-access report (overlaps dragos-prompt-canaries thread); Oregon/Virginia v xAI if a ruling issues. OUTCOME: talkie-app-store-rating drafted as 'Rated 18+' (dark Vol VII Ch 38; collides with #113/#114/#115 Ch 38, renumber on merge), PR #116. Source critic GO-WITH-CAVEATS; copy edit PASS; fact-check PASS but runner read caught NYE found-vs-sent, 'three thresholds', 'Apple told TBIJ', unsourced 'Pte. Ltd.', Australian bill 'ban' + secondary A$109.2m, conflicting Character.AI bankruptcy dates, unsourced 'months' in whatIf - all fixed and re-checked against primaries. Scout also produced an unsourced 'App Store 17+' claim (excluded). A11y FAILED first on accent #e11d48 contrast; changed to #f05470, re-audit PASS. Card via Klein foreground (66 s)."
+    },
+    {
+      "date": "2026-11-30",
+      "query": "AI incident OR lawsuit OR breakthrough November 29 2026 (+ aiweekly.co 27 Nov edition read; 28/29 Nov editions and Neuron 25/27 Nov 404; + targeted checks on Epic/MyChart, Accenture DoD agent, Mitel MiCollab)",
+      "itemsAdded": 1,
+      "note": "Backlog entered with ZERO pending items (talkie-app-store-rating published PR #116). First query returned only older items (freeze suit 12 Nov, Hugging Face suit, Benesch Nov newsletter). aiweekly 27 Nov edition led to: Accenture APEX Labs MiCollab pre-patch exploitation with timing evidence of AI-assisted tooling (accenture.github.io/cyber-intelligence/micollab-exploitation/, primary, strong) - NOT added: ~7.3 on archive fit, the 6th AI-assisted-intrusion story (divd-zammad-agent-breach, taiwan-autonomous-agent-attack, gtig-exploit-agent, gtig-ai-zero-day, anthropic-ai-cyber-espionage); FUTURE HOOK if attribution firms up or a distinct angle (sampled-telemetry forensics of AI use) is needed. Google Workspace AI Tools Addendum (24 Nov) ADDED as google-workspace-agent-mcp (7.6, dark) after reading the addendum, Cloud blog, Workspace Updates post, quota-tier, MCP tools and configure pages in full. Techstackups secondary's headline claim (Gmail MCP can't send) contradicted by Google's current MCP tool reference - excluded. Not added: Epic/MyChart Mythos development pause (early Oct, no fresh hook, primaries paywalled NYT/Modern Healthcare); Accenture employee's AI agent in DoD CUI system (Wired 29 Oct, single anonymous source); SAP 10k AI-restructuring cuts (Bloomberg, labor not AI incident). Overlap scan main + 104 daily/* branches: zero mcp/gmail/workspace hits."
     }
   ]
 }
