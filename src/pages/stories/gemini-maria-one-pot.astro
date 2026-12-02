@@ -1,0 +1,681 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'gemini-maria-one-pot')!;
+---
+
+<style is:global>
+.phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+.gemini-maria-one-pot-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+/* === Reenactment 1: The Campaign Pipeline === */
+.gm-pipeline {
+  margin: 2.5rem 0;
+}
+.gm-pipe-phase {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--story);
+  padding: 0.75rem 0 0.3rem;
+  margin-top: 0.5rem;
+}
+.gm-pipe-phase:first-child {
+  margin-top: 0;
+}
+.gm-pipe-row {
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 2px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+.gm-pipe-step {
+  background: var(--surface);
+  border-left: 3px solid var(--story);
+}
+.gm-pipe-gate {
+  background: color-mix(in srgb, var(--muted) 10%, var(--surface));
+  border-left: 3px dashed var(--muted);
+  font-style: italic;
+}
+.gm-pipe-actor {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-right: 0.5rem;
+  background: color-mix(in srgb, var(--story) 12%, transparent);
+  color: var(--story);
+  vertical-align: baseline;
+}
+.gm-pipe-gate .gm-pipe-actor {
+  background: color-mix(in srgb, var(--muted) 15%, transparent);
+  color: var(--muted);
+}
+.gm-pipe-footer {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+/* === Reenactment 2: The Plate === */
+.gm-plate-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin: 2.5rem 0;
+}
+.gm-plate-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+}
+.gm-plate-header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+.gm-plate-num {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.gm-plate-num-pass {
+  color: var(--story);
+}
+.gm-plate-num-fail {
+  color: #9b2c20;
+}
+.gm-plate-bar {
+  height: 10px;
+  background: var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+.gm-plate-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--story);
+}
+.gm-plate-label {
+  font-size: 0.78rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+.gm-plate-status {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 10px;
+  border-radius: 3px;
+}
+.gm-status-pass {
+  background: color-mix(in srgb, var(--green) 15%, transparent);
+  color: var(--green);
+}
+.gm-status-fail {
+  background: rgba(155, 44, 32, 0.12);
+  color: #9b2c20;
+}
+.gm-plate-footer {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.25rem;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .gm-plate-wrap { grid-template-columns: 1fr; }
+}
+
+/* === Reenactment 3: The Diagnostic === */
+.gm-diag-wrap {
+  margin: 2.5rem 0;
+}
+.gm-diag-terminal {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+}
+.gm-diag-pass {
+  color: var(--green);
+  font-weight: 700;
+}
+.gm-diag-fail {
+  color: #9b2c20;
+  font-weight: 700;
+}
+.gm-diag-anomaly {
+  color: #9b2c20;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.gm-diag-note {
+  color: var(--story);
+  font-weight: 700;
+}
+.gm-diag-footer {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
+/* Darker text variants for small badge labels on light-theme tinted backgrounds
+   (WCAG 2.2 AA 1.4.3). --story #1a6b5a on its 12% tint over --surface measures
+   4.32:1; #14574a lifts it to 5.72:1. --green on its 15% tint is 4.09:1;
+   #175a30 lifts it to 5.25:1. Gate badges use --text (10.36:1). Decorative use
+   (borders, bars, canvas) keeps --story unchanged. */
+:root[data-theme="light"] .gm-pipe-actor { color: #14574a; }
+:root[data-theme="light"] .gm-pipe-gate .gm-pipe-actor { color: var(--text); }
+:root[data-theme="light"] .gm-status-pass { color: #175a30; }
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+
+    <section class="section" id="context">
+      <h2><span class="num">01 — Context</span>The Sprint</h2>
+
+      <p>On a robotic screening plate of 384 tiny reaction wells, the first step of an AI-proposed reaction worked in 65.3 percent of them. The second step — the one that would make the new molecule — produced the target product in none.</p>
+      <p>The plate was part of a 31-day near-autonomous chemistry sprint that Molecule.one and the Google DeepMind Science team announced on November 30, 2026. The companies reported that Google's Gemini 4 Argon, running in Google Antigravity and paired with Maria, Molecule.one's robotic high-throughput experimentation (HTE) platform, had "near-autonomously invented and confirmed a novel and economically valuable chemical process" — designated G-M1-001-RA. According to TechCrunch, the project started on October 2.</p>
+      <p>The workflow was not a closed loop. The blog describes it as "a human-steered iterative workflow across two distinct AI layers gated by expert chemists." Gemini 4 Argon, using ten human-designed meta-strategies, generated high-level research projects. Molecule.one's Maria served as the HTE automation laboratory and agentic software layer — translating proposals into experimental plans in 30 minutes, executing robotic reactions in parallel, and measuring yields by liquid chromatography–mass spectrometry (LC-MS), an instrument that separates a reaction mixture and identifies what is in it by molecular mass. Human chemists gated every transition: filtering three of ten candidate proposals for novelty, literature accuracy, and laboratory safety; co-designing experimental cycles; and reviewing reagents for toxicity and reactivity. The API was not exposed publicly. Agents had no unsupervised control of the laboratory.</p>
+      <p>The target was a carbon–carbon link between two ring-shaped building blocks, a motif common in drug molecules that usually takes several separate synthesis steps to make. The shortcut is skeletal editing: join the pieces through a nitrogen atom, which is easy, then cut that nitrogen out so the two carbons bond directly. Kennedy, Dherange, Berger, and Levin published a nitrogen-deletion method in Nature in 2021. Holovach et al. (2023) linked that kind of deletion to reductive amination — the routine reaction that joins an amine to an aldehyde through nitrogen — but, the blog notes, the process needed 24 hours of sonication, air-free solvent, and an expensive reagent called an anomeric amide. Guo et al. (2024) showed that DPPH (O-(diphenylphosphinyl)hydroxylamine), a commercial reagent the blog describes as air- and water-tolerant and over ten times cheaper, could cut the nitrogen out of amines that had already been made and purified. Ji et al. (2026) showed a single one-pot example with a different first reaction. The gap the blog describes: one vessel, reductive amination followed directly by DPPH nitrogen deletion.</p>
+      <p>The meta-strategies that Molecule.one designed included "developing novel one-pot transformations" as a steered interest. Within that frame, the blog states, Gemini 4 Argon "proposed bridging this gap in a true single-vessel, one-pot process" — coupling primary amines with aldehydes via reductive amination, then directly deleting the bridging nitrogen with DPPH. TechCrunch reported that the AI team "was also instructed to develop a one-pot protocol." The difference matters: the one-pot direction was embedded in human-designed meta-strategies; the specific application — combining reductive amination with DPPH nitrogen deletion — was AI-proposed. Molecule.one had run a prior collaboration with OpenAI in June 2026, designated OAI-M1-03. Over the first ten days of the new campaign, the system generated ten reaction hypotheses. Expert chemists filtered three for further development. Gemini 4 Argon designed a high-level bench protocol in methanol. Maria chose the starting materials to test and filled in the remaining experimental details.</p>
+      <div class="gm-pipeline">
+        <div class="gm-pipe-phase">Days 0–10 — Planning</div>
+        <div class="gm-pipe-row gm-pipe-step">
+          <span class="gm-pipe-actor">Gemini 4 Argon</span>
+          10 reaction hypotheses generated via meta-strategies
+        </div>
+        <div class="gm-pipe-row gm-pipe-gate">
+          <span class="gm-pipe-actor">Expert Chemists</span>
+          Filter to 3 proposals — novelty, literature accuracy, safety
+        </div>
+        <div class="gm-pipe-row gm-pipe-step">
+          <span class="gm-pipe-actor">Gemini</span>
+          Bench protocol designed (MeOH solvent)
+        </div>
+        <div class="gm-pipe-row gm-pipe-step">
+          <span class="gm-pipe-actor">Maria</span>
+          Substrate choice + remaining experimental details
+        </div>
+        <div class="gm-pipe-row gm-pipe-gate">
+          <span class="gm-pipe-actor">Expert Chemists</span>
+          Plans approved, reagents reviewed for toxicity and reactivity
+        </div>
+
+        <div class="gm-pipe-phase">Days 10–20 — Cycle 1</div>
+        <div class="gm-pipe-row gm-pipe-step">
+          <span class="gm-pipe-actor">Maria</span>
+          384-well microscale screen compiled (30 min)
+        </div>
+        <div class="gm-pipe-row gm-pipe-step">
+          <span class="gm-pipe-actor">Lab</span>
+          Step 1: 65.3% of wells pass &bull; Step 2: 0% — target product in none
+        </div>
+        <div class="gm-pipe-row gm-pipe-gate">
+          <span class="gm-pipe-actor">Expert Chemists</span>
+          Diagnose DMSO/DPPH incompatibility; expand reductants for Cycle 2
+        </div>
+        <div class="gm-pipe-row gm-pipe-step">
+          <span class="gm-pipe-actor">Bench</span>
+          MeOH-based protocol succeeds — T0, 5.2% isolated yield, NMR-verified
+        </div>
+
+        <div class="gm-pipe-phase">Days 24–31 — Cycle 2</div>
+        <div class="gm-pipe-row gm-pipe-step">
+          <span class="gm-pipe-actor">Maria + Chemists</span>
+          1,728 reactions with corrected solvents (DMA, solid DPPH on chembeads)
+        </div>
+        <div class="gm-pipe-row gm-pipe-step">
+          <span class="gm-pipe-actor">Results</span>
+          37 of 96 amine–aldehyde pairs above 10% calibrated LC-MS yield threshold
+        </div>
+
+        <div class="gm-pipe-phase">Scale-up</div>
+        <div class="gm-pipe-row gm-pipe-step">
+          <span class="gm-pipe-actor">Lab</span>
+          6 of 7 HTE hits reproduced at bench; NMR confirmation
+        </div>
+
+        <div class="gm-pipe-footer">Human gates (dashed rows) intervened at every transition. Source: Molecule.one / Google DeepMind blog, Nov 30, 2026.</div>
+      </div>
+    </section>
+
+    <div class="phantom-wrap">
+      <canvas class="gemini-maria-one-pot-canvas" aria-hidden="true"></canvas>
+    </div>
+    <p class="canvas-note"><strong>The Screen</strong> — A grid of microplate wells lights up partially as Step 1 passes. All extinguish simultaneously when Step 2 fails in every well. A diagnostic scan line sweeps across and flares each row. A sparser corrected subset relights steadily. Fade and reset.</p>
+
+    <section class="section" id="what-happened">
+      <h2><span class="num">02 — What Happened</span>Zero of 384</h2>
+
+      <p>Cycle 1 ran from day ten to day twenty. Maria's planning software compiled the 384-well microscale screen in 30 minutes — work the blog says "could easily take a day" for a human. A bench-scale version ran alongside it in vials.</p>
+      <div class="gm-plate-wrap">
+        <div class="gm-plate-panel">
+          <div class="gm-plate-header">Step 1 / Reductive Amination</div>
+          <div class="gm-plate-num gm-plate-num-pass">65.3%</div>
+          <div class="gm-plate-bar">
+            <div class="gm-plate-fill" style="width: 65.3%"></div>
+          </div>
+          <div class="gm-plate-label">Wells where the amine intermediate formed</div>
+          <div class="gm-plate-status gm-status-pass">PASS</div>
+        </div>
+        <div class="gm-plate-panel">
+          <div class="gm-plate-header">Step 2 / DPPH Nitrogen Deletion</div>
+          <div class="gm-plate-num gm-plate-num-fail">0%</div>
+          <div class="gm-plate-bar"></div>
+          <div class="gm-plate-label">Wells where the target product formed</div>
+          <div class="gm-plate-status gm-status-fail">FAIL — DPPH consumed</div>
+        </div>
+        <div class="gm-plate-footer">Cycle 1, Days 10–20. Maria platform, 384-well HTE screen. LC-MS quantification. Source: Molecule.one / Google DeepMind blog.</div>
+      </div>
+      <p>The experiment's original design had used DMSO (dimethyl sulfoxide), a common laboratory solvent, for the screen's stock solutions. Expert chemists, reading the LC-MS traces, diagnosed that the "nucleophilic DMSO stock solutions were consuming DPPH," in the blog's words — a non-productive side reaction that used up the reagent the second step depended on. The incompatibility was described in published literature (Gunasekera et al. 2024), which the blog cites. The blog's own assessment is unambiguous: "Neither humans nor Gemini-Maria picked up on that incompatibility prior to the experiment."</p>
+      <p>Separately, the blog's Safety and Limitations section reports that the team "observed hallucinations, mostly involving incorrect chemical statements regarding the contents of the cited literature." The blog does not specify which papers were mischaracterized, how many errors occurred, or whether any hallucination contributed to the solvent decision. These are two distinct disclosures in the blog: the AI made incorrect statements about cited papers, and the experiment used a solvent that consumed the reagent. The blog presents them in adjacent sentences but does not connect them causally.</p>
+      <p>Maria's LC/MS-UV diagnostic loop caught that DPPH was consumed in a non-productive reaction while the first step succeeded, the blog states, "immediately providing the necessary justification to run the corrected HTE in the second cycle." The diagnostic did not require new knowledge. It required running the experiment and reading the data.</p>
+      <div class="gm-diag-wrap">
+        <pre class="gm-diag-terminal">MARIA LC/MS-UV DIAGNOSTIC — CYCLE 1 ANALYSIS
+——————————————————————————————————————————————
+STEP 1 (reductive amination)
+  Secondary amine intermediate:  <span class="gm-diag-pass">DETECTED</span>
+  Coverage: 65.3% of 384 wells
+  Status:  <span class="gm-diag-pass">NOMINAL</span>
+
+STEP 2 (DPPH nitrogen deletion)
+  Target product:  <span class="gm-diag-fail">NOT DETECTED</span>
+  Coverage:  <span class="gm-diag-fail">0 of 384 wells</span>
+
+<span class="gm-diag-anomaly">ANOMALY</span>
+  DPPH reagent:  <span class="gm-diag-fail">CONSUMED</span> in a non-productive reaction
+
+CHEMISTS' DIAGNOSIS (from LC-MS traces)
+  Cause: DMSO stock solutions consuming DPPH
+
+<span class="gm-diag-note">BENCH PROTOCOL (MeOH solvent)</span>
+  Step 2 product:  <span class="gm-diag-pass">DETECTED</span>
+  Isolated yield: 5.2% (T0, NMR-verified)
+
+CYCLE 2: stocks switched from DMSO to DMA</pre>
+        <p class="gm-diag-footer">Illustrative reconstruction. Format is editorial — this is not a reproduction of Maria's software interface. Every value and finding shown is from the Molecule.one / Google DeepMind blog.</p>
+      </div>
+      <p>Meanwhile, Gemini 4 Argon's bench protocol — the DMSO-free one, run in methanol — worked. It gave the first isolated carbon-linked product, compound T0, at 5.2 percent isolated yield, its structure confirmed by nuclear magnetic resonance (NMR) spectroscopy. Same chemistry, different solvent, opposite outcome.</p>
+    </section>
+
+    <section class="section" id="the-fix">
+      <h2><span class="num">03 — The Fix</span>Two Cycles</h2>
+
+      <p>For the second cycle, running from days 24 to 31, expert chemists guided the correction. Stock solutions switched from DMSO to DMA (dimethylacetamide), another solvent. Solid DPPH was dosed on chembeads. The reaction was paired with mild reductants — 2-picoline-borane or NaBH3CN — across 1,728 microscale reactions pairing 12 drug-like amines with 8 aldehydes and 8 alkyl halides.</p>
+      <p>Molecule.one and Google DeepMind report that 37 of 96 amine-aldehyde pairs (38.5 percent) exceeded 10 percent calibrated LC-MS yield in the reductive amination route. Under a single best condition set, 31.2 percent of pairs exceeded the threshold. The blog does not explain why 10 percent was chosen as the cutoff; the preprint, which could not be accessed for this story, may.</p>
+      <p>During extended data analysis, Maria identified what the blog calls "novel chemical insights" — a sharp reactivity cliff favoring 4-pyridyl amines, which showed five of eight aldehyde partners above threshold, over 2-pyridyl isomers, which showed one of eight. The blog describes this pattern as discovered agentically.</p>
+      <p>Seven successful substrate pairs were scaled to concentrated single-vessel bench vials without intermediate evaporation. Six of seven HTE hits reproduced. Median yields rose from 16.1 percent to 20.5 percent, reaching up to 76.3 percent LC-MS yield and up to 20.5 percent isolated yield, confirmed by NMR. Of 52 distinct products formed at above 10 percent yield across two reaction variants (G-M1-001-RA and G-M1-001-NALK), the blog reports that 39 of 52 (75 percent) had no exact structural match in Enamine REAL or Freedom Space 5.0 — in the blog's description, two of the pharmaceutical industry's largest commercial chemical catalogs. The remaining 13 of 52 (25 percent) had exact matches. The blog describes the 31-day campaign as "approximately twice as fast" as the OAI-M1-03 collaboration with OpenAI. That comparison is loose: OpenAI's June account of the earlier project runs from a first prompt on March 4 to results on June 4, while a Molecule.one post describes it as nine weeks from high-level idea.</p>
+      <p>The yields are modest. The first isolated yield was 5.2 percent. The best was 20.5 percent. These are legitimate proof-of-concept numbers. They are not production-ready.</p>
+    </section>
+
+    <section class="section" id="caveats">
+      <h2><span class="num">04 — Caveats</span>What Remains Unverified</h2>
+
+      <p>Every scientific claim in this story originates from the two companies that produced the result. The blog is an on-record account bylined "Molecule.one and the Google DeepMind Science team," with figures and a reference list; it says full protocols and NMR data are in a companion preprint. It is not independent evidence. That ChemRxiv preprint (DOI 10.26434/chemrxiv.15012886) could not be accessed for this story and has not been read.</p>
+      <p>The preprint has not been peer reviewed. No independent chemist has publicly assessed G-M1-001-RA. No replication exists as of December 2026. TechCrunch's coverage, while adding interview quotes from Byrski and Jastrzebski, traces every technical claim to the same blog. For the underlying science, the blog and TechCrunch are effectively one source, not two.</p>
+      <p>The blog acknowledges hallucinations "mostly involving incorrect chemical statements regarding the contents of the cited literature" but does not specify which papers, which statements, or how many. The acknowledgment is genuine — many corporate announcements omit this kind of disclosure entirely. The lack of detail leaves the scope of the problem unmeasured.</p>
+      <p>The history of autonomous-lab claims includes a cautionary parallel. In November 2023, Szymanski et al. published the A-Lab in Nature — a robotic facility at Lawrence Berkeley National Laboratory that reported making 36 of 57 target inorganic materials in 17 days. Leeman et al. later published a critique in PRX Energy that reviewed the A-Lab's synthesis products and concluded that "no new materials were actually discovered," arguing that the lab's automated X-ray analysis was unreliable. Lead researcher Gerbrand Ceder disputed the critique and said his team would respond through the peer-reviewed literature. This is not an accusation that G-M1-001-RA has the same problems. It is a demonstration that autonomous-lab results require scrutiny that often arrives after publication.</p>
+      <p>The blog calls G-M1-001-RA "the most consequential example to date of AI autonomy, speed, novelty and commercial relevance." This is an editorial judgment by the companies with no independent assessment, no ranking methodology, and no comparator. The blog also states that the companies "view G-M1-001-RA as evidence that models are beginning to show research taste." Neither claim has been externally evaluated.</p>
+    </section>
+
+    <section class="section" id="signal">
+      <h2><span class="num">05 — Signal</span>The Check That Worked</h2>
+
+      <p>In this campaign, the check that caught the critical error was the experiment. Not the model's reading of the literature. Not the expert chemists who gated every step. The DMSO/DPPH incompatibility was described in published literature. The human reviewers missed it. Gemini-Maria missed it. The robotic lab's LC-MS readout — running the reaction and reading the data — exposed it within one cycle.</p>
+      <p>A fast physical falsification loop turns a blind spot shared by human and machine into a two-cycle correction. Maria compiled the 384-well screen in 30 minutes. The diagnosis came from the same cycle's data. The fix ran in Cycle 2. The speed matters because it determines whether an error becomes a dead end or a detour.</p>
+      <p>The limitation is specific. The experiment caught this error because LC-MS measures whether the target product formed and whether reagents were consumed. It would not catch errors that LC-MS cannot detect — a product that forms but is toxic, a yield that looks correct but whose mechanism is misunderstood. The assay measures what the assay measures.</p>
+      <p>"We're not replicating the human discovery process," Molecule.one co-founder Jastrzebski told TechCrunch. "We are building something very non-human, and it doesn't have to compete with humans." The most instructive part of the blog may be its Safety and Limitations section — the place where the companies published their failure alongside their result. The DMSO error, the hallucinations, the limits of the diagnostic loop: these disclosures are what make scrutiny possible. The question is whether the scrutiny arrives before the next campaign runs.</p>
+    </section>
+
+  </div>
+</StoryLayout>
+
+<script>
+(function () {
+  const canvas = document.querySelector('.gemini-maria-one-pot-canvas') as HTMLCanvasElement | null;
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  /* ── colours from computed styles ── */
+  const cs = getComputedStyle(document.documentElement);
+  const BG_COLOR = cs.getPropertyValue('--bg').trim() || '#f5f0e8';
+  const STORY_HEX = cs.getPropertyValue('--story').trim() || '#1a6b5a';
+  const TEXT_HEX = cs.getPropertyValue('--text').trim() || '#1a1a17';
+
+  function hexRgb(h: string): [number, number, number] {
+    const c = h.replace('#', '');
+    return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
+  }
+
+  const [sR, sG, sB] = hexRgb(STORY_HEX.startsWith('#') ? STORY_HEX : '#1a6b5a');
+  const [tR, tG, tB] = hexRgb(TEXT_HEX.startsWith('#') ? TEXT_HEX : '#1a1a17');
+
+  const COL_ACCENT = `rgb(${sR},${sG},${sB})`;
+
+  /* ── grid constants ── */
+  const ROWS = 16;
+  const COLS = 24;
+  const TOTAL = ROWS * COLS; // 384
+  const P1_COUNT = Math.round(TOTAL * 0.653); // ~251
+  const P4_COUNT = Math.round(TOTAL * 0.385); // ~148
+
+  /* ── cycle phase boundaries (frames at 60 fps) ── */
+  const P1_END = 180;       // phase 1: staggered wave completes
+  const P2_DIM_END = 190;   // phase 2a: simultaneous dim over 10 frames
+  const P3_START = 310;     // phase 2b hold ends, scan begins (120-frame dark hold)
+  const P3_END = 490;       // phase 3: scan completes
+  const P4_END = 580;       // phase 4: relight completes
+  const P5_START = 760;     // phase 4 hold ends (180-frame hold), fade begins
+  const P5_END = 820;       // phase 5: fade completes (60 frames)
+  const CYCLE = 850;        // total cycle incl. 30-frame pause
+
+  /* ── state ── */
+  let W = 0, H = 0, raf = 0, frame = 0;
+
+  /* ── cached geometry ── */
+  let cellSize = 0, wellR = 0, gridOX = 0, gridOY = 0, gridW = 0, gridH = 0;
+
+  /* ── well data (pre-allocated flat arrays — no GC pressure) ── */
+  const wx     = new Float32Array(TOTAL);
+  const wy     = new Float32Array(TOTAL);
+  const wDist  = new Float32Array(TOTAL);
+  const wAlpha = new Float32Array(TOTAL);
+  const wFlare = new Float32Array(TOTAL);
+  const wP1F   = new Float32Array(TOTAL); // frame to light in phase 1
+  const wP4F   = new Float32Array(TOTAL); // frame to light in phase 4
+  const wP1    = new Uint8Array(TOTAL);   // 1 = selected for phase 1
+  const wP4    = new Uint8Array(TOTAL);   // 1 = selected for phase 4
+
+  /* ── seeded PRNG (Lehmer) for deterministic selection ── */
+  let seed = 48151;
+  function srand(): number {
+    seed = (seed * 16807 + 0) % 2147483647;
+    return (seed - 1) / 2147483646;
+  }
+
+  /* ── geometry (recalculated on resize) ── */
+  function computeGrid() {
+    const margin = 32;
+    const availW = W - margin * 2;
+    const availH = H - margin * 2;
+    cellSize = Math.min(availW / COLS, availH / ROWS);
+    gridW = cellSize * COLS;
+    gridH = cellSize * ROWS;
+    gridOX = (W - gridW) / 2 + cellSize / 2;
+    gridOY = (H - gridH) / 2 + cellSize / 2;
+    wellR = Math.max(1.5, cellSize * 0.28);
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const i = r * COLS + c;
+        wx[i] = gridOX + c * cellSize;
+        wy[i] = gridOY + r * cellSize;
+      }
+    }
+  }
+
+  /* ── well selection (run once) ── */
+  function initWells() {
+    seed = 48151;
+    const cr = (ROWS - 1) / 2;
+    const cc = (COLS - 1) / 2;
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const i = r * COLS + c;
+        const dr = (r - cr) / ROWS;
+        const dc = (c - cc) / COLS;
+        wDist[i] = Math.sqrt(dr * dr + dc * dc);
+        wP1[i] = 0; wP4[i] = 0;
+        wAlpha[i] = 0; wFlare[i] = 0;
+        wP1F[i] = 0; wP4F[i] = 0;
+      }
+    }
+
+    /* phase-1 selection: centre-biased (~65%) */
+    const idxArr = Array.from({ length: TOTAL }, (_, i) => i);
+    const p1Score = new Float32Array(TOTAL);
+    for (let i = 0; i < TOTAL; i++) p1Score[i] = wDist[i] + srand() * 0.15;
+    const p1Sorted = idxArr.slice().sort((a, b) => p1Score[a] - p1Score[b]);
+    for (let i = 0; i < P1_COUNT; i++) wP1[p1Sorted[i]] = 1;
+
+    /* phase-1 light order (wave from centre) */
+    const p1Idx = p1Sorted.slice(0, P1_COUNT);
+    p1Idx.sort((a, b) => wDist[a] - wDist[b]);
+    for (let i = 0; i < p1Idx.length; i++) {
+      wP1F[p1Idx[i]] = Math.floor((i / p1Idx.length) * P1_END);
+    }
+
+    /* phase-4 selection: random subset (~38%) */
+    const p4Shuf = idxArr.slice();
+    for (let i = TOTAL - 1; i > 0; i--) {
+      const j = Math.floor(srand() * (i + 1));
+      const tmp = p4Shuf[i]; p4Shuf[i] = p4Shuf[j]; p4Shuf[j] = tmp;
+    }
+    for (let i = 0; i < P4_COUNT; i++) wP4[p4Shuf[i]] = 1;
+
+    /* phase-4 light order (random stagger) */
+    const p4Duration = P4_END - P3_END;
+    for (let i = 0; i < P4_COUNT; i++) {
+      wP4F[p4Shuf[i]] = P3_END + Math.floor((i / P4_COUNT) * p4Duration);
+    }
+  }
+
+  /* ── resize observer ── */
+  const ro = new ResizeObserver(() => {
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width = W * devicePixelRatio;
+    canvas.height = H * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    computeGrid();
+  });
+  ro.observe(canvas);
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── update ── */
+  function update() {
+    const cf = frame % CYCLE;
+
+    for (let i = 0; i < TOTAL; i++) {
+      /* decay scan flare continuously */
+      if (wFlare[i] > 0) wFlare[i] = Math.max(0, wFlare[i] - 0.025);
+
+      if (cf < P1_END) {
+        /* phase 1: staggered wave from centre */
+        if (wP1[i] && cf >= wP1F[i]) {
+          wAlpha[i] = Math.min(1, (cf - wP1F[i]) / 25);
+        } else {
+          wAlpha[i] = 0;
+        }
+      } else if (cf < P2_DIM_END) {
+        /* phase 2a: simultaneous extinguish */
+        const t = (cf - P1_END) / (P2_DIM_END - P1_END);
+        wAlpha[i] = wP1[i] ? Math.max(0, 1 - t) : 0;
+      } else if (cf < P3_START) {
+        /* phase 2b: dark hold */
+        wAlpha[i] = 0;
+      } else if (cf < P3_END) {
+        /* phase 3: scan sweep — alpha stays 0, flare provides transient glow */
+        wAlpha[i] = 0;
+        const scanProgress = (cf - P3_START) / (P3_END - P3_START);
+        const scanRow = scanProgress * (ROWS - 1);
+        const row = (i / COLS) | 0;
+        const rowDist = Math.abs(row - scanRow);
+        if (rowDist < 1.2) {
+          const flare = 0.5 * (1 - rowDist / 1.2);
+          if (flare > wFlare[i]) wFlare[i] = flare;
+        }
+      } else if (cf < P4_END) {
+        /* phase 4: relight corrected subset */
+        if (wP4[i] && cf >= wP4F[i]) {
+          wAlpha[i] = Math.min(1, (cf - wP4F[i]) / 18);
+        } else {
+          wAlpha[i] = 0;
+        }
+      } else if (cf < P5_START) {
+        /* hold lit */
+        wAlpha[i] = wP4[i] ? 1 : 0;
+      } else if (cf < P5_END) {
+        /* phase 5: fade to outlines */
+        const t = (cf - P5_START) / (P5_END - P5_START);
+        wAlpha[i] = wP4[i] ? Math.max(0, 1 - t) : 0;
+      } else {
+        /* pause before reset */
+        wAlpha[i] = 0;
+        wFlare[i] = 0;
+      }
+    }
+  }
+
+  /* ── draw ── */
+  function draw() {
+    if (!W || !H) return;
+
+    ctx.fillStyle = BG_COLOR;
+    ctx.fillRect(0, 0, W, H);
+
+    const cf = frame % CYCLE;
+    const outlineAlpha = 0.12;
+
+    /* batch all outlines into one path */
+    ctx.beginPath();
+    for (let i = 0; i < TOTAL; i++) {
+      ctx.moveTo(wx[i] + wellR, wy[i]);
+      ctx.arc(wx[i], wy[i], wellR, 0, Math.PI * 2);
+    }
+    ctx.strokeStyle = `rgba(${tR},${tG},${tB},${outlineAlpha})`;
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    /* lit wells — bloom then fill */
+    const bloomR = wellR * 2.2;
+    for (let i = 0; i < TOTAL; i++) {
+      const a = wAlpha[i] + wFlare[i];
+      if (a < 0.02) continue;
+      const ac = Math.min(1, a);
+      const x = wx[i], y = wy[i];
+
+      /* soft bloom halo */
+      if (ac > 0.15 && wellR > 2) {
+        ctx.globalAlpha = ac * 0.12;
+        ctx.fillStyle = COL_ACCENT;
+        ctx.beginPath();
+        ctx.arc(x, y, bloomR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* well fill */
+      ctx.globalAlpha = ac;
+      ctx.fillStyle = COL_ACCENT;
+      ctx.beginPath();
+      ctx.arc(x, y, wellR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    /* scan line during phase 3 */
+    if (cf >= P3_START && cf < P3_END) {
+      const scanProgress = (cf - P3_START) / (P3_END - P3_START);
+      const oLeft = (W - gridW) / 2;
+      const oTop = (H - gridH) / 2;
+      const scanY = oTop + scanProgress * gridH;
+
+      ctx.beginPath();
+      ctx.moveTo(oLeft - 6, scanY);
+      ctx.lineTo(oLeft + gridW + 6, scanY);
+      ctx.strokeStyle = `rgba(${sR},${sG},${sB},0.5)`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      /* scan glow band */
+      const grad = ctx.createLinearGradient(0, scanY - 10, 0, scanY + 10);
+      grad.addColorStop(0, `rgba(${sR},${sG},${sB},0)`);
+      grad.addColorStop(0.5, `rgba(${sR},${sG},${sB},0.1)`);
+      grad.addColorStop(1, `rgba(${sR},${sG},${sB},0)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(oLeft - 6, scanY - 10, gridW + 12, 20);
+    }
+  }
+
+  /* ── loop ── */
+  function tick() {
+    frame++;
+    update();
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+
+  /* ── init ── */
+  initWells();
+
+  requestAnimationFrame(() => {
+    if (!W) {
+      W = canvas.offsetWidth;
+      H = canvas.offsetHeight;
+      canvas.width = W * devicePixelRatio;
+      canvas.height = H * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      computeGrid();
+    }
+
+    if (prefersReduced) {
+      /* static frame: show phase-4 state (corrected wells lit) */
+      for (let i = 0; i < TOTAL; i++) {
+        wAlpha[i] = wP4[i] ? 1 : 0;
+        wFlare[i] = 0;
+      }
+      draw();
+    } else {
+      const io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!raf) raf = requestAnimationFrame(tick); }
+        else { cancelAnimationFrame(raf); raf = 0; }
+      }, { threshold: 0.01 });
+      io.observe(canvas);
+      window.addEventListener('pagehide', () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); });
+      return;
+    }
+  });
+
+  window.addEventListener('pagehide', () => { cancelAnimationFrame(raf); ro.disconnect(); });
+})();
+</script>
