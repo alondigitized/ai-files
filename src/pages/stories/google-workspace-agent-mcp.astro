@@ -1,0 +1,653 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'google-workspace-agent-mcp')!;
+---
+
+<style is:global>
+.phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+.google-workspace-agent-mcp-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+/* --- Reenactment CSS: google-workspace-agent-mcp (gwa- prefix) --- */
+/* Reenactment CSS — class prefix: gwa- */
+
+/* Reenactment 1: OAuth Client Form */
+.gwa-oauth-panel {
+  margin: 2rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: inherit;
+}
+.gwa-oauth-header {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.02em;
+}
+.gwa-oauth-body {
+  padding: 1.25rem;
+}
+.gwa-oauth-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.gwa-oauth-check {
+  color: var(--story);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.gwa-oauth-label {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 500;
+}
+.gwa-oauth-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+  padding-left: 2.05rem;
+  line-height: 1.5;
+}
+.gwa-oauth-warn {
+  padding: 0.75rem 1.25rem;
+  background: rgba(255, 77, 77, 0.06);
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.gwa-oauth-warn em {
+  color: var(--accent);
+  font-style: normal;
+}
+.gwa-oauth-panel figcaption {
+  padding: 0.5rem 1.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Reenactment 2: Addendum Clause 1 */
+.gwa-clause-doc {
+  margin: 2rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.gwa-clause-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.gwa-clause-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.gwa-clause-date {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.gwa-clause-body {
+  padding: 1.25rem;
+}
+.gwa-clause-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--story);
+  margin-bottom: 0.5rem;
+}
+.gwa-clause-text {
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.65;
+  margin: 0 0 1rem 0;
+}
+.gwa-clause-highlight {
+  border-left: 3px solid var(--story);
+  padding-left: 1rem;
+}
+.gwa-clause-doc figcaption {
+  padding: 0.5rem 1.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Reenactment 3: Two-Path Diagram */
+.gwa-paths-diagram {
+  margin: 2rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.gwa-paths-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+}
+.gwa-paths-col {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.gwa-paths-divider {
+  width: 1px;
+  background: var(--border);
+}
+.gwa-paths-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+}
+.gwa-paths-rest .gwa-paths-label {
+  color: var(--muted);
+}
+.gwa-paths-mcp .gwa-paths-label {
+  color: var(--story);
+}
+.gwa-paths-step {
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.5;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface2);
+  border-radius: 4px;
+}
+.gwa-paths-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.gwa-paths-cap {
+  color: var(--muted);
+  border-left: 2px solid var(--muted);
+  background: transparent;
+}
+.gwa-paths-gate {
+  border-left: 2px solid var(--story);
+}
+.gwa-paths-note {
+  color: var(--muted);
+  font-style: italic;
+  background: transparent;
+}
+.gwa-paths-result {
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+.gwa-paths-result + .gwa-paths-result {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 0;
+}
+.gwa-paths-date {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.gwa-paths-footer {
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.gwa-paths-diagram figcaption {
+  padding: 0.5rem 1.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .gwa-paths-grid {
+    grid-template-columns: 1fr;
+  }
+  .gwa-paths-divider {
+    width: auto;
+    height: 1px;
+  }
+}
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+<section class="section" id="context">
+<h2><span class="num">01 — Context</span>What a Token Used to Prove</h2>
+
+<p>Somewhere in the Google Auth Platform console there is now a setting a developer can select: "Use this client for an AI-powered agent." Only user-delegated clients with that setting selected can call Google's Workspace MCP servers; requests from a client without it return "a generic invalid token error." On 24 November 2026, Google published the contract that makes those servers the required route for AI agents into Gmail, Drive, Calendar and the rest of Workspace.</p>
+
+<p>The contract is the Workspace AI Tools Addendum. It supplements the Google APIs Terms of Service and applies to any "GWS Access Tool" — which the Addendum defines as "any AI Agent, AI Harness, software, application, AI model, service employing an AI model, or other tool that can be used to obtain or access user data via a GWS Access Point." An "AI Agent," per the same document, means "goal-oriented artificial intelligence (AI) systems or workflows that perform actions or tasks on your behalf in a supervised or autonomous manner." An "AI Harness" is "the software layer that can deploy an AI Agent, invoke tools or APIs, or orchestrate tasks across one or more AI Agents."</p>
+
+<figure class="gwa-oauth-panel">
+  <div class="gwa-oauth-header">Google Auth Platform &gt; Clients</div>
+  <div class="gwa-oauth-body">
+    <div class="gwa-oauth-row">
+      <span class="gwa-oauth-check" aria-hidden="true">&#9745;</span>
+      <span class="gwa-oauth-label">Use this client for an AI-powered agent</span>
+    </div>
+    <p class="gwa-oauth-sub">User-delegated OAuth 2.0 client IDs that call the Google Workspace MCP servers must have Use this client for an AI-powered agent selected</p>
+  </div>
+  <div class="gwa-oauth-warn">If not selected, requests return <em>a generic invalid token error</em>.</div>
+  <figcaption>Illustrative — based on published Google developer documentation</figcaption>
+</figure>
+
+<p>The infrastructure these definitions govern is large. According to Google, Workspace APIs handle more than 2.8 trillion calls a month. Public Google Drive API traffic alone is more than two-and-a-half times the volume of 2022, with more than 18 billion reads from Drive each day from API callers.</p>
+
+<p>In Google's own telling, a valid OAuth token used to stand for a person's intent: the user approved the app, and the token carried that approval. The Addendum adds a different question. Not only whether the user said yes, but whether a machine is driving the request.</p>
+
+</section>
+
+<section class="section" id="rationale">
+<h2><span class="num">02 — Rationale</span>A Valid Token Is No Longer Enough</h2>
+
+<p>Google's stated rationale appears in a blog post published the same day as the Addendum. The authors are Chandu Thota, VP of Engineering for Workspace, and Brad Calder, President of Google Cloud Platform and SRE. They open with a scale claim: "For over 20 years, we have protected 4 billion users and 13 million organizations in Workspace."</p>
+
+<p>Then the core argument:</p>
+
+<blockquote>
+<p>"Traditional REST APIs were built for human-paced apps where a valid OAuth token implied user intent. As AI agents shift from reading information to acting autonomously at machine speed across email, documents, datasets, and cloud infrastructure, a valid token is no longer enough. Policy checks, data boundaries, and human confirmation have to live in the request path."</p>
+</blockquote>
+
+<p>The post describes the system Google has built around this premise. Eight Workspace MCP servers — for Gmail, Google Drive, Docs, Sheets, Slides, Calendar, Chat, and Tasks — are now generally available, according to Google's announcement. These are dedicated remote servers that route agent traffic through a controlled protocol layer with built-in permission checks, data-loss-prevention rules, and human-in-the-loop confirmations.</p>
+
+<p>According to the post, "MCP servers and the CLI enforce explicit user confirmation before agents send email, change Drive sharing permissions, or make bulk edits." The design separates routine from critical: "Routine work like creating drafts or summarizing documents runs autonomously, while critical changes require a person to sign off."</p>
+
+<p>Two MCP endpoints exist for Gmail. The /mcp/v1 endpoint includes write tools — send_message, reply, forward — with user confirmation via form elicitation for sensitive actions. The /mcp/v1self endpoint omits tools that always require interactive approval. The MCP servers also work with Model Armor, which Google describes as a "prompt-injection screening service."</p>
+
+<p>The consent model extends beyond the initial authorization. "A one-time consent screen is not enough when agents run continuously," the blog post states. Workspace administrators can view, audit, and revoke AI agents in the admin console. For end users, the blog says they "will soon be able to view agent activity and revoke access to their emails and files." That capability is not yet live.</p>
+
+</section>
+
+<div class="phantom-wrap">
+  <canvas class="google-workspace-agent-mcp-canvas" aria-hidden="true"></canvas>
+</div>
+<p class="canvas-note"><strong>The Declaration</strong> — Identical particles stream toward a vertical threshold with two passages. Those carrying a faint self-applied accent mark route into the narrow upper gate, where each pauses for a brief confirmation pulse before continuing through. Unmarked particles moving at the same mechanical cadence pass through the wide lower opening untouched, uninspected.</p>
+
+<section class="section" id="mechanism">
+<h2><span class="num">03 — The Mechanism</span>The Line and What It Does Not Cover</h2>
+
+<p>The Addendum's operative requirement is a single sentence. Clause 1: "The GWS Access Tool must use a Google MCP where the GWS Access Tool is or is driven by an AI Agent, an AI Harness or an AI model or service employing an AI model."</p>
+
+<p>Immediately below it: "You may not obfuscate or otherwise allow any GWS Access Tool to avoid classification as a GWS Access Tool or to circumvent this requirement to use a Google MCP."</p>
+
+<figure class="gwa-clause-doc">
+  <div class="gwa-clause-header">
+    <div class="gwa-clause-title">Workspace AI Tools Addendum</div>
+    <div class="gwa-clause-date">Last modified: November 24, 2026</div>
+  </div>
+  <div class="gwa-clause-body">
+    <div class="gwa-clause-num">1.</div>
+    <p class="gwa-clause-text">The GWS Access Tool must use a Google MCP where the GWS Access Tool is or is driven by an AI Agent, an AI Harness or an AI model or service employing an AI model.</p>
+    <p class="gwa-clause-text gwa-clause-highlight">You may not obfuscate or otherwise allow any GWS Access Tool to avoid classification as a GWS Access Tool or to circumvent this requirement to use a Google MCP.</p>
+  </div>
+  <figcaption>Verbatim from the Workspace AI Tools Addendum, clause 1</figcaption>
+</figure>
+
+<p>The classification depends on the developer's self-declaration. User-delegated OAuth 2.0 client IDs that call the Workspace MCP servers must have "Use this client for an AI-powered agent" selected. If the setting is not selected, requests return "a generic invalid token error." Service accounts with domain-wide delegation cannot select the setting at all; their requests to the MCP servers "aren't rejected for missing the agent setting," and access is instead governed by the delegation settings a Workspace administrator manages.</p>
+
+<p>None of the Google pages reviewed for this story — the Addendum, the two announcement posts and the developer guides on tiers, setup and security — describes how an undeclared agent calling Workspace REST APIs directly would be identified.</p>
+
+<p>The quota structure creates a secondary constraint. "Starting February 1, 2027, AI agents or similar access tools that call Google Workspace REST APIs directly instead of MCP are limited to Standard Tier quotas, regardless of the tier selected." On the MCP side, the Standard Tier is capped at 5,000 requests per day, per project, per product. An agent calling REST APIs directly instead of MCP also does not satisfy the clause 1 requirement to use a Google MCP.</p>
+
+<figure class="gwa-paths-diagram">
+  <div class="gwa-paths-grid">
+    <div class="gwa-paths-col gwa-paths-rest">
+      <div class="gwa-paths-label">Path A — REST API</div>
+      <div class="gwa-paths-step">AI agent calls Workspace REST APIs directly</div>
+      <div class="gwa-paths-arrow">&darr;</div>
+      <div class="gwa-paths-step gwa-paths-note">Does not meet clause 1: "must use a Google MCP"</div>
+      <div class="gwa-paths-arrow">&darr;</div>
+      <div class="gwa-paths-step gwa-paths-cap">Limited to Standard Tier quotas, regardless of the tier selected</div>
+      <div class="gwa-paths-date">From 1 February 2027</div>
+    </div>
+    <div class="gwa-paths-divider"></div>
+    <div class="gwa-paths-col gwa-paths-mcp">
+      <div class="gwa-paths-label">Path B — MCP Server</div>
+      <div class="gwa-paths-step">AI agent calls Workspace MCP server</div>
+      <div class="gwa-paths-arrow">&darr;</div>
+      <div class="gwa-paths-step gwa-paths-gate">OAuth client must have "Use this client for an AI-powered agent" selected</div>
+      <div class="gwa-paths-arrow">&darr;</div>
+      <div class="gwa-paths-step">User confirmation before agents send email, change Drive sharing permissions, or make bulk edits</div>
+      <div class="gwa-paths-result">Standard Tier: 5,000 MCP requests/day per project per product</div>
+      <div class="gwa-paths-result">Scaled Tier: billing begins 1 April 2027</div>
+    </div>
+  </div>
+  <div class="gwa-paths-footer">/mcp/v1self omits tools that always require interactive approval under default policy</div>
+  <figcaption>Illustrative — from published Google developer and quota documentation</figcaption>
+</figure>
+
+<p>"Technical enforcement begins on February 1, 2027, giving builders time to transition." Billing for the Scaled Tier begins 1 April 2027. None of it is enforced yet.</p>
+
+<p>Clause 3 describes Google's remedies: if Google "reasonably believes" a tool has engaged in prohibited activities, it may immediately "restrict or remove" the tool's access or "suspend or terminate" the developer's access to the corresponding services.</p>
+
+</section>
+
+<section class="section" id="ledger">
+<h2><span class="num">04 — The Ledger</span>What the Contract Calls "Not User Data"</h2>
+
+<p>The Addendum introduces a category called "Google Technical Information." The definition: "information related to the GWS Service(s) obtained or derived from access to or interaction with the GWS Access Point(s) (including vector embeddings, memory indexes, user profiles, organizational graphs, and findings) or from failure patterns established from calls to GWS Access Points."</p>
+
+<p>Then a single sentence: "Google Technical Information does not include any user data."</p>
+
+<p>The items listed in the definition — vector embeddings, memory indexes, user profiles, organizational graphs — may be derived from user data. The Addendum classifies them as something other than user data. This is the contract's own legal carve-out.</p>
+
+<p>Clause 2 sets restrictions on what developers may do. They may not store Google Technical Information for more than 30 days. They may not use user data or Google Technical Information for model training, fine-tuning, evaluation dataset building, or model distillation. They may not use it to develop a product similar to a Google Workspace service. None of the Google pages reviewed for this story describes how the 30-day retention cap would be audited or technically enforced.</p>
+
+<p>Clause 4 addresses liability for third-party tools. The Addendum states: "You acknowledge that there are risks inherent to implementing a Third-Party Access Tool on a GWS Access Point, including the potential for: (i) the Third-Party Access Tool training its underlying model(s) on user data; (ii) unauthorized access to user data obtained by or via the Third-Party Access Tool; and (iii) compromise of a user's account credentials by or via the Third-Party Access Tool, if it obtains or uses them." It continues: "You agree that Google will have no responsibility for or liability from these or any other acts or omissions of a Third-Party Access Tool."</p>
+
+<p>The first risk clause 4 lists, a tool training its model on user data, is one clause 2 forbids. Clause 4 places responsibility for it, and for "any other acts or omissions" of a Third-Party Access Tool, outside Google.</p>
+
+<p>The developer documentation published alongside the Addendum lists known limitations in user visibility. "Users can't view or revoke saved tool approvals themselves. Saved approvals expire after 90 days." The pages reviewed give no date for changing that. A separate known issue: "In some cases, the attribution badge in the UI might show the user instead of the agent. Admin audit logs always show the correct attribution."</p>
+
+</section>
+
+<section class="section" id="signal">
+<h2><span class="num">05 — Signal</span>The Declaration</h2>
+
+<p>The Addendum builds a consent architecture that begins with self-declaration — a developer selects a setting — and runs through a request path with policy checks, user confirmations and quotas.</p>
+
+<p>What the pages reviewed for this story do not describe: how an undeclared agent calling Workspace REST APIs directly would be detected. How the 30-day retention cap on Google Technical Information would be enforced. When users will be able to view or revoke the agent approvals saved on their behalf.</p>
+
+<p>Technical enforcement begins on 1 February 2027. Billing for the Scaled Tier begins 1 April 2027. Google projects that more than 99% of active developers will remain in the Standard Tier.</p>
+
+<p>Google has written a contract that sorts software by whether an AI drives it. The Addendum's definitions are broad enough to encompass any software that employs an AI model. The anti-obfuscation clause prohibits evasion. The classification depends on the builder's answer. From 1 February 2027, which door an AI agent must use into Workspace — the one with confirmations, audit logs and an agent identity, or the one built for human-paced apps — begins with a setting the agent's own builder selects. The documents reviewed for this story describe no mechanism for checking that answer.</p>
+
+</section>
+  </div>
+</StoryLayout>
+
+<script>
+(function () {
+  var canvas = document.querySelector('.google-workspace-agent-mcp-canvas') as HTMLCanvasElement;
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var cs = getComputedStyle(document.documentElement);
+  var STORY = cs.getPropertyValue('--story').trim() || '#89b4fa';
+
+  function hexRgb(hex: string): number[] {
+    var h = hex.replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.substring(0, 2), 16), parseInt(h.substring(2, 4), 16), parseInt(h.substring(4, 6), 16)];
+  }
+  var sr = hexRgb(STORY);
+
+  var W = 0, H = 0, raf = 0, frame = 0;
+  var visible = true;
+
+  var ro = new ResizeObserver(function () {
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width = W * devicePixelRatio;
+    canvas.height = H * devicePixelRatio;
+    ctx!.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  });
+  ro.observe(canvas);
+
+  var io = new IntersectionObserver(function (entries) {
+    visible = entries[0].isIntersecting;
+    if (visible && !prefersReduced) raf = requestAnimationFrame(tick);
+  }, { threshold: 0.1 });
+  io.observe(canvas);
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var MAX = 60;
+  var pool: {
+    active: boolean; x: number; y: number; vx: number; baseY: number;
+    marked: boolean; phase: number; alpha: number; born: number;
+    gateT: number; pulseR: number; pulseA: number;
+  }[] = [];
+  for (var i = 0; i < MAX; i++) {
+    pool.push({
+      active: false, x: 0, y: 0, vx: 0, baseY: 0,
+      marked: false, phase: 0, alpha: 0, born: 0,
+      gateT: 0, pulseR: 0, pulseA: 0
+    });
+  }
+
+  var spawnT = 0;
+  var SPAWN_INT = 155;
+
+  function spawn() {
+    for (var i = 0; i < MAX; i++) {
+      if (!pool[i].active) {
+        var p = pool[i];
+        p.active = true;
+        p.marked = Math.random() < 0.33;
+        p.baseY = H * 0.38 + Math.random() * H * 0.24;
+        p.x = -8;
+        p.y = p.baseY;
+        p.vx = 0.5 + Math.random() * 0.1;
+        p.phase = 0;
+        p.alpha = 0;
+        p.born = frame;
+        p.gateT = 0;
+        p.pulseR = 0;
+        p.pulseA = 0;
+        return;
+      }
+    }
+  }
+
+  function update() {
+    spawnT++;
+    if (spawnT >= SPAWN_INT) {
+      spawnT = 0;
+      spawn();
+    }
+
+    var tx = W * 0.65;
+    var gy = H * 0.28;
+    var ly = H * 0.65;
+    var arcStart = tx - W * 0.28;
+
+    for (var i = 0; i < MAX; i++) {
+      var p = pool[i];
+      if (!p.active) continue;
+
+      var age = frame - p.born;
+      var wobble = Math.sin(age * 0.032) * 2.5;
+
+      if (p.phase === 0) {
+        p.x += p.vx;
+        if (p.alpha < 1) p.alpha = Math.min(1, p.alpha + 0.012);
+
+        if (p.x > arcStart && p.x < tx) {
+          var prog = (p.x - arcStart) / (tx - arcStart);
+          var target = p.marked ? gy : ly;
+          p.y = p.baseY + (target - p.baseY) * (prog * prog) + wobble;
+        } else {
+          p.y = p.baseY + wobble;
+        }
+
+        if (p.x >= tx - 4) {
+          if (p.marked) {
+            p.phase = 1;
+            p.gateT = 0;
+            p.pulseR = 0;
+            p.pulseA = 0;
+            p.y = gy;
+          } else {
+            p.phase = 2;
+          }
+        }
+      } else if (p.phase === 1) {
+        p.gateT++;
+        p.y = gy + Math.sin(age * 0.025) * 1.2;
+
+        if (p.gateT > 8) {
+          p.pulseR += 0.5;
+          p.pulseA = Math.max(0, 0.45 * (1 - (p.gateT - 8) / 34));
+        }
+
+        if (p.gateT >= 42) {
+          p.phase = 2;
+        }
+      } else {
+        p.x += p.vx;
+        p.y += Math.sin(age * 0.025) * 0.15;
+
+        if (p.x > W - 80) {
+          p.alpha = Math.max(0, p.alpha - 0.012);
+        }
+        if (p.alpha <= 0 || p.x > W + 20) {
+          p.active = false;
+        }
+      }
+    }
+  }
+
+  function draw() {
+    ctx!.clearRect(0, 0, W, H);
+
+    var tx = W * 0.65;
+    var gy = H * 0.28;
+    var ly = H * 0.65;
+    var gh = 16;
+    var lh = 44;
+
+    var breathe = 0.15 + 0.1 * Math.sin(frame * 0.018);
+
+    ctx!.strokeStyle = 'rgba(' + sr[0] + ',' + sr[1] + ',' + sr[2] + ',' + breathe + ')';
+    ctx!.lineWidth = 1;
+
+    ctx!.beginPath();
+    ctx!.moveTo(tx, 0);
+    ctx!.lineTo(tx, gy - gh - 12);
+    ctx!.stroke();
+
+    ctx!.beginPath();
+    ctx!.moveTo(tx, gy + gh + 12);
+    ctx!.lineTo(tx, ly - lh);
+    ctx!.stroke();
+
+    ctx!.beginPath();
+    ctx!.moveTo(tx, ly + lh);
+    ctx!.lineTo(tx, H);
+    ctx!.stroke();
+
+    var gateAlpha = Math.min(1, 0.25 + breathe);
+    ctx!.strokeStyle = 'rgba(' + sr[0] + ',' + sr[1] + ',' + sr[2] + ',' + gateAlpha + ')';
+    ctx!.lineWidth = 1.5;
+
+    ctx!.beginPath();
+    ctx!.moveTo(tx - 16, gy - gh - 12);
+    ctx!.lineTo(tx, gy - gh - 12);
+    ctx!.lineTo(tx, gy - gh);
+    ctx!.stroke();
+
+    ctx!.beginPath();
+    ctx!.moveTo(tx - 16, gy + gh + 12);
+    ctx!.lineTo(tx, gy + gh + 12);
+    ctx!.lineTo(tx, gy + gh);
+    ctx!.stroke();
+
+    for (var i = 0; i < MAX; i++) {
+      var p = pool[i];
+      if (!p.active || p.alpha <= 0) continue;
+
+      var r = 3.5;
+
+      ctx!.beginPath();
+      ctx!.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx!.fillStyle = 'rgba(232,232,232,' + (p.alpha * 0.6) + ')';
+      ctx!.fill();
+
+      if (p.marked) {
+        ctx!.beginPath();
+        ctx!.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
+        ctx!.fillStyle = 'rgba(' + sr[0] + ',' + sr[1] + ',' + sr[2] + ',' + (p.alpha * 0.55) + ')';
+        ctx!.fill();
+      }
+
+      if (p.phase === 1 && p.pulseA > 0.01) {
+        ctx!.beginPath();
+        ctx!.arc(p.x, p.y, p.pulseR, 0, Math.PI * 2);
+        ctx!.strokeStyle = 'rgba(' + sr[0] + ',' + sr[1] + ',' + sr[2] + ',' + p.pulseA + ')';
+        ctx!.lineWidth = 1;
+        ctx!.stroke();
+      }
+    }
+  }
+
+  function tick() {
+    if (!visible) return;
+    frame++;
+    update();
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+
+  if (prefersReduced) {
+    requestAnimationFrame(function () {
+      var tx = W * 0.65;
+      var gy = H * 0.28;
+      var ly = H * 0.65;
+      var arcStart = tx - W * 0.28;
+
+      var spots = [
+        [W * 0.07, true], [W * 0.17, false], [W * 0.29, false],
+        [W * 0.40, true], [W * 0.53, false], [W * 0.64, true],
+        [W * 0.78, false], [W * 0.82, true]
+      ] as [number, boolean][];
+
+      for (var j = 0; j < spots.length; j++) {
+        var sp = spots[j];
+        var pp = pool[j];
+        pp.active = true;
+        pp.x = sp[0];
+        pp.marked = sp[1];
+        pp.alpha = 0.7;
+        pp.phase = pp.x > tx ? 2 : 0;
+        pp.gateT = 0;
+        pp.pulseR = 0;
+        pp.pulseA = 0;
+        pp.baseY = H * 0.5;
+        pp.born = 0;
+
+        var tgt = pp.marked ? gy : ly;
+        if (pp.x > arcStart && pp.x < tx) {
+          var pr = (pp.x - arcStart) / (tx - arcStart);
+          pp.y = H * 0.5 + (tgt - H * 0.5) * (pr * pr);
+        } else if (pp.x >= tx) {
+          pp.y = tgt;
+        } else {
+          pp.y = H * 0.5;
+        }
+      }
+
+      var gp = pool[5];
+      gp.phase = 1;
+      gp.y = gy;
+      gp.x = tx;
+      gp.pulseR = 11;
+      gp.pulseA = 0.28;
+
+      draw();
+    });
+  } else {
+    raf = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('pagehide', function () {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    io.disconnect();
+  });
+})();
+</script>
