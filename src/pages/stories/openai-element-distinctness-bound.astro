@@ -1,0 +1,591 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'openai-element-distinctness-bound')!;
+---
+
+<style is:global>
+.phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+.openai-element-distinctness-bound-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+/* === Reenactment 1: Abstract === */
+.edb-abstract {
+  margin: 2rem 0;
+}
+.edb-abstract-paper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.edb-abstract-title {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+}
+.edb-abstract-author {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+}
+.edb-abstract-body p {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0 0 0.75rem;
+}
+.edb-abstract-ellipsis {
+  color: var(--muted);
+  text-align: center;
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+}
+.edb-abstract-last {
+  border-left: 3px solid var(--story);
+  background: var(--surface2);
+  padding: 0.75rem 1rem;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 0;
+}
+.edb-abstract-marker {
+  display: block;
+  color: var(--story);
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+.edb-abstract figcaption {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1rem;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* === Reenactment 2: Timeline === */
+.edb-timeline {
+  margin: 2rem 0;
+}
+.edb-timeline-feed {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.edb-timeline-event {
+  padding: 0.75rem 1.25rem;
+  border-left: 2px solid var(--border);
+}
+.edb-timeline-system {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+.edb-timeline-system .edb-timeline-label {
+  color: var(--muted);
+}
+.edb-timeline-gap {
+  height: 3rem;
+  border-left: 2px dashed var(--border);
+  position: relative;
+}
+.edb-timeline-gap::after {
+  content: "35 min";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-style: italic;
+}
+.edb-timeline-post {
+  border-left-color: var(--story);
+}
+.edb-timeline-key {
+  background: var(--surface);
+  border-radius: 0 4px 4px 0;
+}
+.edb-timeline-time {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: "Courier New", Courier, monospace;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+.edb-timeline-handle {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.edb-timeline-text {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+.edb-timeline figcaption {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1rem;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* === Reenactment 3: Two Columns === */
+.edb-gap {
+  margin: 2rem 0;
+}
+.edb-gap-columns {
+  display: flex;
+  gap: 0;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.edb-gap-left,
+.edb-gap-right {
+  flex: 1;
+  padding: 1rem 1.25rem;
+}
+.edb-gap-label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 1rem;
+}
+.edb-gap-left .edb-gap-label {
+  color: var(--muted);
+}
+.edb-gap-right .edb-gap-label {
+  color: var(--story);
+}
+.edb-gap-left ul,
+.edb-gap-right ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.edb-gap-left li,
+.edb-gap-right li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+.edb-gap-left li {
+  color: var(--muted);
+}
+.edb-gap-right li {
+  color: var(--story);
+}
+.edb-gap-divider {
+  width: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+.edb-gap figcaption {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1rem;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 640px) {
+  .edb-gap-columns {
+    flex-direction: column;
+  }
+  .edb-gap-divider {
+    width: 100%;
+    height: 1px;
+  }
+}
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+    <section class="section" id="s01">
+      <h2><span class="num">01 — Context</span>The Catalogue</h2>
+      <p>At 7:18 PM Eastern on November 24, 2026, OpenAI merged nine mathematical manuscripts into its public repository. One of them, a 111-page proof claiming the matrix multiplication exponent is exactly 9/4, was signed simply "OpenAI." Thirty-five minutes later, an assistant professor in Tel Aviv posted about one sentence of its abstract, and about a consequence none of the release notes stated.</p>
+      <p>OpenAI's math repository describes itself plainly: "This repository contains mathematical manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model." By early December 2026, the catalogue held 736 manuscripts organized into 376 families, generated from approximately 4,000 problems, each averaging about three hours of thinking compute. Roughly 42 percent of the top-line results had been formalized in Lean. OpenAI called the rest what they were: "Some of the unformalized results could have issues."</p>
+      <p>The November 24 batch alone claimed to settle the matrix multiplication exponent, give a strongly polynomial algorithm for linear programming answering Smale's ninth problem, disprove the polynomial Hirsch conjecture, and separate levels of Valiant's hierarchy — subsuming the "VP and VNP are different" result released the day before. The batch contained nine manuscripts in two families, opened as a single pull request and merged sixty-four seconds later.</p>
+      <p>For its October release, OpenAI had described its process in a blog post titled "Working with academic communities to build scientific understanding." The lab said it had "reached out to external experts and asked them to act as shepherds, organizing groups to understand the new results." Ryan Williams of MIT, Russell Impagliazzo, and Mohan Paturi were asked to organize an independent examination of the lab's claimed refutation of the Exponential Time Hypothesis. No source describes a comparable process for the November 24 release.</p>
+      <p>OpenAI framed the outputs with unusual candor: "In our view, these manuscripts are best understood as a form of raw research data, rather than polished academic papers. We defer to the math community completely on matters of credit, precedence, and concurrent work." The raw data kept coming. Six more manuscripts on exotic four-spheres arrived December 4.</p>
+    </section>
+
+    <div class="phantom-wrap">
+      <canvas class="openai-element-distinctness-bound-canvas" aria-hidden="true"></canvas>
+    </div>
+    <p class="canvas-note"><strong>The Sift</strong> — Identical particles stream past in a slow torrent. One carries a hidden glow the flow never marks. A solitary node outside the stream catches it after it passes, and the glow blooms in retrospect while the stream continues, indifferent.</p>
+
+    <section class="section" id="s02">
+      <h2><span class="num">02 — What Happened</span>Fifty-One Minutes</h2>
+      <p>The 111-page proof is about matrix multiplication. Its abstract opens with the main claim: "We prove that the exponent of square matrix multiplication is 9/4 over every field." But its final sentence points elsewhere.</p>
+<figure class="edb-abstract">
+  <div class="edb-abstract-paper">
+    <p class="edb-abstract-title">The matrix multiplication exponent is nine fourths</p>
+    <p class="edb-abstract-author">OpenAI</p>
+    <div class="edb-abstract-body">
+      <p>We prove that the exponent of square matrix multiplication is 9/4 over every field. The upper bound was known. For each n &#8805; 2, a formal arithmetic circuit multiplying two n &#215; n matrices needs at least n<sup>9/4</sup>/2 multiplication or division gates.</p>
+      <p class="edb-abstract-last">The proof shows that a smaller exponent would compress tensor networks enough to violate a lower bound for testing whether the entries in each of several independent lists are distinct.<span class="edb-abstract-marker">&#8592; This sentence.</span></p>
+    </div>
+  </div>
+  <figcaption>Reconstruction — the paper's full abstract, verbatim (OpenAI, Nov 24, 2026); emphasis added.</figcaption>
+</figure>
+      <p>Or Zamir, an assistant professor of computer science at Tel Aviv University, posted about that sentence thirty-five minutes after the merge. At 00:53 UTC on November 25, he wrote on X: "The headline is crazy, but the last line of this abstract is crazier: w&lt;9/4 would have violated an unconditional arithmetic circuit lower bound. wait, do we have one? apparently now we do! first superlinear (slightly) circuit lower bound is just hidden in the paper, unannounced"</p>
+      <p>About six minutes later, Ryan Williams of MIT posted about the headline result: "Apparently Strassen was right: the matrix mult exponent is (exactly) 2.25". Seven minutes after that, Williams posted again — this time about the buried consequence: "Ask your AI to use this to prove a Boolean circuit lower bound on Element Distinctness and be amazed!"</p>
+<figure class="edb-timeline">
+  <div class="edb-timeline-feed">
+    <div class="edb-timeline-event edb-timeline-system">
+      <span class="edb-timeline-time">00:18 UTC</span>
+      <span class="edb-timeline-label">PR #6 merged — nine manuscripts go public</span>
+    </div>
+    <div class="edb-timeline-gap"><span class="sr-only">35 minutes later</span></div>
+    <div class="edb-timeline-event edb-timeline-post">
+      <span class="edb-timeline-time">00:53 UTC</span>
+      <span class="edb-timeline-handle">@OREAXEAX (Or Zamir)</span>
+      <p class="edb-timeline-text">The headline is crazy, but the last line of this abstract is crazier: w&lt;9/4 would have violated an unconditional arithmetic circuit lower bound. wait, do we have one? apparently now we do! first superlinear (slightly) circuit lower bound is just hidden in the paper, unannounced</p>
+    </div>
+    <div class="edb-timeline-event edb-timeline-post">
+      <span class="edb-timeline-time">00:59 UTC</span>
+      <span class="edb-timeline-handle">@rrwilliams (Ryan Williams)</span>
+      <p class="edb-timeline-text">Apparently Strassen was right: the matrix mult exponent is (exactly) 2.25</p>
+    </div>
+    <div class="edb-timeline-event edb-timeline-post">
+      <span class="edb-timeline-time">01:06 UTC</span>
+      <span class="edb-timeline-handle">@rrwilliams (Ryan Williams)</span>
+      <p class="edb-timeline-text">Ask your AI to use this to prove a Boolean circuit lower bound on Element Distinctness and be amazed!</p>
+    </div>
+    <div class="edb-timeline-event edb-timeline-post edb-timeline-key">
+      <span class="edb-timeline-time">01:09 UTC</span>
+      <span class="edb-timeline-handle">@OREAXEAX (Or Zamir)</span>
+      <p class="edb-timeline-text">I am talking about what seems to be an unconditional general boolean circuit lower bound of nlog^c n for element distinctness, following easily from thm 2.2.<br/>I'm not sure how they (and their AI) missed this - this is probably bigger than their entire list of theorems.</p>
+    </div>
+  </div>
+  <figcaption>All post text verbatim from X via fxtwitter API, November 25, 2026 UTC. PR merge time from GitHub API.</figcaption>
+</figure>
+      <p>At 01:09 UTC — fifty-one minutes after the repository merge — Zamir clarified what he meant. The bound was not just for arithmetic circuits. "I am talking about what seems to be an unconditional general boolean circuit lower bound of nlog^c n for element distinctness, following easily from thm 2.2." He added: "I'm not sure how they (and their AI) missed this - this is probably bigger than their entire list of theorems."</p>
+      <p>Zamir hedged: "seems to be." As of December 6, The AI Files found no peer review and no written verification of the claim. It rests on informal posts by two complexity theorists, and only Zamir spelled out what he thinks follows.</p>
+    </section>
+
+    <section class="section" id="s03">
+      <h2><span class="num">03 — The Mechanism</span>What a Circuit Lower Bound Is</h2>
+      <p>A Boolean circuit is a network of AND, OR, and NOT gates wired together to compute a function. Every algorithm your computer runs can be expressed as a circuit for each input size. The number of gates is the circuit's size — its cost.</p>
+      <p>A lower bound proves that any circuit solving a given problem must use at least some minimum number of gates. It does not say no one has found a shortcut yet. It says no shortcut exists. A proof of irreducible difficulty.</p>
+      <p>Li and Yang's 2021 paper opens: "Proving circuit lower bounds has been an important but extremely hard problem for decades." Their result, 3.1n - o(n) gates for an explicit family of functions, followed Find and colleagues' (3 + 1/86)n in 2016, which in turn broke Blum's 3n - o(n) from 1984, a bound that had stood for over 30 years. All of these bounds are linear: they say you need roughly three times as many gates as input bits. As Li and Yang noted, "it remains unknown whether there is an explicit function [...] not computable by circuits of size 10n." A superlinear bound, even n log^c n, which grows only slightly faster than any linear one, would go beyond every explicit bound in that line of work.</p>
+      <p>Element distinctness is the problem at stake: given a list of words, determine whether any word repeats. The paper itself describes it concretely: "Given a list of 2<sup>w</sup> words of length 2w bits, return one if all the words are distinct and zero if any word repeats. Sorting the words and checking adjacent pairs already gives a small network for this test." It is an explicit, efficiently solvable problem — not an abstract complexity class.</p>
+      <p>The paper's Theorem 2.2 proves a lower bound on the volume of tensor networks that test list distinctness. One page later, the proof of Proposition 2.3 turns an ordinary Boolean circuit, a sorting network, into such a tensor network, gate by gate: "To realize this circuit as a tensor network, use the zero-one table of each gate, copy bits at fan-outs with equality tables, and pin the output to one." The paper uses that step only to build a starting network. Our reading, not Zamir's stated argument, is that the same translation is the natural bridge: any small Boolean circuit for distinctness would become a small tensor network, which Theorem 2.2 forbids. Zamir wrote only that the bound follows "easily from thm 2.2." The paper presents both the theorem and the proposition as steps toward the matrix result, not as results in their own right.</p>
+      <p>A caveat on "first superlinear." OpenAI's own catalogue already claims superlinear circuit lower bounds elsewhere. Family 378, the Exponential Time Hypothesis disproof released in October, "yields superlinear circuit lower bounds for a language in E^NP on infinitely many input lengths." But E^NP is a vast non-explicit complexity class, and that bound holds only on infinitely many input lengths. Zamir's claim is about element distinctness — an explicit function solvable by sorting — with a bound for all sufficiently large inputs. The value of c in n log^c n is unspecified. Zamir's word for the growth rate is "slightly." But any superlinear explicit lower bound on general Boolean circuits would be qualitatively new.</p>
+    </section>
+
+    <section class="section" id="s04">
+      <h2><span class="num">04 — The Gap</span>What the Documents Say</h2>
+      <p>Every OpenAI document The AI Files reviewed for the November 24 release omits the Boolean circuit consequence: the paper, the repository's history, its manuscript map and READMEs, and the Lean scope document. This is not a claim that nobody at OpenAI noticed. It is a documented silence.</p>
+<figure class="edb-gap">
+  <div class="edb-gap-columns">
+    <div class="edb-gap-left">
+      <p class="edb-gap-label">What OpenAI's release documents name</p>
+      <ul>
+        <li>Matrix multiplication exponent = 9/4</li>
+        <li>Arithmetic circuit lower bounds for Hamiltonian cycle and the permanent</li>
+        <li>Strongly polynomial LP / Smale's ninth problem</li>
+        <li>Disproof of polynomial Hirsch conjecture</li>
+        <li>Separations of Valiant's hierarchy (subsuming "VP and VNP are different")</li>
+        <li>Lean scope: square, dual, rectangular matrix exponents</li>
+      </ul>
+    </div>
+    <div class="edb-gap-divider"></div>
+    <div class="edb-gap-right">
+      <p class="edb-gap-label">What two readers saw within an hour</p>
+      <ul>
+        <li>"first superlinear (slightly) circuit lower bound is just hidden in the paper, unannounced" — Zamir</li>
+        <li>"what seems to be an unconditional general boolean circuit lower bound of nlog^c n for element distinctness" — Zamir</li>
+        <li>"probably bigger than their entire list of theorems" — Zamir</li>
+        <li>"Ask your AI to use this to prove a Boolean circuit lower bound on Element Distinctness and be amazed!" — Williams</li>
+      </ul>
+    </div>
+  </div>
+  <figcaption>Left: selected items from OpenAI's history.md, manuscript map and Lean scope document, as of December 6, 2026. Right: post text verbatim from X. Zamir's reading is hedged ("seems to be") and unverified.</figcaption>
+</figure>
+      <p>The repository's history.md lists the November 24 manuscripts and names "Circuit lower bounds for Hamiltonian cycle and the permanent" — arithmetic circuit bounds over fields. It contains no mention of Boolean circuits or element distinctness. The Lean formalization scope document lists what the formal verification covers: the square, dual, and rectangular matrix exponents. No Boolean circuit statement. The paper itself states Theorem 2.2 and Proposition 2.3, but presents them as steps toward the matrix multiplication result. The Boolean consequence is left for the reader to assemble.</p>
+      <p>One reading of this silence is that the release pipeline described the matrix result the paper was about and did not evaluate what else the proof might imply. But another reading is possible: someone at OpenAI may have seen the Boolean consequence and chosen not to flag it publicly. The evidence does not distinguish between these interpretations. What is documented is the gap between what the proof contains and what any OpenAI release document states.</p>
+      <p>On December 4, New Scientist published its headline: "OpenAI solved a huge problem in computer science and didn't even notice." Its Bluesky post hedged: "The discovery suggests that nobody within OpenAI knew or noticed what the model had achieved." Suggests. As of December 6, 2026, the repository's documents still say nothing about the Boolean circuit bound.</p>
+    </section>
+
+    <section class="section" id="s05">
+      <h2><span class="num">05 — Signal</span>Surplus Without Recognition</h2>
+      <p>This is not a hallucination story. The output may be correct. It is not an illegibility story: the pointer to the implication sat in the abstract, and two experts were posting about it within the hour. It is something else: an AI system producing output whose most consequential content was never identified in any public document by the people responsible for releasing it, and surfaced publicly when an outsider read one sentence closely.</p>
+      <p>The bottleneck in AI-generated research appears to have moved. The problem is no longer whether the machine can produce results — 736 manuscripts suggest it can produce many. The problem is who reads them for meaning. OpenAI's own framing — "raw research data" — implicitly acknowledges this. The lab positions itself as a source of ore, not refined insight. But ore that contains an unrecognized diamond is not the same as ore that contains only rock. One reading of the November 24 release is that the pipeline was structured to describe what the paper was about, not to understand what the proof implies beyond its stated goal. This is interpretation, not established fact. The alternative — that the implication was seen and deliberately left unstated — remains possible.</p>
+      <p>The repository keeps growing. History.md, as of December 6, 2026, still does not mention the Boolean circuit bound. The evidence for this pattern is narrow: one incident, two experts' hedged reading, no independent verification. The question it raises does not depend on whether this particular bound is correct. Peer review will settle that.</p>
+      <p>If a result Or Zamir called "probably bigger than their entire list of theorems" surfaced because one outside reader looked hard at one sentence of one abstract on one evening, what is in the other 735?</p>
+    </section>
+  </div>
+</StoryLayout>
+
+<script>
+(function () {
+  var canvas = document.querySelector('.openai-element-distinctness-bound-canvas') as HTMLCanvasElement;
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d')!;
+
+  /* ---- colours ---- */
+  var cs = getComputedStyle(canvas);
+  var STORY = cs.getPropertyValue('--story').trim() || '#b4c7ff';
+
+  function hexRgb(hex) {
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+    return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [180, 199, 255];
+  }
+  var c = hexRgb(STORY);
+  var sr = c[0], sg = c[1], sb = c[2];
+
+  /* ---- state ---- */
+  var W = 0, H = 0, raf = 0, frame = 0;
+  var running = true, inited = false;
+
+  /* ---- phase constants (frames @ 60 fps, ~18 s cycle) ---- */
+  var CYCLE       = 1080;
+  var TRANSIT     = 660;   /* special particle reaches 85 % x */
+  var DET_START   = 660;
+  var DET_END     = 720;   /* +60  thread draw + reader pulse */
+  var BLOOM_END   = 810;   /* +90  hold */
+  var FADE_END    = 870;   /* +60  fade out */
+
+  /* ---- resize ---- */
+  var ro = new ResizeObserver(function () {
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width  = W * devicePixelRatio;
+    canvas.height = H * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  });
+  ro.observe(canvas);
+
+  /* ---- reduced motion ---- */
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- particle pool (50 stream + 1 special) ---- */
+  var COUNT = 50;
+  var pool = [];
+  for (var i = 0; i < COUNT; i++) {
+    pool.push({ x: 0, y: 0, baseY: 0, wo: Math.random() * Math.PI * 2, active: false });
+  }
+  var spec = { x: -20, y: 0, baseY: 0, wo: Math.random() * Math.PI * 2, glow: 0, active: false };
+
+  /* ---- reader + thread ---- */
+  var readerPulse = 0;
+  var threadProg  = 0;
+  var threadAlpha = 0;
+
+  /* ---- helpers ---- */
+  function sY()  { return H * 0.35; }
+  function vel() { return (0.85 * W + 10) / TRANSIT; }
+
+  function spreadAll() {
+    var sy = sY();
+    for (var i = 0; i < COUNT; i++) {
+      pool[i].x     = (i / COUNT) * (W + 60) - 30;
+      pool[i].baseY = sy + (Math.random() - 0.5) * 16;
+      pool[i].y     = pool[i].baseY;
+      pool[i].active = true;
+    }
+  }
+
+  function recycleP(p) {
+    p.x     = -10 - Math.random() * 30;
+    p.baseY = sY() + (Math.random() - 0.5) * 16;
+    p.y     = p.baseY;
+  }
+
+  function resetSpec() {
+    spec.x     = -10;
+    spec.baseY = sY() + (Math.random() - 0.5) * 10;
+    spec.y     = spec.baseY;
+    spec.glow  = 0;
+    spec.active = true;
+    threadProg  = 0;
+    threadAlpha = 0;
+    readerPulse = 0;
+  }
+
+  function initAll() {
+    if (W === 0 || H === 0) return false;
+    spreadAll();
+    resetSpec();
+    inited = true;
+    return true;
+  }
+
+  /* ---- draw ---- */
+  function draw() {
+    if (W === 0 || H === 0) return;
+    if (!inited && !initAll()) return;
+
+    ctx.clearRect(0, 0, W, H);
+
+    var sy = sY();
+    var v  = vel();
+    var cf = frame % CYCLE;
+
+    /* faint stream guide lines */
+    ctx.strokeStyle = 'rgba(232,232,232,0.025)';
+    ctx.lineWidth   = 0.5;
+    ctx.beginPath(); ctx.moveTo(0, sy - 14); ctx.lineTo(W, sy - 14); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, sy + 14); ctx.lineTo(W, sy + 14); ctx.stroke();
+
+    /* stream particles */
+    for (var i = 0; i < COUNT; i++) {
+      var p = pool[i];
+      if (!p.active) continue;
+      if (!prefersReduced) {
+        p.x += v;
+        p.y  = p.baseY + Math.sin(frame * 0.008 + p.wo) * 6;
+      }
+      if (p.x > W + 20) recycleP(p);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(232,232,232,0.06)';
+      ctx.fill();
+    }
+
+    /* special particle */
+    if (spec.active) {
+      if (!prefersReduced) {
+        spec.x += v;
+        spec.y  = spec.baseY + Math.sin(frame * 0.008 + spec.wo) * 6;
+      }
+      /* base dot — identical to the stream */
+      ctx.beginPath();
+      ctx.arc(spec.x, spec.y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(232,232,232,0.06)';
+      ctx.fill();
+
+      /* accent bloom layers */
+      if (spec.glow > 0.01) {
+        ctx.beginPath();
+        ctx.arc(spec.x, spec.y, 14, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + sr + ',' + sg + ',' + sb + ',' + (spec.glow * 0.06) + ')';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(spec.x, spec.y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + sr + ',' + sg + ',' + sb + ',' + (spec.glow * 0.2) + ')';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(spec.x, spec.y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + sr + ',' + sg + ',' + sb + ',' + (spec.glow * 0.7) + ')';
+        ctx.fill();
+      }
+    }
+
+    /* reader node */
+    var rx = W * 0.75;
+    var ry = H * 0.80;
+    var idle = prefersReduced ? 0.35 : (0.25 + Math.sin(frame * 0.02) * 0.1);
+    var rA   = Math.max(idle, readerPulse);
+
+    ctx.beginPath();
+    ctx.arc(rx, ry, 14, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(' + sr + ',' + sg + ',' + sb + ',' + (rA * 0.05) + ')';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(rx, ry, 5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(' + sr + ',' + sg + ',' + sb + ',' + rA + ')';
+    ctx.fill();
+
+    /* thread */
+    if (threadAlpha > 0.01 && spec.active) {
+      var tx = rx + (spec.x - rx) * threadProg;
+      var ty = ry + (spec.y - ry) * threadProg;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(tx, ty);
+      ctx.strokeStyle = 'rgba(' + sr + ',' + sg + ',' + sb + ',' + (threadAlpha * 0.15) + ')';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    /* ---- phase logic (animated only) ---- */
+    if (!prefersReduced) {
+      if (cf === 0) resetSpec();
+
+      if (cf >= DET_START && cf < DET_END) {
+        var t = (cf - DET_START) / (DET_END - DET_START);
+        spec.glow   = t;
+        threadProg   = t;
+        threadAlpha  = t;
+        readerPulse  = 0.3 + t * 0.5;
+      } else if (cf >= DET_END && cf < BLOOM_END) {
+        spec.glow   = 1;
+        threadProg   = 1;
+        threadAlpha  = 1;
+        readerPulse  = 0.8;
+      } else if (cf >= BLOOM_END && cf < FADE_END) {
+        var f = 1 - (cf - BLOOM_END) / (FADE_END - BLOOM_END);
+        spec.glow   = f;
+        threadAlpha  = f;
+        readerPulse  = f * 0.5;
+      } else if (cf >= FADE_END) {
+        spec.glow   = 0;
+        threadAlpha  = 0;
+        threadProg   = 0;
+        readerPulse  = 0;
+        spec.active  = false;
+      }
+    }
+  }
+
+  /* ---- static frame (reduced motion) ---- */
+  function drawStatic() {
+    if (W === 0 || H === 0) { requestAnimationFrame(drawStatic); return; }
+    spreadAll();
+    spec.x     = W * 0.82;
+    spec.baseY = sY();
+    spec.y     = sY();
+    spec.glow  = 1;
+    spec.active = true;
+    threadProg  = 1;
+    threadAlpha = 1;
+    readerPulse = 0.8;
+    inited = true;
+    draw();
+  }
+
+  /* ---- loop ---- */
+  function tick() {
+    if (running) { frame++; draw(); }
+    raf = requestAnimationFrame(tick);
+  }
+
+  /* ---- intersection observer ---- */
+  var io = new IntersectionObserver(function (entries) {
+    running = entries[0].isIntersecting;
+  }, { threshold: 0.1 });
+  io.observe(canvas);
+
+  /* ---- start ---- */
+  if (prefersReduced) {
+    requestAnimationFrame(drawStatic);
+  } else {
+    raf = requestAnimationFrame(tick);
+  }
+
+  /* ---- cleanup ---- */
+  window.addEventListener('pagehide', function () {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    io.disconnect();
+  });
+})();
+</script>
