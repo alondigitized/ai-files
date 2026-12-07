@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T03:00:59-08:00",
+  "updatedAt": "2026-12-07T02:24:00-08:00",
   "description": "Ranked backlog for the daily story runner. 'pending' = eligible for next run. 'in_progress' = currently being drafted. 'published' = committed to main. 'rejected' = failed source-critic or gates (will not be retried without manual intervention). Scores: 0-10 on importance/rigor/reportability/readerValue/fitWithArchive; composite is the weighted average (all equal weight). freshnessScore decays over time and is recomputed each run.",
   "gates": {
     "minCompositeScore": 7.5,
@@ -3546,9 +3546,46 @@
       "startedAt": "2026-12-06T02:18:22-08:00",
       "publishedAt": "2026-12-06T03:00:59-08:00",
       "prUrl": "https://github.com/alondigitized/ai-files/pull/123"
+    },
+    {
+      "slug": "radar-kidney-screening",
+      "status": "pending",
+      "priority": 1,
+      "side": "light",
+      "workingTitle": "The Scan Already Taken",
+      "thesis": "On 4 Dec 2026 Nature Health published (open access) 'Deep learning for kidney cancer screening using non-contrast computed tomography' (McGough, Ursprung, Paverd ... Stewart, Crispin-Ortuzar; corresponding Zeyu Gao; Cambridge; received 8 Apr 2025, accepted 19 Oct 2026; doi 10.1038/s44360-026-00223-w). Verified verbatim from the article: a two-stage 3D U-Net framework trained on 'over 1,300 multi-institutional CT scans' with a novel pretraining paradigm, Radiological Domain-Adaptive Recognition (RADAR), that uses coregistered contrast/non-contrast CT pairs to learn without explicit labels; AUC 0.939 on low-dose NCCT internally, 'outperforming most radiologists participating in a reader study'; externally validated on 3,999 participants of the Yorkshire Kidney Screening Trial (ISRCTN18055040), detecting 'all 13 histologically confirmed kidney cancers with 93.4% specificity (AUC 0.983)' and 7 of 8 renal masses without histological confirmation at a high-sensitivity operating point; microsimulation (100,000 simulated participants aged 55-75, quadrennial schedule) suggests AI triage could cut screening cost 44% and radiation exposure 29%. Context in the paper: there are 'no clinically actionable biomarkers for kidney cancer screening'; low-dose NCCT is already used for lung screening in ever-smokers, and YKST extended that scan to the abdomen. Thesis candidate: kidney cancer has no screening programme not because it cannot be seen but because no one can afford to look - the scan is already being taken for the lungs, and the bottleneck is radiologist reading time; the model's contribution is making a programme that does not exist economically thinkable. MUST CARRY: retrospective study; 13 cancers is a small external positive set; training data were presurgical scans of confirmed cancers (phenotypic bias the authors flag); malignancy in small renal masses 'cannot be distinguished purely from NCCT' so benign solid masses such as oncocytoma are systematic false positives; 93.4% specificity on ~3,986 non-cancers still implies roughly 260 flagged people (runner arithmetic, label as such); the 44%/29% figures are simulation outputs that did not model treatment, progression or death; G.D.S. competing interests (Pfizer, MSD etc.) disclosed; the authors call for 'further clinical validation'. Interesting seam: the authors report their U-Net pipeline 'generalizes more reliably than the evaluated transformer and foundation-model alternatives'.",
+      "whyNow": "Nature Health version of record 4 Dec 2026 (3 days). Flagged as a strong LIGHT FUTURE HOOK in the 2026-12-06 sweep. Overlap scan of main + 111 daily/* branches: zero hits for kidney/renal screening, Yorkshire, RADAR, non-contrast CT. Nearest neighbours are breast-cancer-ai ('The Second Reader', mammography, AI as second reader in an existing programme) and michigan-brain-mri (institutional diagnostic model) - this story is distinct: AI reading a scan that is already taken to create a screening programme for a cancer that has none.",
+      "sources": [
+        {
+          "url": "https://www.nature.com/articles/s44360-026-00223-w",
+          "date": "2026-12-04",
+          "type": "primary"
+        },
+        {
+          "url": "https://github.com/McGoughBill/KCD",
+          "date": "2026-12-04",
+          "type": "primary"
+        },
+        {
+          "url": "https://www.isrctn.com/ISRCTN18055040",
+          "date": "2026-12-04",
+          "type": "primary"
+        }
+      ],
+      "scores": {
+        "importance": 8,
+        "novelty": 7,
+        "evidence": 9,
+        "readerValue": 8,
+        "archiveFit": 8
+      },
+      "compositeScore": 8.0,
+      "freshnessScore": 10,
+      "addedAt": "2026-12-07T02:24:00-08:00",
+      "notes": "Light Vol III Ch 15 (collides with open light Ch 15 PRs; renumber on merge). Full article text saved at /tmp/dsr1207/src/radar.html + radar.txt (open access). Pick a light-side accent that passes 4.5:1 on cream surfaces."
     }
   ],
-  "lastRefreshed": "2026-12-06T02:18:11-08:00",
+  "lastRefreshed": "2026-12-07T02:24:00-08:00",
   "sweepLog": [
     {
       "date": "2026-09-08",
@@ -3957,6 +3994,12 @@
       "query": "AI incident OR lawsuit OR breakthrough December 5 2026 (+ aiweekly 12-05 edition; Neuron 5 Dec digest 404; aiweekly 12-04 404)",
       "itemsAdded": 1,
       "note": "Backlog entered with ZERO pending items (cgeartheye-jilin-iran published PR #122). 2026-12-05 working files already archived. Web query returned only litigation trackers. aiweekly 12-05 edition: ADDED openai-element-distinctness-bound (8.2, dark) after reading the 111-page paper (Theorem 2.2), openai/math history.md/CONTENTS/Lean scope + Lean source, and Zamir/Williams X posts verbatim via fxtwitter. Not added: Anthropic honeytokens 93% sandbox escapes (anthropic.com/research/honeytokens; same thread as anthropic-siren-sandbox PR #114 - FUTURE HOOK); Cambridge RADAR kidney-cancer screening (Nature Health s44360-026-00223-w, 13/13 cancers in 3,999 participants, 93.4% specificity - strong LIGHT FUTURE HOOK); OpenAI smooth 4D Poincare disproof (4 Dec, unverified, too fresh); eBay chatbot-toy ban (follow-up of chatbot-toy-moratorium PR #113); Kaplan vs Pachocki pacing-metric posts (policy debate); California AB 1609 right-to-human (law, effective 1 Jan 2027 - possible hook then); VSTECS/Nvidia (CBS, follow-up of cgeartheye thread). OUTCOME: openai-element-distinctness-bound drafted as 'The Lemma Nobody Flagged' (dark Vol VII Ch 38; collides with open Ch 38 PRs, renumber on merge), PR #123. Runner compiled research-bundle.json from local corpus (29 verbatims machine-checked). Source critic GO-WITH-CAVEATS; runner corrected two critic overreaches (Lean 'covers' Thm 2.2 -> only a Lean statement exists, not built by us; 3.1n is also an explicit-function bound). Angle file carried binding corrections (no '30-year barrier', no 'asked about', paper DOES state Thm 2.2). Copy edit PASS. Fact-check FAIL on 2 correctable items (abstract mockup mixed in body text; Li & Yang quote scope narrowed) - fixed; targeted re-check PASS. Runner read caught: '2w words' pdftotext artifact (actually 2^w; fixed from LaTeX source), hedge 'what seems to be' stripped in gap mockup, Zamir-only quote attributed to 'two theorists', 'even if linear operations are free' attached to wrong theorem, 'STOC 2022' from a mis-resolved DOI (dropped), raw 'w<9/4' in prose, 'every public document' / 'only because' over-claims. Security PASS. A11y FAIL (h4 skip in figure) -> fixed -> PASS. Card via Klein foreground (66 s); mflux writes '<name>_1.png' rather than overwriting an existing output path - check for the suffixed file. FUTURE HOOKS: Cambridge RADAR kidney screening (light); Anthropic honeytokens; OpenAI 4D Poincare manuscripts once examined; any OpenAI acknowledgement or written verification of the element-distinctness bound."
+    },
+    {
+      "date": "2026-12-07",
+      "query": "AI incident OR lawsuit OR breakthrough December 6 2026 (+ aiweekly 12-06 edition 404)",
+      "itemsAdded": 1,
+      "note": "Backlog entered with ZERO pending items (openai-element-distinctness-bound published PR #123). Archived leftover 2026-12-06 a11y/editorial files to .working-archive/2026-12-06-openai-element-distinctness-bound. Web query returned nothing dated 6 Dec; newest items 1-4 Dec (Perplexity postmortem, Sanders speech, DeepSeek systemic-risk policy withholding frontier weights (Reuters 3 Dec, FUTURE HOOK if primary policy text is fetchable), OpenAI countersues Apple, Caristo heart-risk AI NHS approval (corporate/secondary), Open EuroLLM Prelude 9B, Anthropic India lab). aiweekly 12-06 edition 404. ADDED radar-kidney-screening (8.0, light) from the 12-06 FUTURE HOOK after fetching the full open-access Nature Health article (4 Dec)."
     }
   ]
 }
