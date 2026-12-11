@@ -1,0 +1,525 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'metr-acceleration-redactions')!;
+---
+
+<style is:global>
+.phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+.metr-acceleration-redactions-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+/* ---------- shared ---------- */
+  .mar-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .mar-cap { font-size: 0.72rem; color: var(--muted); font-style: italic; padding: 0.6rem 1rem; border-top: 1px solid var(--border); background: var(--surface2); line-height: 1.5; }
+  .mar-analysis { display: inline-block; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--story); border: 1px solid var(--story); border-radius: 3px; padding: 0.2rem 0.55rem; margin: 0 0 0.9rem; }
+  .mar-analysis-note { font-size: 0.85rem; color: var(--muted); font-style: italic; margin-top: -0.4rem; }
+  .mar-bar { display: block; width: 100%; height: 0.95rem; background: #000; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(232,232,232,0.16); }
+  .mar-ibar { display: inline-block; width: 4.2em; height: 0.95em; vertical-align: -0.14em; margin: 0 0.12em; background: #000; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(232,232,232,0.16); }
+
+  /* ---------- Reenactment 1: redacted document ---------- */
+  .mar-doc { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; margin: 2rem 0; }
+  .mar-doc-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.55rem 1rem; background: var(--story-dark); border-bottom: 2px solid var(--story); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--story); }
+  .mar-doc-head span:last-child { color: #a8a8a8; letter-spacing: 0.1em; }
+  .mar-doc-sub { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: var(--muted); padding: 0.9rem 1.2rem 0.3rem; }
+  .mar-doc-lede { margin: 0 1.2rem 1rem; padding: 0.2rem 0 0.2rem 0.9rem; border-left: 3px solid var(--story); font-family: Georgia, 'Times New Roman', serif; font-size: 0.92rem; line-height: 1.65; color: var(--text); }
+  .mar-doc-lede .mar-stamp { display: inline-block; margin-left: 0.4rem; font-family: 'Courier New', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--story); border: 1px solid var(--story); border-radius: 2px; padding: 0 0.35rem; vertical-align: 0.1em; }
+  .mar-ledger { border-top: 1px solid var(--border); }
+  .mar-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem; padding: 0.65rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.04); align-items: center; }
+  .mar-row-head { padding-top: 0.55rem; padding-bottom: 0.45rem; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .mar-row-label { font-size: 0.8rem; line-height: 1.45; color: var(--text); }
+  .mar-row-src { display: block; margin-top: 0.15rem; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .mar-doc-foot { padding: 0.8rem 1.2rem; font-family: 'Courier New', monospace; font-size: 0.74rem; line-height: 1.6; color: var(--text); background: rgba(56,189,248,0.05); border-top: 1px solid var(--border); }
+  .mar-doc-foot b { color: var(--story); }
+  @media (max-width: 600px) {
+    .mar-row { grid-template-columns: 1fr; gap: 0.4rem; }
+    .mar-row-head span:last-child { display: none; }
+    .mar-doc-head { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+  }
+
+  /* ---------- Reenactment 2: public vs private wording ---------- */
+  .mar-split { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; margin: 2rem 0; }
+  .mar-split-title { padding: 0.55rem 1rem; background: var(--surface2); border-bottom: 1px solid var(--border); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .mar-split-claim { padding: 0.7rem 1.2rem 0; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: var(--story); }
+  .mar-split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid var(--border); }
+  .mar-split-cell { padding: 0.6rem 1.2rem 1rem; }
+  .mar-split-cell + .mar-split-cell { border-left: 1px solid var(--border); }
+  .mar-split-tag { display: block; margin-bottom: 0.4rem; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .mar-split-text { font-family: Georgia, 'Times New Roman', serif; font-size: 0.86rem; line-height: 1.65; color: var(--text); margin: 0; }
+  .mar-split-note { margin: 0; padding: 0.8rem 1.2rem; border-left: 3px solid var(--story); font-family: 'Courier New', monospace; font-size: 0.74rem; line-height: 1.6; color: var(--text); background: rgba(56,189,248,0.05); }
+  .mar-split-note b { color: var(--story); }
+  @media (max-width: 700px) {
+    .mar-split-row { grid-template-columns: 1fr; }
+    .mar-split-cell + .mar-split-cell { border-left: none; border-top: 1px dashed var(--border); }
+  }
+
+  /* ---------- Reenactment 3: correspondence timeline ---------- */
+  .mar-tl { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; margin: 2rem 0; }
+  .mar-tl-title { padding: 0.55rem 1rem; background: var(--surface2); border-bottom: 1px solid var(--border); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .mar-tl-list { list-style: none; margin: 0; padding: 1.2rem 1.2rem 0.2rem; position: relative; }
+  .mar-tl-list::before { content: ''; position: absolute; left: calc(1.2rem + 0.44rem); top: 1.6rem; bottom: 2.4rem; width: 2px; background: linear-gradient(var(--story), var(--border)); }
+  .mar-tl-item { position: relative; padding: 0 0 1.3rem 2.1rem; }
+  .mar-tl-dot { position: absolute; left: 0; top: 0.2rem; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--story); box-shadow: 0 0 0 3px var(--surface); }
+  .mar-tl-when { font-family: 'Courier New', monospace; font-size: 0.72rem; letter-spacing: 0.06em; font-weight: 700; color: var(--story); }
+  .mar-tl-gap { display: inline-block; margin-left: 0.45rem; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--story); border: 1px solid var(--story); border-radius: 2px; padding: 0 0.3rem; vertical-align: 0.08em; }
+  .mar-tl-who { display: block; margin-top: 0.15rem; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .mar-tl-text { margin: 0.3rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--text); }
+  .mar-tl-quote { margin: 0.45rem 0 0; padding-left: 0.7rem; border-left: 2px solid var(--border); font-size: 0.8rem; line-height: 1.55; font-style: italic; color: var(--muted); }
+  .mar-tl-open .mar-tl-dot { background: var(--surface); border: 2px dashed var(--story); animation: mar-pulse 3s ease-in-out infinite; }
+  .mar-tl-open .mar-tl-text { color: var(--muted); font-style: italic; }
+  @keyframes mar-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px var(--surface), 0 0 0 3px rgba(56,189,248,0); }
+    50% { box-shadow: 0 0 0 3px var(--surface), 0 0 0 9px rgba(56,189,248,0.16); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mar-tl-open .mar-tl-dot { animation: none; }
+  }
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+    <section class="section" id="invitation">
+      <h2><span class="num">01 — Context</span>The Invitation</h2>
+      <p>On 5 November 2026, the AI evaluation nonprofit METR published its judgment on how fast Anthropic is now moving. Anthropic, it wrote, is "likely improving the capabilities of their models on well-specified tasks at around twice the rate they did between March 2024 and October 2025." The next sentence set the bounds: "This estimate is given with high uncertainty; we would not be surprised if the true acceleration was closer to 1.3x or 3x the historical rate." In a redaction summary at the top of the same document, METR disclosed that "Anthropic redacted a majority of the evidence we found most informative for these conclusions."</p>
+      <p>By METR's own account, the arrangement behind those sentences was generous. From August 12 to October 29, METR staff ran "a high-access evaluation at Anthropic to assess the degree to which AI is accelerating AI R&amp;D." The engagement was extended from four weeks to eleven. The authors, Tom Cunningham, Nate Rush, Parker Whitfill and Hjalmar Wijk, were four primary authors (2.5 full-time equivalents), with two more METR employees "supporting and overseeing" the work. METR says Anthropic "offered unprecedented access to internal data on their AI R&amp;D process," "shared more information than was initially scoped for this project," and that "broadly the access provided surpassed our expectations." The result was a Full Report of roughly 100 pages, delivered to Anthropic. Shortly after the work began, Anthropic also asked METR to review the automated-R&amp;D section of its August 2026 Risk Report, and METR agreed.  METR notes that this is a separate effort from Anthropic's 15 October update on independent evaluators.</p>
+      <p>METR took no money. "Per our standard approach, we did not take payment from Anthropic," it wrote. Its staff worked on Anthropic devices "for security reasons," and Anthropic supplied free tokens. The publication terms were set in the contract. METR would submit proposed public findings for review; Anthropic could require redaction of confidential or non-public information; the two would "discuss redactions in good faith, with Anthropic’s redaction requests controlling." METR's summary is shorter: "Anthropic had unilateral redaction rights over all non-public information in this report." In return, METR kept the right to say whether redactions happened and "whether or not any findings depended significantly on redacted information."</p>
+      <p>METR is also plain that it is not a neutral instrument. Its disclosures say that "if we are too critical of Anthropic for access limitations or making particular redactions, this might make other companies or Anthropic itself less willing to work with us in the future," and that its "work with nonpublic models and use of free tokens incentivize a cordial relationship with AI companies." At the start of the project, one team member was "in discussions with Anthropic about a possible role," received an offer, and declined it; the same person held equity in a competitor as a former employee. METR required an unconflicted colleague to check all of that person's work, and says no one on the project held Anthropic equity.</p>
+    </section>
+
+    <div class="phantom-wrap">
+      <canvas class="metr-acceleration-redactions-canvas" aria-hidden="true"></canvas>
+    </div>
+    <p class="canvas-note"><strong>The Aperture</strong> — Rows of sky-blue ticks rise left to right as the evidence of acceleration. Black redaction bars slide across and cover most of them, leaving a few apertures that one bright witness node reaches through, while dim public dots at the edge see only a faint rising conclusion line. A late bar cracks open a few pixels and closes again with nothing crossing, then the bars retract and the cycle restarts.</p>
+
+    <section class="section" id="finding">
+      <h2><span class="num">02 — The Finding</span>Twice the Rate, Probably</h2>
+      <p>METR's central claim is narrow and heavily qualified. It concerns a rate of progress, not a level of capability: Anthropic is likely improving its models on well-specified tasks at around twice the pace of its own March 2024 to October 2025 baseline. METR gives the estimate "with high uncertainty," and says 1.3x or 3x would not surprise it. The team did not fully agree. METR reports "significant uncertainty and internal disagreements on the team," says "most METR staff who worked on this project" hold the view, and adds that it has "additional uncertainty in how this acceleration translates to broader and less well-specified tasks."</p>
+      <p>The most legible evidence is a benchmark index. Since October 2025, scores on AECI, "Anthropic’s version of the Epoch Capabilities Index," "have been growing at an estimated 1.9x the pre-October 2025 rate [95% confidence interval: 1.5–2.8x], implying that Anthropic has made roughly two years of historical progress over the last year." The number moves with method. "Robustness analyses find acceleration rates between 1.1x and 2.9x," METR writes. Fitted against all frontier models rather than Anthropic's alone, the estimate falls to about 1.4x; METR sets out two plausible interpretations, one under which 1.4x is more accurate and one under which 1.9x is closer. It notes that Anthropic's models "had a lower historical growth rate on AECI than the broader industry frontier before late 2025, which could explain some of the acceleration," and that the AECI result "could be explained by overfitting to the benchmark distribution or otherwise be an artifact of the AECI methodology." Interviews with Anthropic researchers gave "a quite wide range of estimates, but centered around a 2x acceleration." None of this is a reading off a dial. It is the material for a judgment METR still labels likely, inside a band from 1.3x to 3x.</p>
+      <p>On cause, METR is more tentative still. "We guess that a majority (perhaps ≈80%) of the current (October 2026) acceleration is due to AI," it writes. Of the earlier period, it says: "The acceleration in late 2025 was likely influenced by non-AI factors." The AI contribution is mostly help, not autonomy: "We were told that R&amp;D is accelerated primarily via AI assistance rather than fully autonomous contributions, but there are some signs that fully autonomous contributions will play a larger role soon." One alternative METR rules out firmly: "We are confident that the acceleration was not due to an acceleration in the scaling of training compute."</p>
+      <p>Then there is the evidence the public cannot see. "Beyond the AECI evidence, we also saw redacted evidence that significantly informed our view on this question, and made us take this apparent ≈2x acceleration more seriously," METR writes. "It also gave us some indication that acceleration could be above 2x and increasing over time, though we would be surprised if it was significantly higher." That is METR's account of material no outsider can check, and the estimate it published from all of this is still a likely 2x, with 1.3x or 3x unsurprising. Looking ahead, METR "did not identify any clear bottlenecks" to compounding acceleration, but says its understanding "evolved several times," that "we may be missing important bottlenecks," and that "there is a significant risk that further capabilities progress could lead to even faster acceleration over the coming year."</p>
+      <p>Two limits define what the finding is not. METR states: "In this assessment, we do not pay special attention to the thresholds set in the RSP," Anthropic's Responsible Scaling Policy. METR's likely-2x estimate (with 1.3x or 3x not surprising to it) is not a ruling that any policy line was met. And in its companion review, METR wrote that "significantly greater acceleration would likely be necessary to enable the kinds of catastrophic risks described in Anthropic’s scenarios of concern."</p>
+      <p>Anthropic does not dispute the headline. In a 4 December letter to Parliament it wrote: "We broadly agree with the report’s conclusions." Its public Risk Report for August 2026, published before METR's assessment was finished (METR submitted its final report on 3 November), had already described the stakes in the company's own voice: "We don’t believe our current risk mitigations are sufficient to keep risks low in a world of highly automated or dramatically accelerated R&amp;D." It called it "plausible that this threat model will become a major concern in the next 6–12 months," and said it was improving its mitigations "bearing in mind that we may cross this threshold in the coming year."</p>
+    </section>
+
+    <section class="section" id="redactions">
+      <h2><span class="num">03 — The Redactions</span>A Majority of the Evidence</h2>
+      <p>METR's redaction summary sits at the top of the report, before the executive summary. Its key sentence reads in full: "While we were able to freely share our highest-level conclusions about risk, Anthropic redacted a majority of the evidence we found most informative for these conclusions." The claim is precise. It does not say most of the report was withheld. It says most of the evidence METR relied on hardest was. METR's list of what it "could not communicate" begins with "Our more detailed estimates of acceleration and attribution to AI usage for key areas of the model training pipeline" and ends with "Forecasts of metrics for future models." It adds: "Some of these redactions are themselves challenging to describe clearly without revealing sensitive information we have been asked to redact."</p>
+
+      <figure class="mar-doc" aria-labelledby="mar-doc-cap">
+        <div class="mar-doc-head">
+          <span>METR · Independent Assessment · 5 Nov 2026</span>
+          <span>Public version</span>
+        </div>
+        <div class="mar-doc-sub">Highest-level conclusion</div>
+        <p class="mar-doc-lede">"As of October 2026, Anthropic is likely improving the capabilities of their models on well-specified tasks at around twice the rate they did between March 2024 and October 2025. This estimate is given with high uncertainty; we would not be surprised if the true acceleration was closer to 1.3x or 3x the historical rate."<span class="mar-stamp">Published</span></p>
+        <div class="mar-ledger">
+          <div class="mar-row mar-row-head">
+            <span>Evidence METR describes</span>
+            <span>As published</span>
+          </div>
+          <div class="mar-row">
+            <span class="mar-row-label">"Our more detailed estimates of acceleration and attribution to AI usage for key areas of the model training pipeline."<span class="mar-row-src">METR: could not communicate</span></span>
+            <span><span class="mar-bar" aria-hidden="true"></span><span class="mar-sr">Not published.</span></span>
+          </div>
+          <div class="mar-row">
+            <span class="mar-row-label">"Measurements of internal capabilities: key intermediate measures"<span class="mar-row-src">METR table: shared with METR, yes · described in public report, no</span></span>
+            <span><span class="mar-bar" aria-hidden="true"></span><span class="mar-sr">Not published.</span></span>
+          </div>
+          <div class="mar-row">
+            <span class="mar-row-label">"Algorithmic progress estimates"<span class="mar-row-src">METR table: shared with METR, yes · described in public report, no</span></span>
+            <span><span class="mar-bar" aria-hidden="true"></span><span class="mar-sr">Not published.</span></span>
+          </div>
+          <div class="mar-row">
+            <span class="mar-row-label">"Forecasts of metrics for future models."<span class="mar-row-src">METR: could not communicate</span></span>
+            <span><span class="mar-bar" aria-hidden="true"></span><span class="mar-sr">Not published.</span></span>
+          </div>
+        </div>
+        <div class="mar-doc-foot">AI Evaluator Forum checklist (AEF-1), item 4.1 · "The evaluator shared sufficient methodological details to allow for independent review of the results." · <b>No</b> · "This was not possible due to redaction requirements."</div>
+        <figcaption class="mar-cap" id="mar-doc-cap">Illustrative layout, not a facsimile of METR's report. The conclusion, row labels and checklist line are quoted from METR's public report. The black bars are decorative: the redacted values are unknown, and bar length does not represent how much material was withheld.</figcaption>
+      </figure>
+
+      <p>The order of events is in METR's list of key dates. On 22 October, METR delivered the Full Report to Anthropic. On 25 October, Anthropic shared redaction guidance. On 26 October, METR sent a draft of the public report. From 27 to 29 October, "Anthropic tightens the redaction guidance, and METR iterates on the public report as a result." On 29 October the two agreed an extension of about five days; METR submitted the final public report on 3 November, and it went up on 5 November. METR's own checklist records that Anthropic did not unduly delay disclosure based on the content of the results. METR's account does not say why the guidance changed.</p>
+      <p>Anthropic has given its reason twice. METR reports that Anthropic described the redactions as "aimed at removing confidential information that could accelerate other AI developers." In its own words to Parliament, Anthropic wrote: "These redactions removed confidential information, which is highly commercially sensitive, and which could accelerate other AI developers." The same pattern appears in a document METR did not write. Anthropic's public Risk Report says of its internal leading indicators of acceleration: "The nature of these indicators, and trends in them, are sensitive and not included in the public version of this report." That report also says its section on AI R&amp;D acceleration, Section 3.5, is the only part redacted even in the version shared with all regular-clearance Anthropic staff, because it covers "internally compartmentalized and commercially sensitive details of our AI R&amp;D development process."</p>
+      <p>METR attached a footnote to its redaction summary, and it limits how the redactions can fairly be read: "We agree that Anthropic’s redactions were limited to confidential information that could potentially accelerate other AI developers, though most of the redacted information was very high-level. We do not make a comment on whether these redactions were justified overall, since we do not think METR is well positioned to weigh a company’s business interest in preserving this confidential information against the public’s interest in better understanding the risks from AI development." Discussing the information Anthropic provided, METR writes that it is "extremely unlikely Anthropic was actively trying to mislead us," that "All redactions that were important for our conclusions are covered by our descriptions in that table or other in-line descriptions in the report," and that "All the information in METR’s public report was affirmatively approved for release by Anthropic." That includes the sentences describing the redactions.</p>
+      <p>METR is equally direct about the cost. In its checklist against the AI Evaluator Forum's AEF-1 standard, the item on independent review is marked No: "This was not possible due to redaction requirements." The item "The system provider did not have authority to redact results to conceal concerning findings" is also marked No, with the note "Anthropic had unilateral redaction rights." That entry records that Anthropic had the power to redact; METR does not say the power was used that way. The report's own verdict on transparency is that it "does not achieve ‘transparency about evidence’," and that "the public has to rely on METR’s judgment much more than would be ideal, given the weight of the questions answered here."</p>
+    </section>
+
+    <section class="section" id="mechanism">
+      <h2><span class="num">04 — The Mechanism</span>Why a Check Is Hard</h2>
+      <span class="mar-analysis">Analysis</span>
+      <p class="mar-analysis-note">This section is The AI Files' reading of the documents, not a finding by METR or Anthropic.</p>
+      <p>Nothing in the record describes the redaction rights being added or changed after the engagement began. They were in the contract, and METR published that fact. That a gap would open between what METR saw and what the public can check was part of the engagement's design, agreed by both parties; how large it became depended on redaction guidance that Anthropic issued on 25 October and tightened on 27 to 29 October.</p>
+      <p>The stated reason is not frivolous on its face. Measurements of where a lab's training pipeline is speeding up are, plausibly, information about how it builds models. METR, which saw the material, agrees the redactions stayed within that category and declines to weigh the business interest against the public one. Read together, the documents describe a structural problem rather than a dispute over motive. By Anthropic's own account, the evidence that would let outsiders check whether AI is speeding up AI is the kind of information that could speed up its rivals. That is not all that was withheld. METR's table also marks algorithmic progress estimates, measurements of key R&amp;D inputs, and details of bottlenecks and forecasts as not described in the public report, and METR calls most of the redacted information "very high-level."</p>
+      <p>That leaves one outside evaluator, as far as the published documents show, who has seen the evidence. The contract provided for a METR-internal copy of the Full Report, lightly redacted, for sharing with METR staff. METR notes: "this report was not created during the process for timing reasons." The evaluator has told readers where its incentives point: toward continued access and a cordial relationship. It disclosed one more pressure. Anthropic gave "significant feedback" on METR's Risk Report Review about "communication clarity," and METR writes: "In some cases we felt this feedback toward METR staff was overly forceful, but Anthropic was receptive to our feedback on this point and we hope to develop more detailed processes and guidelines for this in the future. We do not think the final assessment or the Risk Report Review is significantly distorted by this." Each safeguard here is a disclosure by METR about METR. It is also the limit of what the public can check.</p>
+      <p>Anthropic has named the cost itself: "We accept that this makes it hard for others to verify METR’s work. This is a trade-off, and one that we continue to assess."</p>
+      <p>The companion review shows what the gap between seen and shown looks like at the level of a single sentence. METR reviewed the automated-R&amp;D section of Anthropic's August 2026 Risk Report, and Anthropic approved a redacted version of that review for release on 29 October. In it, METR set public sentences beside private ones, with Anthropic's redactions marked. The public report rated Anthropic's risk from automated R&amp;D as "Low," adding that the company was "less confident in this assessment than we were in prior risk reports," partly "because we are seeing early signs of acceleration."</p>
+
+      <figure class="mar-split" aria-labelledby="mar-split-cap">
+        <div class="mar-split-title">Anthropic Risk Report, August 2026 · public text beside private text, as METR set them out</div>
+
+        <div class="mar-split-claim">Leading indicators</div>
+        <div class="mar-split-row">
+          <div class="mar-split-cell">
+            <span class="mar-split-tag">Public report</span>
+            <p class="mar-split-text">"Our leading indicators point to a picture of meaningful acceleration starting in early-to-mid 2025, though by less than a factor of 2."</p>
+          </div>
+          <div class="mar-split-cell">
+            <span class="mar-split-tag">Private report, as quoted by METR</span>
+            <p class="mar-split-text">"At our central estimate of the current rate of <span class="mar-ibar" aria-hidden="true"></span><span class="mar-sr">[redacted]</span> progress (<span class="mar-ibar" aria-hidden="true"></span><span class="mar-sr">[redacted]</span>×/yr), <span class="mar-ibar" aria-hidden="true"></span><span class="mar-sr">[redacted]</span> progress rates have less than doubled even if we attributed all of the observed speedup to AI assistance."</p>
+          </div>
+        </div>
+
+        <div class="mar-split-claim">Attribution to AI</div>
+        <div class="mar-split-row">
+          <div class="mar-split-cell">
+            <span class="mar-split-tag">Public report</span>
+            <p class="mar-split-text">"We believe our internal AI R&amp;D efforts are significantly faster than they would be without AI assistance, but not yet by a factor of 2 (though we are uncertain and measurement is difficult)."</p>
+          </div>
+          <div class="mar-split-cell">
+            <span class="mar-split-tag">Private report, as quoted by METR</span>
+            <p class="mar-split-text">"Our central estimates of the speedup of AI R&amp;D progress relative to an unassisted counterfactual are slightly less than a factor of 2 for <span class="mar-ibar" aria-hidden="true"></span><span class="mar-sr">[redacted]</span>. … we would guess this is more likely to be an overestimate than an underestimate; nonetheless, we have enough uncertainty that it seems plausible we do exceed this factor of 2 overall."</p>
+          </div>
+        </div>
+
+        <p class="mar-split-note"><b>METR's notes:</b> the rate implied by the private figures for the redacted leading indicator is <b>1.97</b>, "this is our calculation," not a number in the private report. METR's own range for these indicators: <b>1.3 to 2.8</b>. On attribution, METR writes that it "broadly agree[s] with the private risk report’s assessment of the evidence at the time."</p>
+        <figcaption class="mar-cap" id="mar-split-cap">Quotations are verbatim as METR presents them in its review; black bars stand where METR's text shows "[redacted]." Layout illustrative. Neither column is marked true or false. METR's objection is to how the public text framed the evidence and the uncertainty, which it says the public text understated; METR does not call the public sentences false.</figcaption>
+      </figure>
+
+      <p>METR's note on the first pair is arithmetic. "The 1.97 figure does not appear in the private report; this is our calculation," it writes. That is below 2. METR's objection is to framing: it believes a reader would take "less than a factor of 2" to mean meaningfully below 2, "thus it is surprising that the private risk report’s figures imply 1.97. A better description would seem to be “around 2.”" METR's own analysis of the same indicators, redacted from its report, "finds a range of reasonable estimates, between 1.3 and 2.8." The 1.97 describes one redacted leading indicator. Anthropic's policy threshold is defined on aggregate capabilities plus a test of whether the speed-up is attributable to automation, so the figure is not a measurement against that line. Anthropic's report itself calls that threshold "a potential early warning, rather than evidence that the threat has already materialized," and reserves its most acute concern for a "super-exponential" regime far beyond a doubling.</p>
+      <p>METR's broader verdict is critical and bounded. It believes "the public risk report understated the evidence for acceleration in both AECI and the leading indicators, and also understated uncertainty expressed in the private unredacted report about counterfactual acceleration." It says the public conclusion on the threshold "seems overconfident" and relies on "contestable judgment calls." It also concedes that the first paragraph of the public text "does express uncertainty about the overall acceleration." On whether Anthropic's models had crossed their early warning threshold by 15 July, METR says it is "plausible," while "both METR’s researchers on this project and Anthropic’s relevant staff lean toward it not having been crossed." The documents contain no Anthropic response to the review. The disagreement, as METR frames it, is over how the evidence and the uncertainty were presented, and the underlying figures a reader would need to judge that are, again, the redacted part.</p>
+    </section>
+
+    <section class="section" id="committee">
+      <h2><span class="num">05 — Consequence</span>The Committee</h2>
+      <p>On 27 November, Rt Hon Liam Byrne MP, chair of the House of Commons Business, Innovation, Science and Trade Committee, wrote to Pip White, Anthropic's Head of UK and Ireland. "I write to request a full and unredacted version of METR's Report on AI Research and Development Acceleration at Anthropic in October 2026, published on 5 November 2026," the letter began. Byrne asked Anthropic to "explain the basis on which the redactions were made," and asked for a response "by Friday 4 December." His letter said METR had reported that Anthropic "redacted substantial portions of the report before publication, including much of the evidence it considered “most informative”." That is Byrne's paraphrase. METR's own words were narrower: a majority of the evidence it found most informative.</p>
+
+      <figure class="mar-tl" aria-labelledby="mar-tl-cap">
+        <div class="mar-tl-title">The correspondence · as published by the Committee</div>
+        <ol class="mar-tl-list">
+          <li class="mar-tl-item">
+            <span class="mar-tl-dot" aria-hidden="true"></span>
+            <time class="mar-tl-when" datetime="2026-11-27T12:15">27 Nov · 12:15</time>
+            <span class="mar-tl-who">Byrne to Anthropic</span>
+            <p class="mar-tl-text">Requests "a full and unredacted version" of METR's report and the basis for the redactions. Reply requested by Friday 4 December.</p>
+          </li>
+          <li class="mar-tl-item">
+            <span class="mar-tl-dot" aria-hidden="true"></span>
+            <time class="mar-tl-when" datetime="2026-12-04T14:45">4 Dec · 14:45</time>
+            <span class="mar-tl-who">Anthropic to Byrne · declines the 27 Nov request</span>
+            <p class="mar-tl-text">"we are not able to provide the Committee with the unredacted report or with the omitted information."</p>
+            <p class="mar-tl-quote">"We accept that this makes it hard for others to verify METR’s work. This is a trade-off, and one that we continue to assess."</p>
+          </li>
+          <li class="mar-tl-item">
+            <span class="mar-tl-dot" aria-hidden="true"></span>
+            <time class="mar-tl-when" datetime="2026-12-04T15:35">4 Dec · 15:35</time><span class="mar-tl-gap">+50 min</span>
+            <span class="mar-tl-who">Byrne to Anthropic</span>
+            <p class="mar-tl-text">Asks again, this time for a copy "on a confidential basis by Friday 11 December."</p>
+            <p class="mar-tl-quote">"that does not preclude its confidential disclosure to a parliamentary committee undertaking essential scrutiny."</p>
+          </li>
+          <li class="mar-tl-item mar-tl-open">
+            <span class="mar-tl-dot" aria-hidden="true"></span>
+            <time class="mar-tl-when" datetime="2026-12-11">11 Dec</time>
+            <span class="mar-tl-who">Deadline</span>
+            <p class="mar-tl-text">No outcome at time of writing (8 December).</p>
+          </li>
+        </ol>
+        <figcaption class="mar-cap" id="mar-tl-cap">Times are when each letter was published on the Committee's website, not when it was sent. Quotations verbatim from the published letters; layout illustrative.</figcaption>
+      </figure>
+
+      <p>Anthropic's reply, dated 4 December and published by the Committee that afternoon, restated METR's finding and said "We broadly agree with the report’s conclusions." It gave the redaction rationale in full, then the answer: "Given the sensitivity of this information, we are not able to provide the Committee with the unredacted report or with the omitted information." It included the trade-off sentence quoted earlier. "METR’s findings are serious, and it is right that the Committee is examining these developments," it went on, pointing to a new essay by chief executive Dario Amodei "outlining five principles for AI safety legislation, including a speed limit on recursive self-improvement to make sure humans stay in the loop of AI development." The letter says Anthropic "has begun taking voluntary steps towards these principles." The essay and those steps are described here only as the letter describes them. The letter also cites Anthropic's work with the AI Security Institute; it does not say whether the Institute has seen the unredacted report.</p>
+      <p>Fifty minutes after Anthropic's reply was published, the Committee published a second letter from Byrne. "I write to request, on a confidential basis, a copy of the unredacted report." He accepted part of Anthropic's argument and rejected its conclusion: "While I recognise the case for withholding commercially sensitive material from publication, that does not preclude its confidential disclosure to a parliamentary committee undertaking essential scrutiny." The report, he wrote, "raises issues of significant public interest, including the pace of progress in frontier AI development and the extent to which AI systems may be contributing to their own improvement," and his Committee "must have access to evidence that allows us to judge the risks faced by our country and constituents." He also wrote that Anthropic's reasoning "reinforces concerns that fronter [sic] AI companies are prioritising competition with their peers over public safety." That is his view, not a finding. The new deadline is Friday 11 December.</p>
+      <p>Both letters are requests. Nothing in the published correspondence says the Committee can compel disclosure. Anthropic declined the 27 November request; the confidential request is not due until 11 December. Several things are not in the published documents reviewed for this story: any Anthropic response to METR's critique of its Risk Report; whether the AI Security Institute or any other government body has seen the unredacted evidence; and, beyond the fact that METR delivered the Full Report to Anthropic, who else holds it.</p>
+      <p>As of 8 December, this is where it stands. The Committee has asked, in writing, for a confidential copy of the unredacted report by 11 December. Anthropic has said that "this makes it hard for others to verify METR’s work," and that the trade-off is one it will "continue to assess." METR has said the public must rely on its judgment "much more than would be ideal." The record contains no answer yet. That leaves a concrete question. If the report does reach the Committee, can a confidential channel give a committee of MPs enough to check a finding for which, in METR's words, "the public has to rely on METR's judgment much more than would be ideal"? And what would the Committee check, and who would do the checking?</p>
+    </section>
+  </div>
+</StoryLayout>
+
+<script>
+(function () {
+  const canvas = document.querySelector('.metr-acceleration-redactions-canvas') as HTMLCanvasElement;
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+
+  // --- Palette ---
+  const cs = getComputedStyle(canvas);
+  const BG = (cs.getPropertyValue('--bg') || '').trim() || '#0d0d0d';
+  let STORY = (cs.getPropertyValue('--story') || '').trim() || '#38bdf8';
+  function hexToRgb(h: string): number[] {
+    let s = h.replace('#', '');
+    if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    const n = parseInt(s, 16);
+    if (isNaN(n) || s.length !== 6) return [56, 189, 248];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const SC = hexToRgb(STORY);
+  const SR = SC[0], SG = SC[1], SB = SC[2];
+  function story(a: number) { return 'rgba(' + SR + ',' + SG + ',' + SB + ',' + a.toFixed(3) + ')'; }
+  function off(a: number) { return 'rgba(232,232,232,' + a.toFixed(3) + ')'; }
+
+  // --- Timeline (frames at 60fps) ---
+  const CYCLE = 1440;
+  const P2 = 280, P3 = 720, P4 = 1060, P5 = 1200;
+  const BAR_DUR = 180, BAR_STAGGER = 46;
+  const ROWS = 6, COLS = 12, NT = ROWS * COLS, NPUB = 7;
+  const STATIC_FRAME = 1000;
+
+  // --- State ---
+  let W = 0, H = 0, raf = 0, frame = 0, visible = true;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const noise = new Float32Array(NT);
+  const baseA = new Float32Array(NT);
+  const tx = new Float32Array(NT);
+  const ty = new Float32Array(NT);
+  const tAp = new Uint8Array(NT);
+  for (let i = 0; i < NT; i++) {
+    noise[i] = Math.random();
+    baseA[i] = 0.55 + Math.random() * 0.3;
+  }
+  const apRowOf = new Int8Array(ROWS).fill(-1);
+  const AP_ROWS = [0, 2, 3, 5];
+  const AP_FRAC = [0.62, 0.38, 0.78, 0.5];
+  for (let k = 0; k < AP_ROWS.length; k++) apRowOf[AP_ROWS[k]] = k;
+  const AP_W = 46;
+  const SLIT_ROW = 4;
+
+  function clamp01(v: number) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t: number) { t = clamp01(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function ramp(c: number, a: number, b: number) { return clamp01((c - a) / (b - a)); }
+
+  // --- Resize ---
+  const ro = new ResizeObserver(() => {
+    const dpr = window.devicePixelRatio || 1;
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (prefersReduced) draw();
+  });
+  ro.observe(canvas);
+
+  // --- Draw ---
+  function draw() {
+    if (W === 0 || H === 0) return;
+    const f = prefersReduced ? STATIC_FRAME : frame;
+    const c = f % CYCLE;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, W, H);
+
+    // Geometry
+    const Lt = W * 0.1;
+    const R = W * 0.87;
+    const S = R - Lt;
+    const Lb = Lt + W * 0.06;
+    const top = 40;
+    const rowH = (H - 80) / ROWS;
+    const maxH = rowH * 0.72;
+    const drift = f * 0.25;
+    const wx = W * 0.05, wy = H / 2;
+
+    // Envelopes
+    const barAlpha = c < P5 ? 1 : 1 - ease(ramp(c, P5, P5 + 180));
+    const e3 = ease(ramp(c, P3, P3 + 90)) * (1 - ease(ramp(c, P5, P5 + 90)));
+    const witnessBright = 0.55 + 0.35 * e3;
+    const pulse = 0.5 + 0.5 * Math.sin(f * 0.035);
+
+    // Ambient lattice (static texture)
+    ctx.fillStyle = off(0.045);
+    for (let gy = 20; gy < H; gy += 36) {
+      for (let gx = 18; gx < W; gx += 36) ctx.fillRect(gx, gy, 1.5, 1.5);
+    }
+
+    // Bar geometry per row
+    // bx(row) = left edge of bar
+    // Ticks
+    for (let i = 0; i < NT; i++) {
+      const row = (i / COLS) | 0;
+      const col = i % COLS;
+      const baseOff = col * (S / COLS) + row * (S / COLS) * 0.37;
+      const x = Lt + ((((baseOff - drift) % S) + S) % S);
+      const u = (x - Lt) / S;
+      const h = 5 + maxH * Math.pow(u, 1.4) * (0.85 + 0.15 * noise[i]);
+      const rowTop = top + row * rowH;
+      const yBase = rowTop + rowH - 6;
+
+      const s = c - (P2 + row * BAR_STAGGER);
+      const p = ease(s / BAR_DUR);
+      const bx = R - p * (R - Lb);
+      let cov = clamp01((x - bx) / 8 + 0.5);
+      let inAp = 0;
+      const ak = apRowOf[row];
+      if (ak >= 0 && p > 0.9) {
+        const ax = Lb + AP_FRAC[ak] * (R - Lb);
+        if (Math.abs(x - ax) < AP_W / 2 - 3) { cov = 0; inAp = 1; }
+      }
+      cov *= barAlpha;
+      const edge = clamp01((x - Lt) / 24) * clamp01((R - x) / 24);
+      const a = baseA[i] * (1 - cov) * edge;
+      tx[i] = x;
+      ty[i] = yBase - h;
+      tAp[i] = inAp && barAlpha > 0.5 ? 1 : 0;
+      if (a > 0.005) {
+        ctx.fillStyle = story(a);
+        ctx.fillRect(x - 1, yBase - h, 2, h);
+      }
+    }
+
+    // Bars
+    for (let row = 0; row < ROWS; row++) {
+      const s = c - (P2 + row * BAR_STAGGER);
+      if (s <= 0 || barAlpha <= 0.002) continue;
+      const p = ease(s / BAR_DUR);
+      const bx = R - p * (R - Lb);
+      const w = R - bx;
+      if (w < 1) continue;
+      const y = top + row * rowH + 2;
+      const hh = rowH - 4;
+      const ak = apRowOf[row];
+      ctx.globalAlpha = barAlpha;
+      ctx.fillStyle = '#000000';
+      ctx.strokeStyle = off(0.14);
+      ctx.lineWidth = 1;
+      if (ak >= 0 && p > 0.9) {
+        const ax = Lb + AP_FRAC[ak] * (R - Lb);
+        const a0 = ax - AP_W / 2, a1 = ax + AP_W / 2;
+        ctx.fillRect(a1, y, R - a1, hh);
+        ctx.strokeRect(a1 + 0.5, y + 0.5, R - a1 - 1, hh - 1);
+        ctx.fillRect(bx, y, Math.max(0, a0 - bx), hh);
+        ctx.strokeRect(bx + 0.5, y + 0.5, Math.max(0, a0 - bx) - 1, hh - 1);
+      } else {
+        ctx.fillRect(bx, y, w, hh);
+        ctx.strokeRect(bx + 0.5, y + 0.5, w - 1, hh - 1);
+      }
+      ctx.globalAlpha = 1;
+
+      // Faint red seal hairline on leading edge
+      const sealT = s - BAR_DUR;
+      if (sealT >= 0 && sealT < 12) {
+        ctx.fillStyle = 'rgba(255,77,77,' + (0.35 * (1 - sealT / 12)).toFixed(3) + ')';
+        ctx.fillRect(bx, y, 1, hh);
+      }
+    }
+
+    // Pending request: a slit opens in one bar, nothing crosses
+    const slitX = Lb + 0.55 * (R - Lb);
+    const slitY = top + SLIT_ROW * rowH + 2;
+    const slitH = rowH - 4;
+    let g = 0;
+    if (c >= P4 && c < P4 + 80) {
+      g = c < P4 + 40 ? 12 * ease((c - P4) / 40) : 12 * (1 - ease((c - P4 - 40) / 40));
+    }
+    if (g > 0.3 && barAlpha > 0.5) {
+      ctx.fillStyle = BG;
+      ctx.fillRect(slitX - g / 2, slitY, g, slitH);
+      ctx.fillStyle = story(0.12);
+      ctx.fillRect(slitX - g / 2, slitY, 1, slitH);
+      ctx.fillRect(slitX + g / 2 - 1, slitY, 1, slitH);
+    }
+
+    // Conclusion line (rises through the ticks, extends to the right edge)
+    const lineA = 0.25 * e3;
+    if (lineA > 0.004) {
+      const yA = top + ROWS * rowH - 14;
+      const yB = top + 14;
+      ctx.strokeStyle = story(lineA);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let k = 0; k <= 24; k++) {
+        const u = k / 24;
+        const x = Lt + u * (W - Lt - 6);
+        const y = yA - (yA - yB) * Math.pow(u, 1.25);
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Witness lines, only to uncovered ticks
+    if (e3 > 0.01) {
+      ctx.strokeStyle = story(0.3 * e3);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < NT; i++) {
+        if (tAp[i]) { ctx.moveTo(wx, wy); ctx.lineTo(tx[i], ty[i]); }
+      }
+      ctx.stroke();
+    }
+
+    // Public: ring of dots at right edge, single line to the witness
+    const pr = Math.max(10, Math.min(34, (W - R) / 2 - 4));
+    const pcx = R + (W - R) / 2, pcy = H / 2;
+    if (e3 > 0.01) {
+      ctx.strokeStyle = off(0.12 * e3);
+      ctx.beginPath();
+      ctx.moveTo(wx, wy);
+      ctx.lineTo(pcx - pr, pcy);
+      ctx.stroke();
+    }
+    const pubA = 0.18 + 0.12 * e3;
+    for (let i = 0; i < NPUB; i++) {
+      const ang = (i * Math.PI * 2) / NPUB + (f * 0.2) / pr;
+      const px = pcx + Math.cos(ang) * pr;
+      const py = pcy + Math.sin(ang) * pr;
+      ctx.fillStyle = off(pubA);
+      ctx.beginPath();
+      ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Pulse toward the slit, dies at the gap
+    if (c >= P4 + 10 && c < P4 + 80) {
+      const t = ease((c - P4 - 10) / 70);
+      const sx = wx + (slitX - g / 2 - wx) * t;
+      const sy = wy + (slitY + slitH / 2 - wy) * t;
+      ctx.fillStyle = story(0.7 * (1 - t * t));
+      ctx.beginPath();
+      ctx.arc(sx, sy, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Witness node
+    ctx.fillStyle = story(0.08 + 0.1 * pulse * witnessBright);
+    ctx.beginPath();
+    ctx.arc(wx, wy, 14 + 4 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = story(witnessBright + 0.1 * pulse);
+    ctx.beginPath();
+    ctx.arc(wx, wy, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // --- Loop ---
+  function tick() {
+    frame++;
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    if (prefersReduced || raf) return;
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    if (visible) start(); else stop();
+  }, { threshold: 0 });
+  io.observe(canvas);
+
+  if (prefersReduced) {
+    requestAnimationFrame(draw);
+  } else {
+    start();
+  }
+
+  window.addEventListener('pagehide', () => {
+    stop();
+    ro.disconnect();
+    io.disconnect();
+  });
+})();
+</script>
