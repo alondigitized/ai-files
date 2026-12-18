@@ -1,0 +1,540 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'cgeartheye-jilin-iran')!;
+---
+
+<style is:global>
+.phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+.cgeartheye-jilin-iran-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+/* --- Reenactment: training configuration card --- */
+.cge-config-card {
+  margin: 2rem 0 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cge-config-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.cge-config-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--story);
+}
+.cge-config-table { width: 100%; border-collapse: collapse; }
+.cge-config-table td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.cge-config-table tr:last-child td { border-bottom: none; }
+.cge-config-key { color: var(--muted); width: 38%; font-weight: 400; text-align: left; }
+
+/* --- Reenactment: two answers --- */
+.cge-two-answers { margin: 2rem 0 0.5rem; }
+.cge-panel-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .cge-panel-row { grid-template-columns: 1fr; } }
+.cge-panel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+.cge-panel-right { border-color: var(--story); }
+.cge-panel-header {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--story);
+}
+.cge-panel-body { padding: 1rem; }
+.cge-panel-quote { margin: 0; color: var(--text); font-size: 0.95rem; line-height: 1.6; }
+.cge-panel-note { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.85rem; }
+.cge-panel-footer {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface2);
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+/* --- Reenactment: hearing transcript --- */
+.cge-transcript {
+  margin: 2rem 0 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cge-transcript-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cge-transcript-label { color: var(--story); }
+.cge-transcript-date { color: var(--muted); }
+.cge-transcript-body { padding: 1rem 1.25rem; }
+.cge-transcript-body p {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.cge-transcript-body p:last-child { margin-bottom: 0; }
+.cge-transcript-body strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--story);
+}
+
+/* --- Shared caption --- */
+.cge-caption {
+  margin: 0 0 2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+  font-style: italic;
+}
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+    <section class="section" id="s01">
+      <h2><span class="num">01 — The Paper</span>A Foundation Model for Remote Sensing</h2>
+      <p>On 1 July 2025, eight researchers at Chang Guang Satellite Technology, one of them also at Jilin University, submitted a paper to arXiv. The title was "CGEarthEye: A High-Resolution Remote Sensing Vision Foundation Model Based on the Jilin-1 Satellite Constellation." The framework comprised five backbones and 2.1 billion parameters. It had been trained for 150 days on sixteen Nvidia A800 GPUs. The paper evaluated it on ten standard public academic benchmarks. The word "military" never appeared.</p>
+      <p>The model was pre-trained on JLSSD, a dataset the authors built from their own satellite constellation. Fifteen million images at 0.75-metre resolution, with global coverage and quarterly sampling within a single year. The constellation behind the data is Jilin-1 — what the paper calls the world's largest sub-meter-level commercial remote sensing satellite constellation. Its cadence: "6 global coverage cycles annually, full coverage of China every 15 days and 38-40 daily revisits to any global location." Chang Guang Satellite Technology operates it.</p>
+      <p>The training infrastructure, listed in the paper's Table 2: sixteen A800 GPUs, each with 80 gigabytes of VRAM. Two terabytes of DDR4 RAM. 30.72 terabytes of NVMe SSD storage. Four 200-gigabit and one 100-gigabit InfiniBand links. "The experiment was conducted over 150 days using 16 NVIDIA A800 GPUs (80GB)." The paper gives the duration. It does not give a start date or an end date.</p>
+<figure class="cge-config-card">
+  <div class="cge-config-header">
+    <span class="cge-config-label">Training Configuration</span>
+  </div>
+  <table class="cge-config-table">
+    <tbody>
+      <tr><th scope="row" class="cge-config-key">GPU</th><td>16x NVIDIA A800 / 80GB VRAM</td></tr>
+      <tr><th scope="row" class="cge-config-key">RAM</th><td>2TB DDR4</td></tr>
+      <tr><th scope="row" class="cge-config-key">Storage</th><td>30.72TB NVMe SSD</td></tr>
+      <tr><th scope="row" class="cge-config-key">Network</th><td>4x 200G + 1x 100G InfiniBand</td></tr>
+      <tr><th scope="row" class="cge-config-key">Training duration</th><td>150 days</td></tr>
+      <tr><th scope="row" class="cge-config-key">Dataset</th><td>JLSSD — 15M images, 0.75m resolution</td></tr>
+    </tbody>
+  </table>
+  <figcaption class="cge-caption">Reconstruction — data drawn from the paper (arXiv 2507.00356), reformatted for display.</figcaption>
+</figure>
+      <p>The benchmarks were public and academic: RESISC-45, AID, DIOR, DIOR-R, LoveDA, iSAID, Potsdam, LEVIR-CD, SYSU-CD, and CDD. The paper groups them under "four classic remote sensing tasks — scene classification, object recognition, semantic segmentation, and change detection." The only instance of the word "target" is a generic object-detection phrase — "arbitrarily oriented targets in remote sensing imagery" — describing one of the benchmark formats.</p>
+      <p>At the bottom of the paper, a promise: "The code and pre-trained model weights will be released at: https://github.com/1921134176/CGEarthEye."</p>
+    </section>
+
+
+    <div class="phantom-wrap">
+      <canvas class="cgeartheye-jilin-iran-canvas" aria-hidden="true"></canvas>
+    </div>
+    <p class="canvas-note"><strong>The Sweep</strong> — A diffuse focus of pale blue light drifts across a field of near-invisible particles, illuminating each identically. One flares red for a single beat. The focus does not slow or react.</p>
+
+
+    <section class="section" id="s02">
+      <h2><span class="num">02 — The Filing</span>The Other Answer</h2>
+      <p>On 3 December 2026, CNBC published an investigation into the American chips behind that constellation. Its reporters described CGEarthEye's function in a single sentence: "the company developed an AI model called CGEarthEye to analyze images from the Jilin-1 satellite network." A ground-side analysis tool — a model that reads imagery after a satellite captures it.</p>
+      <p>CNBC also found a second document. Jilin-1, its reporters wrote, "uses AI to identify targets such as aircraft and ships in satellite images." In a stock exchange filing, as quoted by CNBC, the company said that technology "serves as a critical component in building a global database of key military targets for the 'Jilin-1' system, effectively increasing the military utility of massive volumes of remote sensing data." CNBC does not say the filing refers to CGEarthEye by name. It describes the company's broader AI capability for the constellation.</p>
+<figure class="cge-two-answers">
+  <div class="cge-panel-row">
+    <div class="cge-panel cge-panel-left">
+      <div class="cge-panel-header">arXiv preprint, 1 July 2025</div>
+      <div class="cge-panel-body">
+        <p class="cge-panel-quote">"four classic remote sensing tasks — scene classification, object recognition, semantic segmentation, and change detection"</p>
+        <p class="cge-panel-note">The word "military" does not appear.</p>
+      </div>
+    </div>
+    <div class="cge-panel cge-panel-right">
+      <div class="cge-panel-header">Stock exchange filing (as quoted by CNBC)</div>
+      <div class="cge-panel-body">
+        <p class="cge-panel-quote">"serves as a critical component in building a global database of key military targets for the 'Jilin-1' system, effectively increasing the military utility of massive volumes of remote sensing data."</p>
+      </div>
+    </div>
+  </div>
+  <div class="cge-panel-footer">Same company. Same constellation. Same technology.</div>
+  <figcaption class="cge-caption">Reconstruction — left panel quotes the arXiv paper (arXiv 2507.00356); right panel quotes a stock exchange filing as reported by CNBC. Both reformatted for comparison.</figcaption>
+</figure>
+      <p>Neither document is a lie. A model that can tell you what changed in a 0.75-metre image of anywhere on Earth is a mapping model and a targeting model at the same time. Nothing in the architecture distinguishes the two. The distinction lives entirely in the tasking.</p>
+    </section>
+
+    <section class="section" id="s03">
+      <h2><span class="num">03 — The Designation</span>What the Government Found</h2>
+      <p>On 12 December 2023, the US Treasury designated Chang Guang Satellite Technology under Executive Order 14024 for materially supporting PMC Wagner. A Beijing intermediary, Beijing Yunze, had "provided Russian companies with access to Chang Guang's remote sensing satellites to support imagery of 'conflict zones.'" The Treasury release noted the Russian military's growing reliance on Chinese commercial satellite imagery to support its invasion of Ukraine.</p>
+      <p>On 8 May 2026, the State Department designated Chang Guang again — this time under Executive Order 13949, alongside three other China-based entities. Among them was MizarVision, a geospatial intelligence firm that had "published open-source images detailing U.S. military activity during Operation Epic Fury." The State Department's finding on Chang Guang was direct: the company "has collected satellite imagery of U.S. and allied military facilities to support Iranian imagery requests during Operation Epic Fury." It had also "previously provided satellite imagery to U.S.-designated Houthis, to target U.S. military assets." The release noted that Chang Guang had already been designated in December 2023, under the Wagner finding.</p>
+      <p>According to CNBC, citing Financial Times reporting on leaked Iranian military documents obtained in April, Iran's Revolutionary Guard bought a satellite known as TEE-01B from the Jilin-1 network in September 2024, after the Chinese had launched it into orbit. Iranian military commanders tasked it with monitoring key US military sites and captured images in March, before and after drone and missile strikes on American bases in Saudi Arabia and Jordan. The attack in Saudi Arabia damaged five US Air Force refuelling planes. The Chinese Foreign Ministry denied the Financial Times report, calling it untrue.</p>
+      <p>Three things the available evidence does not establish.</p>
+      <p>The IRGC bought the satellite in September 2024. The CGEarthEye paper was submitted in July 2025. The 150-day training run is undated. No source establishes that CGEarthEye existed in deployable form when the satellite was sold, or that the two events are connected.</p>
+      <p>No source connects CGEarthEye to the imagery collected for the Iranian tasking. The paper describes a foundation model for remote sensing. The State Department designation describes imagery collection. The stock exchange filing describes military-utility AI for the constellation. These are facts about the same company and the same satellite network, but no document in the public record links the specific model to the specific operation. The story's argument does not require the connection.</p>
+      <p>The Financial Times' findings are reported at second hand through CNBC, from leaked documents neither outlet published.</p>
+    </section>
+
+    <section class="section" id="s04">
+      <h2><span class="num">04 — The Chain</span>Who Traced the Chips</h2>
+      <p>Tesari, a private intelligence firm that uses artificial intelligence to collect evidence, assembled the documentary chain linking the Nvidia chips to the constellation and provided it exclusively to CNBC. CNBC translated corporate records and Chinese news articles in Mandarin that Tesari supplied. "This is why export controls are a national security issue," said Brian Andersen, Tesari's chief intelligence officer and a former supervisory special agent with Homeland Security Investigations. "They exist to keep advanced American technology from being used by our adversaries against our troops, our bases and our equipment."</p>
+      <p>The legal status of the chips is ambiguous. According to CNBC, "The A800 chips were legal to sell in China during parts of 2022 and 2023 for commercial use, but were prohibited to export if the end user was a military entity. It isn't clear when the chips involved in training the satellite's AI were purchased."</p>
+      <p>A second Nvidia exposure runs through the constellation's data infrastructure. According to CNBC, the Jilin-1 satellite network's data is processed by a data centre majority-owned by CapitalOnline, a Beijing-based cloud computing provider. In a February 2025 stock exchange filing, CapitalOnline said it operates more than 20,000 GPUs, ninety per cent of them Nvidia. Whether any of those chips are restricted is unclear. Chang Guang and CapitalOnline did not respond to CNBC's requests for comment.</p>
+    </section>
+
+    <section class="section" id="s05">
+      <h2><span class="num">05 — The Hearing</span>"Terrible, Sir"</h2>
+      <p>In a statement to CNBC, Nvidia said the A800 is a four-generation-old product it has not sold since 2023, the year it was placed under export controls. The chips, the company said, were delivered to customers in China in compliance with US export controls.</p>
+      <p>Jensen Huang was already on Capitol Hill that week. He arrived on 1 December 2026 for closed-door interviews with the House Foreign Affairs and China Select committees. CNBC reports that he testified on Capitol Hill on the Tuesday that he believed Nvidia had complied with all applicable export control and national security laws, and that it had not sold restricted chips to any customer it believed was diverting or would divert chips to China.</p>
+      <p>Two days later — Thursday, 3 December 2026, after CNBC published its investigation — Huang appeared before the Senate Banking Committee. Sen. Jim Banks asked him about the reporting.</p>
+<figure class="cge-transcript">
+  <div class="cge-transcript-header">
+    <span class="cge-transcript-label">SENATE BANKING COMMITTEE</span>
+    <span class="cge-transcript-date">3 December 2026</span>
+  </div>
+  <div class="cge-transcript-body">
+    <p><strong>SEN. BANKS:</strong> How does that make you feel?</p>
+    <p><strong>MR. HUANG:</strong> Terrible, sir.</p>
+    <p><strong>SEN. BANKS:</strong> How does that happen?</p>
+    <p><strong>MR. HUANG:</strong> I don't know. It just it depends on what chips are used. Nvidia has been shipping chips for a very long time. It is possible that old chips are used in certain circumstances. They're available around the world, and so I don't know exactly how that happened. But we'll look into it, and I'll come back to you.</p>
+  </div>
+  <figcaption class="cge-caption">Reconstruction — dialogue quoted verbatim from CNBC's transcript of the hearing. Formatted as a transcript block.</figcaption>
+</figure>
+      <p>The transcription stumble — "It just it depends" — sits in the record. Huang's answer is accurate. The A800 is old. Nvidia stopped selling it. Chips are available around the world. All of this is true. All of it is about the chip.</p>
+    </section>
+
+    <section class="section" id="s06">
+      <h2><span class="num">06 — The Weights</span>What Crossed the Line</h2>
+      <p>Huang answered a question about chips, because that is the question export control knows how to ask. Serial numbers, customs forms, end-user certificates — the entire regime is built to track hardware. Nvidia says the A800 is four generations old and that it has not sold the chip since 2023. Both things can be true and still leave the question unanswered.</p>
+      <p>What the sixteen A800s produced was not a chip. It was a set of weights. 2.1 billion parameters, trained on fifteen million satellite images at 0.75-metre resolution with global coverage, evaluated on ten public academic benchmarks. The chips are old. The model is current.</p>
+      <p>The paper's silence about the military is not a cover-up to be exposed. It is the finding. The authors were, as far as the available evidence shows, writing an ordinary remote-sensing paper. The model's architecture does not distinguish mapping from targeting. Scene classification, object recognition, semantic segmentation, change detection — these are the same operations whether the task is urban planning or strike assessment. The distinction lives entirely in the tasking, and the paper does not control the tasking.</p>
+      <p>The paper printed a GitHub URL for the weights. When fetched on 5 December 2026, it returned HTTP 404. The URL may have been renamed, made private, or never created — the reason is unknown. But the weights are a file. They can be copied, hosted, downloaded, fine-tuned. Export control has no category for them. It counts chips because chips are countable. A model is not countable in the same way. The regime was designed for hardware. The object that matters is software — a capability that was never classified, never smuggled, and whose own authors described it as a tool for remote sensing, which it is. Export control asks who is the end user. A foundation model has no end user until it is tasked. What does an end-user certificate mean when the product is a set of weights?</p>
+    </section>
+  </div>
+</StoryLayout>
+
+<script>
+(function () {
+  var el = document.querySelector('.cgeartheye-jilin-iran-canvas');
+  if (!(el instanceof HTMLCanvasElement)) return;
+  var ctx = el.getContext('2d');
+  if (!ctx) return;
+
+  /* ---- CSS custom properties ---- */
+  var cs = getComputedStyle(document.documentElement);
+  var storyHex = cs.getPropertyValue('--story').trim() || '#a5d8f3';
+  var accentHex = cs.getPropertyValue('--accent').trim() || '#ff4d4d';
+
+  function hexRgb(h) {
+    return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  }
+
+  var sC = hexRgb(storyHex);
+  var aC = hexRgb(accentHex);
+  var AMB = [232, 232, 232];
+
+  /* ---- State ---- */
+  var W = 0, H = 0, raf = 0, frame = 0;
+  var visible = true;
+
+  /* ---- Constants ---- */
+  var N = 60;
+  var SWEEP = 900;
+  var SILENCE = 120;
+  var CYCLE = SWEEP + SILENCE;
+  var FOCUS_R = 150;
+  var TRIGGER_R = 50;
+
+  /* Blue illumination timing */
+  var IL_RAMP = 40, IL_HOLD = 20, IL_DECAY = 120;
+  /* Red flare timing */
+  var RF_RAMP = 15, RF_HOLD = 30, RF_DECAY = 60;
+
+  /* ---- Particles ---- */
+  var P = [];
+  var designated = 0;
+  var lastCycle = -1;
+
+  function scatter() {
+    P.length = 0;
+    for (var i = 0; i < N; i++) {
+      P.push({
+        x: Math.random() * (W || 800),
+        y: 20 + Math.random() * ((H || 380) - 40),
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: (Math.random() - 0.5) * 0.2,
+        r: 2 + Math.random() * 1.5,
+        hit: false,
+        tf: -1
+      });
+    }
+    pickDesignated();
+  }
+
+  function pickDesignated() {
+    var cands = [];
+    var w = W || 800;
+    for (var i = 0; i < N; i++) {
+      if (P[i].x > w * 0.3 && P[i].x < w * 0.7) cands.push(i);
+    }
+    designated = cands.length > 0
+      ? cands[Math.floor(Math.random() * cands.length)]
+      : Math.floor(Math.random() * N);
+  }
+
+  scatter();
+
+  /* ---- Resize ---- */
+  var ro = new ResizeObserver(function () {
+    var prev = W;
+    W = el.offsetWidth;
+    H = el.offsetHeight;
+    el.width = W * devicePixelRatio;
+    el.height = H * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    if (prev === 0 && W > 0) {
+      for (var i = 0; i < N; i++) {
+        P[i].x = Math.random() * W;
+        P[i].y = 20 + Math.random() * (H - 40);
+      }
+      pickDesignated();
+    }
+  });
+  ro.observe(el);
+
+  /* ---- Reduced motion ---- */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Intersection ---- */
+  var io = new IntersectionObserver(function (entries) {
+    visible = entries[0].isIntersecting;
+    if (visible && !reduced && !raf) raf = requestAnimationFrame(tick);
+  }, { threshold: 0.01 });
+  io.observe(el);
+
+  /* ---- Helpers ---- */
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function rgba(c, a) {
+    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(4) + ')';
+  }
+
+  function rgbaLerp(c1, c2, t, a) {
+    return 'rgba(' +
+      Math.round(lerp(c1[0], c2[0], t)) + ',' +
+      Math.round(lerp(c1[1], c2[1], t)) + ',' +
+      Math.round(lerp(c1[2], c2[2], t)) + ',' +
+      a.toFixed(4) + ')';
+  }
+
+  /* ---- Draw ---- */
+  function draw() {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+
+    var cf = frame % CYCLE;
+    var cyc = Math.floor(frame / CYCLE);
+
+    /* Cycle boundary reset */
+    if (cyc !== lastCycle) {
+      lastCycle = cyc;
+      for (var i = 0; i < N; i++) {
+        P[i].hit = false;
+        P[i].tf = -1;
+      }
+      pickDesignated();
+    }
+
+    var inSweep = cf < SWEEP;
+    var focusX = inSweep ? (cf / SWEEP) * W : W + 500;
+
+    /* ---- Scanning focus glow ---- */
+    if (inSweep) {
+      /* Main radial focus */
+      var g1 = ctx.createRadialGradient(focusX, H * 0.5, 0, focusX, H * 0.5, FOCUS_R);
+      g1.addColorStop(0, rgba(sC, 0.14));
+      g1.addColorStop(0.3, rgba(sC, 0.065));
+      g1.addColorStop(0.6, rgba(sC, 0.02));
+      g1.addColorStop(0.85, rgba(sC, 0.004));
+      g1.addColorStop(1, rgba(sC, 0));
+      ctx.fillStyle = g1;
+      ctx.beginPath();
+      ctx.arc(focusX, H * 0.5, FOCUS_R, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* Faint vertical scan band so top/bottom particles feel connected */
+      var bandW = 80;
+      var g2 = ctx.createLinearGradient(focusX - bandW, 0, focusX + bandW, 0);
+      g2.addColorStop(0, rgba(sC, 0));
+      g2.addColorStop(0.3, rgba(sC, 0.012));
+      g2.addColorStop(0.5, rgba(sC, 0.025));
+      g2.addColorStop(0.7, rgba(sC, 0.012));
+      g2.addColorStop(1, rgba(sC, 0));
+      ctx.fillStyle = g2;
+      ctx.fillRect(focusX - bandW, 0, bandW * 2, H);
+    }
+
+    /* ---- Particles ---- */
+    for (var i = 0; i < N; i++) {
+      var p = P[i];
+
+      /* Brownian wobble */
+      if (!reduced) {
+        p.vx += (Math.random() - 0.5) * 0.04;
+        p.vy += (Math.random() - 0.5) * 0.04;
+        p.vx *= 0.98;
+        p.vy *= 0.98;
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 10) p.vx += 0.05;
+        if (p.x > W - 10) p.vx -= 0.05;
+        if (p.y < 15) p.vy += 0.05;
+        if (p.y > H - 15) p.vy -= 0.05;
+      }
+
+      /* Trigger illumination when focus passes */
+      if (inSweep && !p.hit && Math.abs(focusX - p.x) < TRIGGER_R) {
+        p.hit = true;
+        p.tf = cf;
+      }
+
+      /* Compute color and alpha */
+      var cr = AMB[0], cg = AMB[1], cb = AMB[2], ca = 0.06;
+
+      if (p.hit && p.tf >= 0) {
+        var e = cf - p.tf;
+        if (e < 0) e += CYCLE;
+
+        if (i === designated) {
+          /* ---- Red designation flare ---- */
+          if (e < RF_RAMP) {
+            var t = e / RF_RAMP;
+            cr = lerp(AMB[0], aC[0], t);
+            cg = lerp(AMB[1], aC[1], t);
+            cb = lerp(AMB[2], aC[2], t);
+            ca = lerp(0.06, 0.85, t);
+          } else if (e < RF_RAMP + RF_HOLD) {
+            cr = aC[0]; cg = aC[1]; cb = aC[2];
+            ca = 0.85;
+          } else if (e < RF_RAMP + RF_HOLD + RF_DECAY) {
+            var t = (e - RF_RAMP - RF_HOLD) / RF_DECAY;
+            if (t < 0.4) {
+              /* Red to dim story-accent blue */
+              var t2 = t / 0.4;
+              cr = lerp(aC[0], sC[0], t2);
+              cg = lerp(aC[1], sC[1], t2);
+              cb = lerp(aC[2], sC[2], t2);
+              ca = lerp(0.85, 0.35, t2);
+            } else {
+              /* Dim blue to ambient */
+              var t2 = (t - 0.4) / 0.6;
+              cr = lerp(sC[0], AMB[0], t2);
+              cg = lerp(sC[1], AMB[1], t2);
+              cb = lerp(sC[2], AMB[2], t2);
+              ca = lerp(0.35, 0.06, t2);
+            }
+          }
+          /* else: fully decayed, stays at ambient defaults */
+        } else {
+          /* ---- Normal blue illumination ---- */
+          if (e < IL_RAMP) {
+            var t = e / IL_RAMP;
+            cr = lerp(AMB[0], sC[0], t);
+            cg = lerp(AMB[1], sC[1], t);
+            cb = lerp(AMB[2], sC[2], t);
+            ca = lerp(0.06, 0.6, t);
+          } else if (e < IL_RAMP + IL_HOLD) {
+            cr = sC[0]; cg = sC[1]; cb = sC[2];
+            ca = 0.6;
+          } else if (e < IL_RAMP + IL_HOLD + IL_DECAY) {
+            var t = (e - IL_RAMP - IL_HOLD) / IL_DECAY;
+            cr = lerp(sC[0], AMB[0], t);
+            cg = lerp(sC[1], AMB[1], t);
+            cb = lerp(sC[2], AMB[2], t);
+            ca = lerp(0.6, 0.06, t);
+          }
+          /* else: fully decayed, stays at ambient defaults */
+        }
+      }
+
+      /* Draw particle core */
+      var col = 'rgba(' + Math.round(cr) + ',' + Math.round(cg) + ',' + Math.round(cb) + ',' + ca.toFixed(4) + ')';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+
+      /* Soft glow halo for illuminated particles */
+      if (ca > 0.15) {
+        var glowA = (ca - 0.15) * 0.18;
+        var glowR = p.r * 6;
+        var gg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
+        gg.addColorStop(0, 'rgba(' + Math.round(cr) + ',' + Math.round(cg) + ',' + Math.round(cb) + ',' + glowA.toFixed(4) + ')');
+        gg.addColorStop(1, 'rgba(' + Math.round(cr) + ',' + Math.round(cg) + ',' + Math.round(cb) + ',0)');
+        ctx.fillStyle = gg;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  /* ---- Loop ---- */
+  function tick() {
+    if (!visible) { raf = 0; return; }
+    frame++;
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+
+  /* ---- Start ---- */
+  requestAnimationFrame(function () {
+    if (reduced) {
+      /* Static frame: show mid-sweep with designated particle in red */
+      frame = Math.floor(SWEEP * 0.5);
+      lastCycle = 0;
+      for (var i = 0; i < N; i++) {
+        var ntf = Math.floor((P[i].x / (W || 800)) * SWEEP);
+        if (ntf <= frame) {
+          P[i].hit = true;
+          P[i].tf = ntf;
+        }
+      }
+      /* Ensure designated particle is mid red-hold */
+      P[designated].hit = true;
+      P[designated].tf = frame - RF_RAMP - Math.floor(RF_HOLD * 0.5);
+      draw();
+    } else {
+      raf = requestAnimationFrame(tick);
+    }
+  });
+
+  /* ---- Cleanup ---- */
+  window.addEventListener('pagehide', function () {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    io.disconnect();
+  });
+})();
+</script>
