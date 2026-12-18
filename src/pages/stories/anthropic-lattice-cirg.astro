@@ -1,0 +1,771 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'anthropic-lattice-cirg')!;
+---
+
+<style is:global>
+  /* === CANVAS === */
+.phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+.anthropic-lattice-cirg-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+  /* === REENACTMENTS === */
+.lattice-tl {
+  margin: 2.5rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lattice-tl-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.lattice-tl ol {
+  list-style: none;
+  margin: 0 1.5rem 0 2.5rem;
+  padding: 0.5rem 0;
+  border-left: 2px solid var(--border);
+}
+.lattice-tl li {
+  padding: 0.75rem 0 0.75rem 1.5rem;
+  position: relative;
+}
+.lattice-tl li + li {
+  margin-top: 0.25rem;
+}
+.lattice-tl li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 1.05rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--story);
+}
+.lattice-tl-date {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--story);
+  margin-bottom: 0.2rem;
+}
+.lattice-tl-event {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.lattice-tl-event em {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.8rem;
+}
+.lattice-tl-footer {
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.lattice-repo {
+  margin: 2.5rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lattice-repo-path {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.lattice-repo-path span {
+  color: var(--story);
+  font-weight: 600;
+}
+.lattice-repo-badge {
+  padding: 0.5rem 1.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Consolas', monospace;
+}
+.lattice-repo-body {
+  padding: 1rem 1.5rem;
+}
+.lattice-repo-body h3 {
+  font-size: 1rem;
+  color: var(--text);
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+.lattice-repo-body p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0.5rem 0;
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Consolas', monospace;
+}
+.lattice-repo table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.8rem;
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Consolas', monospace;
+}
+.lattice-repo th {
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+}
+.lattice-repo td {
+  padding: 0.4rem 0.6rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.lattice-repo td:first-child {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lattice-repo-caveat {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--story);
+  font-style: italic;
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Consolas', monospace;
+}
+.lattice-repo-meta {
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Consolas', monospace;
+}
+.lattice-repo-footer {
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.lattice-ledger {
+  margin: 2.5rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lattice-ledger-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.lattice-ledger table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.lattice-ledger th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.lattice-ledger th[scope="col"] {
+  color: var(--story);
+}
+.lattice-ledger th[scope="row"] {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lattice-ledger td {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.lattice-ledger-empty {
+  color: var(--accent);
+  font-weight: 600;
+}
+.lattice-ledger-footer {
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .lattice-tl ol { margin-left: 1.5rem; }
+  .lattice-tl li { padding-left: 1rem; }
+  .lattice-repo table { font-size: 0.7rem; }
+  .lattice-repo-path { font-size: 0.75rem; }
+  .lattice-ledger th,
+  .lattice-ledger td { padding: 0.5rem 0.6rem; font-size: 0.8rem; }
+  .lattice-ledger th[scope="row"] { white-space: normal; }
+}
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+<section class="section" id="intro">
+<p>On November 16, 2026, Anthropic shared a collection of mathematical results about lattice cryptography with several cryptographers attending a workshop at MIT's Stata Center. Chris Peikert, a University of Michigan professor scheduled to speak that afternoon on "Probing Lattices with AI Models," later told Scientific American that the results "scrambled our intended program." The workshop's second-day program listed a panel at 11:30 a.m.: "Understanding the Anthropic results." No speakers were named.</p>
+<p>Fourteen days later, four papers and a Lean 4 formalization appeared in a GitHub repository. The author line on the lead paper read "Anthropic." The README stated that the results "were discovered by an internal research Claude model" and that "the formalization was written by AI models." No human authors were named.</p>
+<p>No deployed encryption system is affected by what these papers describe. The algorithms are, in Paper 1's own words, "galactic: asymptotically fast but too slow for inputs of realistic size." This is not a story about encryption failing. It is a story about a number that was not published.</p>
+</section>
+<section class="section" id="context">
+<h2><span class="num">01 — Context</span>The Precedent</h2>
+<p>Lattice-based cryptography is the mathematical foundation of the encryption standards that the United States and its partners are deploying to resist quantum computers. In August 2024, the National Institute of Standards and Technology finalized ML-KEM (FIPS 203) and ML-DSA (FIPS 204), both built on module-lattice problems. NIST's transition roadmap, IR 8547, targets the deprecation of quantum-vulnerable algorithms by 2035. Cloudflare reported that as of December 1, 2026, 73 percent of human traffic to its network was post-quantum encrypted, a migration the company began in 2019.</p>
+<p>Four months before the November papers, Anthropic's Frontier Red Team published an attack on HAWK, a post-quantum digital signature scheme that was "one of the remaining third round candidates of the NIST call for Additional Digital Signatures." The attack, found by Claude Mythos Preview, reduced the expected key-recovery cost for HAWK-256 from 2<sup>64</sup> to 2<sup>38</sup>. The attack was specific to HAWK. It did not affect other NIST post-quantum signature candidates or lattice-based cryptography in general.</p>
+<p>Anthropic disclosed the effort. "Finding, developing and verifying the attack took about 60 hours in total." Each result cost "roughly $100,000 in API cost to develop." The result itself mattered, but so did the ledger that accompanied it: what was tried, what it cost, how long it took. For anyone weighing the significance of an AI-discovered attack, those figures were the denominator.</p>
+<p>Writing about the HAWK disclosure in July — months before the November papers existed — Matthew Green, a cryptography professor at Johns Hopkins, observed that the models were "capable of understanding existing cryptanalysis results, synthesizing them into real new attacks, and even extending them." They could "apparently do this without detailed human intervention." He noted a verification divide. For full attacks like HAWK, "verification is extremely easy." For subtler results, "checking validity is not so easy." Lean proofs could help, he wrote, but "such proofs are still highly sensitive to how you've formulated the theorem statement, and that often requires human experts to check."</p>
+<p>The November papers would address exactly that verification bottleneck. But they would omit the denominator.</p>
+</section>
+<section class="section" id="workshop">
+<h2><span class="num">02 — The Workshop</span>What Arrived</h2>
+<p>The Lattice Frontier workshop ran November 16–17, 2026 at MIT's Stata Center, Room 32G-575. It was organized by Dan Boneh of Stanford, Alessandro Chiesa and Giacomo Fenzi of EPFL, and Jonathan Rouach of QEDIT and ZKProof.org, and hosted, the program noted, "thanks to Yael Kalai and Vinod Vaikuntanathan." The Monday dinner was sponsored by QEDIT.</p>
+<p>The program was built around the intersection of AI and lattice cryptanalysis. Day 1 talks included Green on "Cryptanalytic Effort: Measuring the Past and Informing the Future," Peikert on "Probing Lattices with AI Models," Alexander May of Ruhr University Bochum on "How to Measure Progress in Lattice Cryptanalysis," and Abhradeep Guha Thakurta of Google DeepMind on "Automated Cryptanalysis of Digital Signatures." A Day 1 panel titled "Public Perception and Responsible (Non)Disclosure," moderated by Rouach, included Boneh, NIST representatives Ray Perlner and Yi-Kai Liu, and Eran Tromer of Boston University.</p>
+<p>It was during this workshop that Anthropic shared the results. The CIRG statement, published two weeks later, recorded the moment: "On November 16th, Anthropic shared with several of us a collection of mathematical results about lattice cryptography." Peikert told Scientific American that Anthropic first shared its result with him "while he was attending the M.I.T. workshop as a speaker."</p>
+<p>Then the workshop ended. The papers did not appear for two weeks.</p>
+<p>On November 24, Scott Aaronson, a complexity theorist at the University of Texas at Austin, wrote in a comment on his blog, in reply to talk of "Factoring in P" — a fast classical algorithm for factoring, the problem beneath RSA — that he was "virtually certain that the labs are, indeed, sitting on one or more bombshells for cryptography." He later struck the entire comment through and appended a note asking people to stop citing him as an authority for the factoring claim: "a rumor is a rumor is a rumor, and the parts that I'm 'virtually certain' about fall well short of Factoring in P." In a post the next day, he repeated that he was "virtually certain, from multiple reliable sources," and wrote that he felt "much, much less confident" about the specific nature of what the labs had. His comments predated the lattice papers by six days.</p>
+<p>MIT Technology Review reported on November 30 that the rumor had "coalesced into a claim that AI had broken through on prime factorization, which underpins RSA encryption." The article stated "there is no evidence beyond rumor that a polynomial-time factoring algorithm exists." The same day the factoring story appeared in print as a rumor, the actual result — about lattices, not factoring — became public.</p>
+<figure class="lattice-tl">
+  <div class="lattice-tl-header">Timeline — From sharing to statement</div>
+  <ol>
+    <li>
+      <span class="lattice-tl-date">Nov 16</span>
+      <span class="lattice-tl-event">Anthropic shares results with several cryptographers at the Lattice Frontier workshop, MIT Stata Center. <em>— CIRG statement</em></span>
+    </li>
+    <li>
+      <span class="lattice-tl-date">Nov 17</span>
+      <span class="lattice-tl-event">Day 2 panel: "Understanding the Anthropic results," 11:30–12:30. No speakers listed. <em>— latticefrontier.org</em></span>
+    </li>
+    <li>
+      <span class="lattice-tl-date">Nov 24</span>
+      <span class="lattice-tl-event">Scott Aaronson, in a blog comment: "virtually certain that the labs are, indeed, sitting on one or more bombshells for cryptography." He later struck the comment through, adding: "a rumor is a rumor is a rumor." <em>— Shtetl-Optimized</em></span>
+    </li>
+    <li>
+      <span class="lattice-tl-date">Nov 30</span>
+      <span class="lattice-tl-event">Four papers published on GitHub. CIRG Initial Assessment: attack "falls far short of compromising the current NIST standards." MIT Technology Review: "no evidence beyond rumor" of a factoring breakthrough. <em>— GitHub, cirg.org, MIT TR</em></span>
+    </li>
+    <li>
+      <span class="lattice-tl-date">Dec 1</span>
+      <span class="lattice-tl-event">Cloudflare: "purely theoretical… does not impact the security of deployed cryptosystems." <em>— Cloudflare blog</em></span>
+    </li>
+    <li>
+      <span class="lattice-tl-date">Dec 2</span>
+      <span class="lattice-tl-event">Joint statement by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle supports NIST PQC migration. Does not reference the lattice papers. <em>— anthropic.com</em></span>
+    </li>
+  </ol>
+  <figcaption class="lattice-tl-footer">Fourteen days between expert sharing and public access. A factoring rumor filled the gap; the actual result — about lattices, not factoring — landed the day the rumor was reported as a rumor.</figcaption>
+</figure>
+</section>
+<div class="phantom-wrap">
+  <canvas class="anthropic-lattice-cirg-canvas" aria-hidden="true"></canvas>
+</div>
+<p class="canvas-note"><strong>The Denominator</strong> — Faint probe particles stream toward an off-white lattice grid; most dissolve before reaching their targets — the invisible effort — while a single probe connects and briefly flares, then dims, leaving the lattice unchanged.</p>
+<section class="section" id="release">
+<h2><span class="num">03 — The Release</span>What Appeared</h2>
+<p>On November 30, four papers and a Lean 4 formalization (Lean is a language in which a computer checks every step of a mathematical proof) appeared in the GitHub repository <code>anthropics/formal-math</code> under the <code>lattices</code> folder. The repository carried an Apache 2.0 license and a one-line label: "Research artifact. Not maintained and not accepting contributions."</p>
+<figure class="lattice-repo">
+  <div class="lattice-repo-path"><span>anthropics</span> / formal-math / lattices</div>
+  <div class="lattice-repo-badge">"Research artifact. Not maintained and not accepting contributions."</div>
+  <div class="lattice-repo-body">
+    <h3>Four papers on lattices: a Lean 4 formalization</h3>
+    <p>The results were discovered by an internal research Claude model.<br>The formalization was written by AI models.</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Paper</th>
+          <th scope="col">Title</th>
+          <th scope="col">Main</th>
+          <th scope="col">Further</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Galactic quasi-polynomial quantum algorithms for integral and module lattices</td>
+          <td>81</td>
+          <td>104</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP</td>
+          <td>24</td>
+          <td>35</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates</td>
+          <td>19</td>
+          <td>35</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Public-key encryption from GapSVP within &#213;(n), classically</td>
+          <td>8</td>
+          <td>16</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The results are asymptotic, and the algorithms are not practical<br>for the parameter sets of ML-KEM and ML-DSA.</p>
+  </div>
+  <div class="lattice-repo-meta">
+    <span>Apache 2.0</span>
+    <span>November 2026</span>
+  </div>
+  <figcaption class="lattice-repo-footer">A repository with 132 formalized theorems, no named human author, and a one-line disclaimer that the attack does not reach the standards it analyzes. No accompanying blog post.</figcaption>
+</figure>
+<p>The lead paper — "Galactic quasi-polynomial quantum algorithms for integral and module lattices" — ran 283 pages. The author line said "Anthropic." No individual researcher was named. The README attributed the results to "an internal research Claude model" and the formalization to "AI models." The model was not identified by name. The degree of human involvement in guiding or curating the results was not disclosed.</p>
+<p>The formalization covered 132 main theorem statements and 190 intermediate statements, all checked by Comparator, an external Lean checking tool (leanprover/comparator) that the repository invokes. Comparator verifies that proofs use only three axioms — <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> — and replays them in Lean's kernel and in an independent kernel called nanoda. The README noted: "That the statements say what the papers say is for the reader to judge; AI readers have compared them with the text." Whether any external party has independently replicated the Lean verification is not stated in any available source. The repository provides the script that runs the check.</p>
+<p>The same day, the Cryptography Incident Review Group published an Initial Assessment at cirg.org. CIRG described itself as "a group of cryptographers aiming to review and help navigate cryptanalytic advances." Its members, 21 named cryptographers with academic affiliations, served "in a personal capacity." Two conclusions dominated the assessment. The attack, CIRG wrote, "falls far short of compromising the current NIST standards." And according to CIRG, Anthropic had reported finding "no improvement in classical (non-quantum) attacks on any mainstream lattice cryptosystems of either flavor, or in quantum attacks on the unstructured ones." CIRG called this "meaningful evidence in support of the post-quantum security of mainstream unstructured-lattice systems."</p>
+<p>Anthropic did not respond to Scientific American's request for comment. No anthropic.com blog post on the November lattice papers has been found as of December 3, 2026. The GitHub repository and CIRG's assessment remain the only public-facing documents about these results.</p>
+</section>
+<section class="section" id="assessment">
+<h2><span class="num">04 — The Assessment</span>Why It Doesn't Bite</h2>
+<p>The attack described in Paper 1 is a quasi-polynomial-time quantum algorithm for certain module-lattice problems, including some versions of Ring- and Module-LWE (Learning With Errors, the hard problem at the core of these schemes). These are the mathematical problems that underpin ML-KEM and ML-DSA. In theory, the algorithm solves these problems faster than previously known methods as the size of the problem grows.</p>
+<p>In practice, it does not reach the standards. The reason is structural. CIRG's assessment explained that the asymptotic speedup "applies as the degree n of each structured component grows." But ML-KEM and ML-DSA do not raise their security by increasing n, which is fixed at 256. They increase the rank k — the number of components. At the parameters used in deployed systems, the attack's cost is not quasi-polynomial. A Cloudflare blog post published December 1 put it directly: "It isn't even really quasi-polynomial, but exponential."</p>
+<p>The numbers confirm this. CIRG stated that "even (say) 2<sup>1000</sup> quantum operations would be far below" the attack's cost "for the smallest parameter sets (ML-KEM-512 and ML-DSA-44), even under assumptions favorable to the attacker." Cloudflare estimated that attacking ML-DSA with this method would require on the order of 2<sup>x</sup> quantum operations, with x greater than a thousand. The target security level for the smaller ML-DSA instance is 2<sup>128</sup>. The new attack would be, in Cloudflare's words, "orders of magnitude slower than with the best known classical (non-quantum) attacks."</p>
+<p>The hardware does not exist either. Cloudflare noted that the algorithms require "at least billions of logical quantum bits" for a straightforward implementation. The blog added, for comparison, that "today's quantum computers have of the order of thousands of qubits."</p>
+<p>Paper 1 acknowledged this in its Limitations section. At rank 1024, one execution of the algorithm "prepares about 2<sup>840</sup> copies of the class state." The paper described its own algorithms as "galactic," meaning "asymptotically fast but too slow for inputs of realistic size."</p>
+<p>None of this means the result is trivial. CIRG wrote: "It is reasonable to expect that the attack will be improved in the near future. A key question is whether such improvements will actually reduce the cost of breaking the NIST standards or other practical structured-lattice systems." Peikert told Scientific American: "This algorithm should not be dismissed out of hand." He noted, in the magazine's paraphrase, that "substantial new ideas" would be needed for it to be anything near a practical threat.</p>
+<p>CIRG's assessment was produced by 21 named cryptographers with academic affiliations, including Dan Boneh of Stanford, Nadia Heninger of UC San Diego, Vadim Lyubashevsky of IBM Research, and Vinod Vaikuntanathan of MIT. Its formation date, funding, and governance structure are not disclosed on cirg.org. Thirteen of its 21 members appear on the Lattice Frontier workshop program as speakers, organizers, or hosts. All four workshop organizers — Boneh, Chiesa, Fenzi, and Rouach — are CIRG members.</p>
+<p>According to Scientific American, Steve Weis, an Anthropic employee, posted a link to CIRG's website on X, "only to clarify its independence from the company later that day." A footnote in CIRG's assessment stated: "We used AI models to help optimize the current attack and estimate its cost." The "we" in that sentence is ambiguous — it does not specify whether this refers to CIRG members acting independently, Anthropic staff, or both.</p>
+</section>
+<section class="section" id="denominator">
+<h2><span class="num">05 — The Denominator</span>What Was Not Published</h2>
+<p>CIRG's recommendations began with the expected: continue the transition to post-quantum cryptography; use the highest security level each application can support; deploy hybrid schemes combining different mathematical foundations; design crypto-agile systems; standardize additional cryptosystems based on diverse designs.</p>
+<p>The final recommendation was different. It was addressed not to the cryptographic community but to the labs:</p>
+<blockquote class="pull-quote"><p>"We urge frontier AI labs to work with the cryptographic community to assess the systems we rely on today and those we may rely on tomorrow, and to share their findings — including what they tried, which systems resisted attack, and how much effort they devoted to each."</p><cite>Cryptography Incident Review Group, Initial Assessment, Nov. 30, 2026</cite></blockquote>
+<p>The recommendation named "frontier AI labs" — not Anthropic specifically. CIRG's own footnote referenced separate classical attacks on structured lattices produced by other efforts, noting that "Anthropic's result is separate from recent classical, slightly subexponential-time attacks on structured lattices using OpenAI's refutation of the Exponential Time Hypothesis."</p>
+<p>The contrast with July is specific. The HAWK post disclosed effort figures: about 60 hours, roughly $100,000 in API cost per result. The November lattice papers disclosed none. No compute budget. No hours. No cost. The README, the papers, and CIRG's assessment contain no effort figure for the November work.</p>
+<p>What Anthropic did disclose, at least to CIRG, was a negative result. According to CIRG's statement, Anthropic reported finding "no improvement in classical (non-quantum) attacks on any mainstream lattice cryptosystems of either flavor, or in quantum attacks on the unstructured ones." CIRG treated this as substantive evidence, calling it "meaningful evidence in support of the post-quantum security of mainstream unstructured-lattice systems." A negative result counts. The absence of an attack, reported by a lab that was actively looking, is itself data.</p>
+<figure class="lattice-ledger">
+  <div class="lattice-ledger-header">Effort disclosed</div>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Measure</th>
+        <th scope="col">HAWK — July 2026</th>
+        <th scope="col">Lattice papers — November 2026</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">What was tried</th>
+        <td>Attack on HAWK-256 key recovery</td>
+        <td>Quantum algorithms for module-lattice problems; per CIRG, Anthropic also reported on classical attacks on mainstream lattice systems and quantum attacks on unstructured ones</td>
+      </tr>
+      <tr>
+        <th scope="row">What it cost</th>
+        <td>About 60 hours; roughly $100,000 in API cost</td>
+        <td><span class="lattice-ledger-empty">Not disclosed</span></td>
+      </tr>
+      <tr>
+        <th scope="row">What was found</th>
+        <td>Key-recovery cost reduced from 2<sup>64</sup> to 2<sup>38</sup></td>
+        <td>Asymptotic speedup on structured lattices (galactic); no improvement on classical attacks or quantum attacks on unstructured lattices</td>
+      </tr>
+      <tr>
+        <th scope="row">What was disclosed</th>
+        <td>Result, effort, and cost</td>
+        <td><span class="lattice-ledger-empty">Result only</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <figcaption class="lattice-ledger-footer">Two releases from the same lab, four months apart. The negative-results column draws on CIRG's statement that Anthropic reported finding "no improvement" on classical and unstructured lattice systems. The effort behind that search is not public.</figcaption>
+</figure>
+<p>But a negative result is only as heavy as the effort behind it. A lab that ran a thousand hours of focused search and found nothing has produced stronger evidence than one that ran a single experiment for an afternoon. Only the lab knows which occurred. Neither the README nor the papers nor any public Anthropic document discloses the compute, time, or cost behind the November results. CIRG asked for exactly that figure. It has not appeared.</p>
+<p>On December 2, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a joint statement "strongly supporting" NIST's post-quantum cryptography migration. The statement did not reference the lattice papers.</p>
+<p>Cryptographic confidence has always rested on a record of attempted attacks and documented failures. When attacks come from academic cryptanalysts, their methods and dead ends accumulate in published papers that anyone can read and build on. When the attacker is a machine inside a lab, the lab holds the denominator: how hard the machine tried, against which systems, and at what cost. CIRG asked for that figure. Whether labs provide it will determine whether "we found nothing" can be weighed as evidence, or whether it remains a claim that no one outside the lab can evaluate.</p>
+</section>
+  </div>
+</StoryLayout>
+
+<script>
+(function () {
+  const canvas = document.querySelector('.anthropic-lattice-cirg-canvas') as HTMLCanvasElement | null;
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  /* --- palette from CSS custom properties --- */
+  const cs = getComputedStyle(document.documentElement);
+  const bgColor = cs.getPropertyValue('--bg').trim() || '#0d0d0d';
+  const storyHex = cs.getPropertyValue('--story').trim() || '#a0c4ff';
+  const sh = storyHex.replace('#', '');
+  const CR = parseInt(sh.slice(0, 2), 16);
+  const CG = parseInt(sh.slice(2, 4), 16);
+  const CB = parseInt(sh.slice(4, 6), 16);
+
+  function accentA(a: number): string { return `rgba(${CR},${CG},${CB},${a})`; }
+  function dimA(a: number): string { return `rgba(232,232,232,${a})`; }
+
+  /* --- state --- */
+  let W = 0, H = 0, rafId = 0, frame = 0;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============ LATTICE (5 rows x 6 cols = 30 points) ============ */
+  const COLS = 6, ROWS = 5, N_PTS = COLS * ROWS;
+  const lx: number[] = new Array(N_PTS).fill(0);
+  const ly: number[] = new Array(N_PTS).fill(0);
+  const lBase: number[] = new Array(N_PTS).fill(0);   // 0.06-0.08
+  const lFlare: number[] = new Array(N_PTS).fill(0);  // 0 = off-white, 1 = full accent
+
+  function buildLattice() {
+    if (!W || !H) return;
+    const mx = W * 0.15, my = H * 0.15;
+    const sx = (W - 2 * mx) / (COLS - 1);
+    const sy = (H - 2 * my) / (ROWS - 1);
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const i = r * COLS + c;
+        lx[i] = mx + c * sx;
+        ly[i] = my + r * sy;
+        lBase[i] = 0.06 + Math.random() * 0.02;
+      }
+    }
+  }
+
+  /* ============ PROBES (struct-of-arrays, pool of 50) ============ */
+  const POOL = 50;
+  const pOn: number[] = new Array(POOL).fill(0);
+  const pSx: number[] = new Array(POOL).fill(0);
+  const pSy: number[] = new Array(POOL).fill(0);
+  const pTx: number[] = new Array(POOL).fill(0);
+  const pTy: number[] = new Array(POOL).fill(0);
+  const pProg: number[] = new Array(POOL).fill(0);
+  const pRate: number[] = new Array(POOL).fill(0);
+  const pAlpha: number[] = new Array(POOL).fill(0);
+  const pMaxA: number[] = new Array(POOL).fill(0);
+  const pRad: number[] = new Array(POOL).fill(2);
+  const pFade: number[] = new Array(POOL).fill(0.5);
+  const pDie: number[] = new Array(POOL).fill(0.8);
+  const pSpec: number[] = new Array(POOL).fill(0);
+
+  function launch(i: number, special: boolean, targetIdx: number) {
+    const edge = Math.random() * 4 | 0;
+    if (edge === 0)      { pSx[i] = Math.random() * W; pSy[i] = -6; }
+    else if (edge === 1) { pSx[i] = W + 6;             pSy[i] = Math.random() * H; }
+    else if (edge === 2) { pSx[i] = Math.random() * W; pSy[i] = H + 6; }
+    else                 { pSx[i] = -6;                pSy[i] = Math.random() * H; }
+
+    pTx[i] = lx[targetIdx];
+    pTy[i] = ly[targetIdx];
+
+    const dx = pTx[i] - pSx[i];
+    const dy = pTy[i] - pSy[i];
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    if (special) {
+      /* special probe: arrives in exactly 220 frames */
+      pRate[i] = 1 / 220;
+      pFade[i] = 2;     // never self-fades
+      pDie[i]  = 2;
+      pMaxA[i] = 0.5;
+      pSpec[i] = 1;
+    } else {
+      const spd = 0.3 + Math.random() * 0.2;           // 0.3-0.5 px/frame
+      const fullFrames = dist / spd;
+      pRate[i] = fullFrames > 0 ? 1 / fullFrames : 0.01;
+      pFade[i] = 0.50 + Math.random() * 0.30;          // fade at 50-80%
+      pDie[i]  = pFade[i] + 0.04 + Math.random() * 0.08;
+      pMaxA[i] = 0.15 + Math.random() * 0.15;          // 0.15-0.30
+      pSpec[i] = 0;
+    }
+
+    pProg[i]  = 0;
+    pAlpha[i] = 0;
+    pRad[i]   = 2 + Math.random();
+    pOn[i]    = 1;
+  }
+
+  /* --- pulse ring --- */
+  let puX = 0, puY = 0, puR = 0, puA = 0;
+
+  /* --- cycle bookkeeping --- */
+  let specLaunched = false;
+  let specTarget   = -1;
+  let specArrived  = false;
+
+  /* --- phase timing (1080 frames ~ 18s at 60 fps) --- */
+  const P1 = 120;           // end of lattice fade-in
+  const P2 = 720;           // end of probe phase
+  const P3 = 840;           // end of flare hold
+  const P4 = 960;           // end of flare fade-out
+  const CY = 1080;          // full cycle length
+  const SPEC_LAUNCH = 500;  // cycle frame to launch special probe
+
+  function resetCycle() {
+    for (let i = 0; i < POOL; i++) pOn[i] = 0;
+    for (let i = 0; i < N_PTS; i++) lFlare[i] = 0;
+    specLaunched = false;
+    specTarget   = -1;
+    specArrived  = false;
+    puA = 0;
+  }
+
+  /* ============ UPDATE + DRAW ============ */
+  function tick() {
+    if (!W || !H) { rafId = requestAnimationFrame(tick); return; }
+
+    const cf = frame % CY;
+    const fadeIn  = cf < P1;
+    const probing = cf >= P1 && cf < P2;
+    const flaring = cf >= P2 && cf < P3;
+    const fading  = cf >= P3 && cf < P4;
+
+    /* --- cycle boundary --- */
+    if (cf === 0) resetCycle();
+
+    /* --- spawn normal probes during probe phase --- */
+    if (probing) {
+      let n = 0;
+      for (let i = 0; i < POOL; i++) if (pOn[i]) n++;
+      if (n < 22 && Math.random() < 0.35) {
+        for (let i = 0; i < POOL; i++) {
+          if (!pOn[i]) { launch(i, false, Math.random() * N_PTS | 0); break; }
+        }
+      }
+      /* launch special probe */
+      if (cf >= SPEC_LAUNCH && !specLaunched) {
+        specLaunched = true;
+        specTarget = Math.random() * N_PTS | 0;
+        for (let i = 0; i < POOL; i++) {
+          if (!pOn[i]) { launch(i, true, specTarget); break; }
+        }
+      }
+    }
+
+    /* --- kill non-special probes when flare phase begins --- */
+    if (cf === P2) {
+      for (let i = 0; i < POOL; i++) if (pOn[i] && !pSpec[i]) pOn[i] = 0;
+    }
+
+    /* --- update probes --- */
+    for (let i = 0; i < POOL; i++) {
+      if (!pOn[i]) continue;
+      pProg[i] += pRate[i];
+
+      if (pSpec[i]) {
+        /* special probe */
+        if (pProg[i] >= 1 && !specArrived) {
+          specArrived = true;
+          pProg[i] = 1;
+          if (specTarget >= 0) lFlare[specTarget] = 1;
+          puX = pTx[i]; puY = pTy[i]; puR = 0; puA = 0.4;
+        }
+        if (!specArrived) {
+          pAlpha[i] = Math.min(pProg[i] * 4, 1) * pMaxA[i];
+        } else if (flaring) {
+          const t = (cf - P2) / (P3 - P2);
+          pAlpha[i] = pMaxA[i] * (1 - t * 0.6);
+        } else if (fading) {
+          const t = (cf - P3) / (P4 - P3);
+          pAlpha[i] = pMaxA[i] * 0.4 * (1 - t);
+          if (t >= 1) pOn[i] = 0;
+        }
+      } else {
+        /* normal probe: 95% dissolve at 50-80% of journey */
+        if (pProg[i] < pFade[i]) {
+          pAlpha[i] = Math.min(pProg[i] * 5, 1) * pMaxA[i];
+        } else if (pProg[i] < pDie[i]) {
+          pAlpha[i] = pMaxA[i] * (1 - (pProg[i] - pFade[i]) / (pDie[i] - pFade[i]));
+        } else {
+          pOn[i] = 0;
+        }
+      }
+    }
+
+    /* --- update lattice flare (decay) --- */
+    for (let i = 0; i < N_PTS; i++) {
+      if (lFlare[i] <= 0) continue;
+      if (flaring) lFlare[i] = Math.max(0, lFlare[i] - 0.002);
+      else if (fading) lFlare[i] = Math.max(0, lFlare[i] - 0.012);
+    }
+
+    /* --- update pulse ring --- */
+    if (puA > 0.005) { puR += 0.7; puA *= 0.97; } else { puA = 0; }
+
+    /* ---- RENDER ---- */
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, W, H);
+
+    const latMul = fadeIn ? cf / P1 : 1;
+
+    /* lattice dots */
+    for (let i = 0; i < N_PTS; i++) {
+      const x = lx[i], y = ly[i], fl = lFlare[i];
+      /* outer glow halo when flaring */
+      if (fl > 0.05) {
+        ctx.beginPath();
+        ctx.arc(x, y, 3 + fl * 16, 0, Math.PI * 2);
+        ctx.fillStyle = accentA(fl * 0.1);
+        ctx.fill();
+      }
+      /* accent core when flaring */
+      if (fl > 0.05) {
+        ctx.beginPath();
+        ctx.arc(x, y, 3 + fl * 3, 0, Math.PI * 2);
+        ctx.fillStyle = accentA(fl * 0.85);
+        ctx.fill();
+      }
+      /* off-white dot */
+      ctx.beginPath();
+      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      const dotAlpha = Math.min(lBase[i] * latMul + fl * 0.4, 1);
+      ctx.fillStyle = dimA(dotAlpha);
+      ctx.fill();
+    }
+
+    /* pulse ring */
+    if (puA > 0.005) {
+      ctx.beginPath();
+      ctx.arc(puX, puY, puR, 0, Math.PI * 2);
+      ctx.strokeStyle = accentA(puA);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    /* probes */
+    for (let i = 0; i < POOL; i++) {
+      if (!pOn[i] || pAlpha[i] < 0.005) continue;
+      const prog = Math.min(pProg[i], 1);
+      const x = pSx[i] + (pTx[i] - pSx[i]) * prog;
+      const y = pSy[i] + (pTy[i] - pSy[i]) * prog;
+      ctx.beginPath();
+      ctx.arc(x, y, pRad[i], 0, Math.PI * 2);
+      ctx.fillStyle = accentA(pAlpha[i]);
+      ctx.fill();
+    }
+
+    frame++;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ============ STATIC FRAME (reduced motion) ============ */
+  function drawStatic() {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, W, H);
+
+    /* full lattice */
+    for (let i = 0; i < N_PTS; i++) {
+      ctx.beginPath();
+      ctx.arc(lx[i], ly[i], 3, 0, Math.PI * 2);
+      ctx.fillStyle = dimA(lBase[i]);
+      ctx.fill();
+    }
+
+    /* flare on one point (center-ish: row 2, col 3 = index 15) */
+    const fi = 15;
+    ctx.beginPath();
+    ctx.arc(lx[fi], ly[fi], 16, 0, Math.PI * 2);
+    ctx.fillStyle = accentA(0.08);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(lx[fi], ly[fi], 6, 0, Math.PI * 2);
+    ctx.fillStyle = accentA(0.4);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(lx[fi], ly[fi], 3, 0, Math.PI * 2);
+    ctx.fillStyle = dimA(0.35);
+    ctx.fill();
+
+    /* accent probe touching the flare point */
+    ctx.beginPath();
+    ctx.arc(lx[fi] + 1.5, ly[fi] - 1.5, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = accentA(0.35);
+    ctx.fill();
+
+    /* 9 faint probe traces at varying distances, frozen mid-dissolution */
+    const seeds = [0, 3, 7, 11, 16, 19, 22, 25, 28];
+    for (let j = 0; j < seeds.length; j++) {
+      const ti = seeds[j];
+      if (ti === fi) continue;
+      const frac = 0.30 + j * 0.055;
+      const edge = j % 4;
+      let sx: number, sy: number;
+      if (edge === 0)      { sx = lx[ti] + (j - 4) * 12; sy = -6; }
+      else if (edge === 1) { sx = W + 6;                  sy = ly[ti] + (j - 4) * 10; }
+      else if (edge === 2) { sx = lx[ti] - (j - 4) * 12; sy = H + 6; }
+      else                 { sx = -6;                     sy = ly[ti] - (j - 4) * 10; }
+      const px = sx + (lx[ti] - sx) * frac;
+      const py = sy + (ly[ti] - sy) * frac;
+      ctx.beginPath();
+      ctx.arc(px, py, 2, 0, Math.PI * 2);
+      ctx.fillStyle = accentA(0.06 + j * 0.012);
+      ctx.fill();
+    }
+  }
+
+  /* ============ WIRING ============ */
+  const ro = new ResizeObserver(() => {
+    const dpr = window.devicePixelRatio || 1;
+    W = canvas!.offsetWidth;
+    H = canvas!.offsetHeight;
+    canvas!.width = W * dpr;
+    canvas!.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildLattice();
+    if (prefersReduced) drawStatic();
+  });
+  ro.observe(canvas);
+
+  /* initial size + lattice build */
+  const dpr = window.devicePixelRatio || 1;
+  W = canvas.offsetWidth;
+  H = canvas.offsetHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  buildLattice();
+
+  if (prefersReduced) {
+    drawStatic();
+    window.addEventListener('pagehide', () => { ro.disconnect(); });
+  } else {
+    resetCycle();
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!rafId) rafId = requestAnimationFrame(tick); }
+      else { cancelAnimationFrame(rafId); rafId = 0; }
+    }, { threshold: 0.01 });
+    io.observe(canvas);
+
+    window.addEventListener('pagehide', () => {
+      cancelAnimationFrame(rafId);
+      io.disconnect();
+      ro.disconnect();
+    });
+  }
+})();
+</script>
