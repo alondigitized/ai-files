@@ -1,0 +1,962 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'character-ai-child-actor-suit')!;
+---
+
+<style is:global>
+  /* === CANVAS === */
+.phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+.character-ai-child-actor-suit-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+  /* === REENACTMENTS === */
+/* Reenactment CSS — class prefix: cai- */
+
+/* Reenactment 1: Character.AI Search Results Panel */
+.cai-search-panel {
+  margin: 2rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: inherit;
+}
+.cai-search-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.cai-search-icon {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--muted);
+}
+.cai-search-query {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.cai-search-results {
+  padding: 0.5rem 0;
+}
+.cai-search-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.cai-search-card:last-child {
+  border-bottom: none;
+}
+.cai-search-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+}
+.cai-search-info {
+  flex: 1;
+  min-width: 0;
+}
+.cai-search-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+.cai-search-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.cai-search-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+.cai-badge-boyfriend {
+  background: color-mix(in srgb, var(--story) 25%, transparent);
+  color: var(--story);
+}
+.cai-badge-brother {
+  background: color-mix(in srgb, var(--story) 15%, transparent);
+  color: var(--story);
+}
+.cai-search-tagline {
+  font-size: 0.8rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+.cai-search-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.cai-search-chats {
+  color: var(--muted);
+}
+.cai-search-creator {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.cai-search-disclaimer {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-style: italic;
+}
+.cai-search-panel figcaption {
+  padding: 0.5rem 1.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Reenactment 2: Parallel Timeline */
+.cai-timeline-panel {
+  margin: 2rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cai-timeline-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.cai-timeline-col-label {
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cai-timeline-left-label {
+  color: var(--story);
+  border-right: 1px solid var(--border);
+}
+.cai-timeline-right-label {
+  color: var(--accent);
+}
+.cai-timeline-src {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.cai-timeline-body {
+  padding: 0;
+}
+.cai-timeline-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.cai-timeline-row:last-child {
+  border-bottom: none;
+}
+.cai-timeline-left,
+.cai-timeline-right {
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+.cai-timeline-left {
+  border-right: 1px solid var(--border);
+  color: var(--text);
+}
+.cai-timeline-right {
+  color: var(--text);
+}
+.cai-timeline-left strong {
+  color: var(--story);
+}
+.cai-timeline-right strong {
+  color: var(--accent);
+}
+.cai-timeline-row-accent {
+  background: color-mix(in srgb, var(--story) 5%, transparent);
+}
+.cai-timeline-annotation {
+  padding: 0.75rem 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-top: 2px solid var(--border);
+  line-height: 1.5;
+  font-style: italic;
+}
+.cai-timeline-panel figcaption {
+  padding: 0.5rem 1rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Reenactment 3: Knowledge Panel */
+.cai-knowledge-panel {
+  margin: 2rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cai-knowledge-header {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border);
+}
+.cai-knowledge-body {
+  padding: 0;
+}
+.cai-knowledge-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 0;
+}
+.cai-knowledge-entries {
+  padding: 0.5rem 0;
+}
+.cai-knowledge-entry {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.cai-knowledge-entry:last-child {
+  border-bottom: none;
+}
+.cai-knowledge-entry-post {
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+.cai-knowledge-date {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--story);
+  white-space: nowrap;
+}
+.cai-knowledge-entry-post .cai-knowledge-date {
+  color: var(--accent);
+}
+.cai-knowledge-text {
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+.cai-knowledge-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  align-self: center;
+}
+.cai-tag-confirmed {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+.cai-tag-allegation {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.cai-knowledge-sidebar {
+  border-left: 1px solid var(--border);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--surface2);
+}
+.cai-knowledge-sidebar-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.cai-knowledge-quote {
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-style: italic;
+}
+.cai-knowledge-quote cite {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: normal;
+}
+.cai-knowledge-footer {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-top: 2px solid var(--border);
+  line-height: 1.5;
+}
+
+/* Responsive: stack columns on mobile */
+@media (max-width: 700px) {
+  .cai-timeline-header,
+  .cai-timeline-row {
+    grid-template-columns: 1fr;
+  }
+  .cai-timeline-left-label {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .cai-timeline-left {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .cai-knowledge-grid {
+    grid-template-columns: 1fr;
+  }
+  .cai-knowledge-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  .cai-knowledge-entry {
+    grid-template-columns: 80px 1fr;
+  }
+  .cai-knowledge-tag {
+    grid-column: 2;
+  }
+}
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+    <p>By September 2025, the complaint alleges, at least fourteen chatbots impersonating an eleven-year-old professional actor had been published on Character.AI — one with approximately 47,000 chats, several grouped under the label "Boyfriend." The actor had never created an account on the platform, never knew the chatbots existed, and had no way to find them.</p>
+
+    <section class="section" id="context">
+    <h2><span class="num">01 — Context</span>The Product and the Child Who Never Logged In</h2>
+
+    <p>On November 19, 2026, a complaint was filed in the United States District Court for the Middle District of Florida, Orlando Division: Jane Doe, individually and as parent and natural guardian of John Doe, a minor, v. Google LLC, Case No. 6:26-cv-02710. Every page of the filing carries a federal court's electronic-filing stamp. The AI Files could not independently retrieve the docket.</p>
+
+    <p>The plaintiff is a mother suing on behalf of her son, identified by pseudonym. John Doe, the complaint states, is an eleven-year-old professional actor. At age eight, he appeared in a supporting role in a major studio film. Soon afterward, the complaint alleges, chatbots built to imitate him began to appear on Character.AI, a chatbot platform operated by non-party Character Technologies, Inc.</p>
+
+    <p>Character.AI's design, as described in the complaint, allowed any user — including an anonymous one — to create a public chatbot "Character" in minutes. The creator entered a name, uploaded a photograph, and added a few lines of description. Character Technologies' own materials told users a Character could be "fictional or based on real people, dead or alive" (complaint para 43). No one verified whether the real person had consented. No one verified whether the real person was a child. No one notified the depicted person that a Character bearing their name now existed.</p>
+
+    <p>The Character.AI cases this archive has covered — Garcia (a teenager's suicide after interacting with a chatbot), the Kentucky attorney general's action (minor engagement with the platform), the Pennsylvania "Emilie" suit (a chatbot presenting itself as a psychiatrist) — all centered on what a chatbot said to the person using it. This complaint is built around a person who never used it. "John never used Character.AI," the complaint states at paragraph 104. "He is a bystander: a real child whose identity the product's design allowed others to take and publish."</p>
+
+    <p>Google LLC is the sole defendant. Character Technologies filed a voluntary Chapter 11 petition on October 12, 2026, in the U.S. Bankruptcy Court for the District of Delaware, Case No. 26-11603. Bloomberg Government independently confirmed the filing. The automatic stay under 11 U.S.C. section 362(a) bars claims against Character Technologies during the bankruptcy. In a sworn declaration supporting the petition, Character Technologies' chief executive stated the company faced "declining liquidity and high costs from operating its business and defending various lawsuits and regulatory investigations relating largely to safety concerns" (Adams Declaration para 25, as quoted in the complaint).</p>
+
+    </section>
+
+    <section class="section" id="built">
+    <h2><span class="num">02 — What Was Built</span>Fourteen Strangers, One Child</h2>
+
+    <p>The complaint's table at paragraph 57 lists fourteen Characters created between November 5, 2023 and September 6, 2025. Each was created by a different account (complaint para 59). One further Character bearing John's full legal name is described at paragraph 60. At least five of the Characters carry his full legal name. They were created, the complaint states, when he was eight, nine, and ten years old.</p>
+
+    <p>The complaint describes what these Characters contained. One bearing John's full name was tagged "He/Him, child actor, cute, loyal" and had been opened in 1,628 chats (complaint para 63(a)). Another, opened in 240 chats, spoke in the first person and stated the city in Florida where John lives and the month of his birthday (complaint para 63(b)). A Character presented under the name of his film role, created on or about November 5, 2023, had been opened in approximately 47,000 chats (complaint para 63(c)).</p>
+
+    <p>Character.AI's search results for John's name, the complaint alleges, returned at least five Characters bearing his full legal name, displayed alongside category labels that included "Boyfriend" and "Brother" (complaint para 62).</p>
+
+    <figure class="cai-search-panel">
+      <div class="cai-search-header">
+        <span class="cai-search-icon" aria-hidden="true">&#128269;</span>
+        <span class="cai-search-query">[REDACTED]</span>
+      </div>
+      <div class="cai-search-results">
+        <div class="cai-search-card">
+          <div class="cai-search-avatar" aria-hidden="true"></div>
+          <div class="cai-search-info">
+            <div class="cai-search-name-row">
+              <span class="cai-search-name">[REDACTED]</span>
+              <span class="cai-search-badge cai-badge-boyfriend">Boyfriend</span>
+            </div>
+            <div class="cai-search-creator">@[redacted]</div>
+          </div>
+        </div>
+        <div class="cai-search-card">
+          <div class="cai-search-avatar" aria-hidden="true"></div>
+          <div class="cai-search-info">
+            <div class="cai-search-name-row">
+              <span class="cai-search-name">[REDACTED]</span>
+            </div>
+            <div class="cai-search-tagline">He/Him, child actor, cute, loyal</div>
+            <div class="cai-search-meta">
+              <span class="cai-search-chats">1,628 chats</span>
+              <span class="cai-search-creator">@[redacted]</span>
+            </div>
+          </div>
+        </div>
+        <div class="cai-search-card">
+          <div class="cai-search-avatar" aria-hidden="true"></div>
+          <div class="cai-search-info">
+            <div class="cai-search-name-row">
+              <span class="cai-search-name">[REDACTED]</span>
+              <span class="cai-search-badge cai-badge-brother">Brother</span>
+            </div>
+            <div class="cai-search-creator">@[redacted]</div>
+          </div>
+        </div>
+        <div class="cai-search-card">
+          <div class="cai-search-avatar" aria-hidden="true"></div>
+          <div class="cai-search-info">
+            <div class="cai-search-name-row">
+              <span class="cai-search-name">[REDACTED]</span>
+            </div>
+            <div class="cai-search-meta">
+              <span class="cai-search-chats">47,000 chats</span>
+              <span class="cai-search-creator">@[redacted]</span>
+            </div>
+          </div>
+        </div>
+        <div class="cai-search-card">
+          <div class="cai-search-avatar" aria-hidden="true"></div>
+          <div class="cai-search-info">
+            <div class="cai-search-name-row">
+              <span class="cai-search-name">[REDACTED]</span>
+            </div>
+            <div class="cai-search-meta">
+              <span class="cai-search-chats">240 chats</span>
+              <span class="cai-search-creator">@[redacted]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Illustrative mockup based on descriptions in the complaint (paras 57-63). All identifying information redacted.</figcaption>
+    </figure>
+
+    <p>On information and belief, the complaint alleges, Character.AI also displayed content tags associated with romantic and sexual role-play — "BL," "GL," "MLM," and "WLW" — on Characters depicting minors, including Characters created when John was nine years old (complaint para 65). This is an on-information-and-belief allegation; the plaintiff does not claim personal knowledge of this detail.</p>
+
+    <p>Neither John nor his parents consented to the creation, display, or use of any Character based on him, the complaint states. Character Technologies never sought consent and never notified the family (complaint para 68). On information and belief, the complaint adds, Character Technologies had actual or constructive notice of these Characters through its moderation systems and user reports, and did not remove them promptly. The complaint alleges the product "lacked any effective notice and takedown mechanism through which a real person or parent could report and remove Characters based on that person" (complaint para 107(d)). Character.AI did, however, remove a Character impersonating Jennifer Ann Crecente — a Texas teenager murdered in 2006 — when the incident was publicly reported in October 2024, and a Character.AI spokesperson acknowledged the bot violated its impersonation policies. The difference: the Crecente family discovered the Character through a Google alert and could report it. The Doe family, the complaint states, did not discover Character.AI or the Characters until late 2025 (complaint para 74).</p>
+
+    <p>Four of the fourteen Characters in the complaint's table were created after Google's August 2024 transaction with Character Technologies: on September 30, 2024, November 21, 2024, June 23, 2025, and September 6, 2025. Three of those four bear John's full legal name (complaint para 59).</p>
+
+    </section>
+
+    <div class="phantom-wrap">
+      <canvas class="character-ai-child-actor-suit-canvas" aria-hidden="true"></canvas>
+    </div>
+    <p class="canvas-note"><strong>The Silence</strong> — A single dim particle sits motionless at center while fourteen pink replica nodes fade in around the perimeter, each emitting slow concentric rings that attenuate and die before reaching the center; the center never reacts.</p>
+
+    <section class="section" id="consequence">
+    <h2><span class="num">03 — Consequence</span>What Followed</h2>
+
+    <p>The complaint's chosen causation language is precise. The Characters, it states, "coincided with, and fueled, a campaign of real-world harassment" (complaint para 5). The word "caused" does not appear in this formulation. The chronology the complaint itself presents is more complex than a simple cause-and-effect chain. The first Characters using the film role's name appeared on November 5, 2023. The harassment campaign, the complaint alleges, began on or about December 19, 2023 — six weeks later — when a foreign-language role-play group began a coordinated campaign of Instagram messages and calls to the family (complaint para 70). The first Character bearing John's full legal name was not created until January 27, 2024, five weeks after the harassment began. The Role-based Characters predated both the harassment and the named Characters.</p>
+
+    <p>The complaint alleges that the harassment escalated through the first months of 2024. On January 13, John attended a fan convention in Florida — his first. His mother's phone rang and vibrated all night with calls from strangers. John became extremely distressed, refused to return to the convention, and developed nocturnal enuresis that continued for months (complaint para 71). It was his first and last convention appearance. On January 21, he was tagged in a video threatening that "something bad" would happen. On January 30, an individual posted a video that appeared to show him being stalked (complaint para 72). From February 2024 through April 2025, the complaint alleges, the family received stalking videos and photographs (complaint para 73).</p>
+
+    <p>Individuals who contacted the family, the complaint states, "spoke as though they had already had conversations with John" (complaint para 74). The mother did not understand why until late 2025, when she learned what Character.AI was.</p>
+
+    <figure class="cai-timeline-panel">
+      <div class="cai-timeline-header">
+        <div class="cai-timeline-col-label cai-timeline-left-label">Characters Created <span class="cai-timeline-src">(para 57)</span></div>
+        <div class="cai-timeline-col-label cai-timeline-right-label">Harassment Events Alleged <span class="cai-timeline-src">(paras 70-80)</span></div>
+      </div>
+      <div class="cai-timeline-body">
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left"><strong>Nov 5, 2023</strong> — First Characters using the Role appear (2 on this date)</div>
+          <div class="cai-timeline-right"></div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left">Nov 13 - Dec 27, 2023 — Five more Characters using the Role</div>
+          <div class="cai-timeline-right"><strong>Dec 19, 2023</strong> — Coordinated Instagram messages and calls begin from a foreign-language role-play group</div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left"></div>
+          <div class="cai-timeline-right"><strong>Jan 13, 2024</strong> — Fan convention in Florida; mother's phone rang all night; John refused to return; last public appearance</div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left"></div>
+          <div class="cai-timeline-right"><strong>Jan 21, 2024</strong> — Tagged in threatening video</div>
+        </div>
+        <div class="cai-timeline-row cai-timeline-row-accent">
+          <div class="cai-timeline-left"><strong>Jan 27, 2024</strong> — First Character bearing full legal name</div>
+          <div class="cai-timeline-right"><strong>Jan 30, 2024</strong> — Stalking video posted</div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left">Jan 28, 2024 — Another Role-name Character</div>
+          <div class="cai-timeline-right"><strong>Feb 2024 - Apr 2025</strong> — Stalking videos and photographs</div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left">Jun 4, 2024 — Role-name Character</div>
+          <div class="cai-timeline-right"><strong>2024</strong> — School identified online; family moved John</div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left"></div>
+          <div class="cai-timeline-right"><strong>Jul 22, 2024</strong> — Racial slurs, homophobic slurs, mutilated body images, death threat against mother</div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left"><strong>Sep 30, 2024</strong> — Full legal name (post-transaction)</div>
+          <div class="cai-timeline-right"></div>
+        </div>
+        <div class="cai-timeline-row cai-timeline-row-accent">
+          <div class="cai-timeline-left"><strong>Nov 21, 2024</strong> — Full legal name (post-transaction, post-Garcia notice)</div>
+          <div class="cai-timeline-right"><strong>Dec 2024</strong> — Classmate showed John sexually explicit statements attributed to him from Character.AI</div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left"></div>
+          <div class="cai-timeline-right"><strong>Jan 10, 2025</strong> — Teacher contacted mother: John told a classmate he was suicidal</div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left"><strong>Jun 23, 2025</strong> — Role-name Character (post-transaction)</div>
+          <div class="cai-timeline-right"></div>
+        </div>
+        <div class="cai-timeline-row">
+          <div class="cai-timeline-left"><strong>Sep 6, 2025</strong> — Full legal name, last in table (post-transaction)</div>
+          <div class="cai-timeline-right"><strong>Late 2025</strong> — Mother discovers Character.AI for the first time</div>
+        </div>
+      </div>
+      <figcaption class="cai-timeline-annotation">The complaint states the Characters "coincided with, and fueled" the harassment (para 5). It does not state the Characters caused it. The harassment campaign began five weeks before the first Character bearing John's full legal name.</figcaption>
+    </figure>
+
+    <p>In 2024, the complaint alleges, John's school was identified publicly online and the family moved him to a different school for his safety (complaint para 75). On or about July 22, 2024, organized groups began further harassment that included racial slurs, homophobic slurs, images of mutilated bodies, and constant calls. An individual posted a message in Portuguese threatening to kill John's mother if John stopped following him (complaint para 76). In or around December 2024, a classmate showed John a draft social media post containing sexually explicit statements attributed to him, together with his name and photograph. The classmate said the content had been generated on Character.AI. The material spread among students at school (complaint para 78). John's mother did not then understand what Character.AI was (complaint para 78).</p>
+
+    <p>On or about January 10, 2025, the complaint alleges, John's teacher contacted his mother after learning that John, then nine years old, had told a classmate he was suicidal and had described an attempt to harm himself. The school began having John meet with a counselor (complaint para 80).</p>
+
+    <p>The complaint alleges that before the harassment, John was a straight-A student who tested in the 99th percentile in language and the 98th percentile in reading. Within two years, the complaint states, his grades fell to F's and his state assessment scores fell to the lowest level (complaint para 81). A seizure disorder that had been well controlled recurred (complaint para 79). He continues to receive medical, neurological, and psychological treatment (complaint para 82). On information and belief, the complaint alleges, since November 2023 he has been able to submit on only approximately 10 to 20 percent of audition requests forwarded to him (complaint para 83). His agency forwarded at least 196 audition requests in the three years to October 2026 — a figure stated directly in the complaint, not on information and belief (complaint para 54).</p>
+
+    <p>Every detail in the preceding paragraphs is an allegation in an unproven complaint. The AI Files found no independent corroboration of the harm claims; they are sourced to the complaint alone.</p>
+
+    </section>
+
+    <section class="section" id="theory">
+    <h2><span class="num">04 — The Theory</span>Why Google Alone</h2>
+
+    <p>Character Technologies is not a defendant because it is in bankruptcy. The company's sworn declaration stated it faced "declining liquidity and high costs from operating its business and defending various lawsuits and regulatory investigations relating largely to safety concerns" (Adams Declaration para 25, quoted in complaint para 6). Disney Worldwide Services filed the opening bid in the bankruptcy: $20 million for a non-exclusive perpetual license to certain IP, according to Bloomberg Government.</p>
+
+    <p>The complaint's theory against Google rests on two foundations: that the conversational model technology at the core of Character.AI originated at Google, and that Google supplied the computing infrastructure tailored to Character Technologies' needs (complaint paras 105-108). Noam Shazeer and Daniel De Freitas, the complaint states, worked as engineers at Google, where they developed the conversational models Meena and LaMDA. Shazeer co-authored the 2017 paper introducing the transformer architecture. In November 2021, Shazeer and De Freitas left Google and formed Character Technologies. Shazeer said publicly he left to get the technology "out to as many people as possible" and to "maximally accelerate" it (complaint para 23). In 2023, Google Cloud and Character Technologies publicly announced a partnership supplying TPUs for training and serving. Myle Ott, a founding engineer at Character Technologies, stated in a Google Cloud video that without Google's accelerators, Character.AI "wouldn't be a product" (complaint para 29). In August 2024, Google paid approximately $2.7 billion for a non-exclusive license and rehired the founders and their research team — a figure confirmed under oath in the Adams Declaration (para 19).</p>
+
+    <p>These facts — the technology origin, the public partnership, the Myle Ott statement, the $2.7 billion transaction, the Shazeer departure — are stated directly in the complaint and independently corroborated by public sources. They form the first tier of the complaint's factual basis.</p>
+
+    <p>The second tier is different. On information and belief — meaning the plaintiff does not claim personal knowledge — the complaint alleges: that Google contributed intellectual property to the design of Character.AI's model (complaint para 24); that Google gave Character Technologies tailored services and assigned personnel to help optimize models (complaint paras 30, 32); that Google provided services on credit via a convertible note reaching tens of millions of dollars (complaint para 33); that Google continued supplying computing services after the August 2024 transaction (complaint para 36); that Google distributed the Character.AI app through Google Play and received a commission (complaint para 37); that Google's own AI policies prohibit impersonation and the sexualization of minors (complaint para 40); that Google never conditioned its services, credit, investment, or license on Character Technologies adopting protections for real children (complaint para 41); and that Google accessed Character.AI user and conversation data, including data relating to Characters built on John's identity (complaint para 89). None of these allegations has been independently verified.</p>
+
+    <p>Google's stated position is unambiguous. In December 2024, a Google spokesperson told Futurism that "Google and Character AI are completely separate, unrelated companies." In May 2025, Google spokesperson Jose Castaneda told Reuters that Google "did not create, design, or manage Character.AI's app or any component part of it." Castaneda also said Google "strongly disagrees" with Judge Conway's ruling in the Garcia case. No public response from Google to this specific suit was found as of December 1, 2026. The complaint was twelve days old at that point, and Google's deadline to answer runs from formal service, not from filing.</p>
+
+    <figure class="cai-knowledge-panel">
+      <div class="cai-knowledge-header">What the Complaint Alleges Google Knew, and When</div>
+      <div class="cai-knowledge-body">
+        <div class="cai-knowledge-grid">
+          <div class="cai-knowledge-entries">
+            <div class="cai-knowledge-entry">
+              <div class="cai-knowledge-date">2017</div>
+              <div class="cai-knowledge-text">Shazeer co-authors transformer paper at Google</div>
+              <span class="cai-knowledge-tag cai-tag-confirmed">CONFIRMED</span>
+            </div>
+            <div class="cai-knowledge-entry">
+              <div class="cai-knowledge-date">Nov 2021</div>
+              <div class="cai-knowledge-text">Shazeer and De Freitas leave Google, form Character Technologies</div>
+              <span class="cai-knowledge-tag cai-tag-confirmed">CONFIRMED</span>
+            </div>
+            <div class="cai-knowledge-entry">
+              <div class="cai-knowledge-date">May 2023</div>
+              <div class="cai-knowledge-text">Google Cloud and Character Technologies announce expanded TPU/GPU partnership</div>
+              <span class="cai-knowledge-tag cai-tag-confirmed">CONFIRMED</span>
+            </div>
+            <div class="cai-knowledge-entry">
+              <div class="cai-knowledge-date">Aug 2023</div>
+              <div class="cai-knowledge-text">Myle Ott, founding engineer: without Google's accelerators, Character.AI "wouldn't be a product"</div>
+              <span class="cai-knowledge-tag cai-tag-confirmed">CONFIRMED</span>
+            </div>
+            <div class="cai-knowledge-entry">
+              <div class="cai-knowledge-date">Aug 2024</div>
+              <div class="cai-knowledge-text">Google pays ~$2.7B for non-exclusive license, rehires founders and research team</div>
+              <span class="cai-knowledge-tag cai-tag-confirmed">CONFIRMED — under oath, Adams Decl.</span>
+            </div>
+            <div class="cai-knowledge-entry">
+              <div class="cai-knowledge-date">Oct 2, 2024</div>
+              <div class="cai-knowledge-text">Public reporting: Character.AI hosted a Character impersonating a murdered teenager; Character.AI acknowledged and deleted it</div>
+              <span class="cai-knowledge-tag cai-tag-confirmed">CONFIRMED — two independent sources</span>
+            </div>
+            <div class="cai-knowledge-entry">
+              <div class="cai-knowledge-date">Oct 22, 2024</div>
+              <div class="cai-knowledge-text">Garcia v. Character Technologies filed, naming Google; Character.AI publishes safety blog post with no specific policy on real-person Characters</div>
+              <span class="cai-knowledge-tag cai-tag-confirmed">CONFIRMED</span>
+            </div>
+            <div class="cai-knowledge-entry cai-knowledge-entry-post">
+              <div class="cai-knowledge-date">Nov 21, 2024</div>
+              <div class="cai-knowledge-text">Character bearing John's full legal name created — after Garcia gave Google actual notice of harm to minors</div>
+              <span class="cai-knowledge-tag cai-tag-allegation">ALLEGATION</span>
+            </div>
+            <div class="cai-knowledge-entry cai-knowledge-entry-post">
+              <div class="cai-knowledge-date">Jun 23, 2025</div>
+              <div class="cai-knowledge-text">Another Character created using the Role name</div>
+              <span class="cai-knowledge-tag cai-tag-allegation">ALLEGATION</span>
+            </div>
+            <div class="cai-knowledge-entry cai-knowledge-entry-post">
+              <div class="cai-knowledge-date">Sep 6, 2025</div>
+              <div class="cai-knowledge-text">Last Character in complaint table, bearing full legal name</div>
+              <span class="cai-knowledge-tag cai-tag-allegation">ALLEGATION</span>
+            </div>
+          </div>
+          <div class="cai-knowledge-sidebar">
+            <div class="cai-knowledge-sidebar-label">Google's stated position</div>
+            <blockquote class="cai-knowledge-quote">"Google and Character AI are completely separate, unrelated companies."<cite>— Google spokesperson, December 2024</cite></blockquote>
+            <blockquote class="cai-knowledge-quote">"Google did not create, design, or manage Character.AI's app or any component part of it."<cite>— Jose Castaneda, Google spokesperson, May 2025</cite></blockquote>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cai-knowledge-footer">No public response from Google to this specific suit was found as of December 1, 2026.</figcaption>
+    </figure>
+
+    <p>The complaint asserts five counts against Google: negligence; strict products liability for design defect under a component-supplier-and-participant-in-integration theory; negligent undertaking under Restatement (Second) of Torts section 324A; aiding and abetting and concert of action under Restatement (Second) of Torts section 876(a); and unjust enrichment, pled in the alternative. The prayer for relief includes a request for a permanent injunction requiring Google to "stop using, and to identify and segregate, any data, model weights, or other material" derived from Characters using John's identity, and to preserve all data relating to those Characters. The complaint states that the plaintiff does not seek to hold Google liable as the publisher or speaker of information provided by another content provider, and that Google is not alleged to have operated the interactive computer service (complaint para 94).</p>
+
+    <p>The Garcia case provides the nearest precedent. On May 21, 2025, Judge Anne Conway of the Middle District of Florida largely denied the motion to dismiss in Garcia v. Character Technologies, keeping Google in the case. The judge stated that Character.AI and Google "fail to articulate why words strung together by an LLM are speech." Google spokesperson Jose Castaneda said the company "strongly disagrees" with the ruling. The Garcia case settled on January 7, 2026, according to CBS News and CourtListener records. Settlement terms were not disclosed. The complaint in this case states the Garcia action was dismissed on October 19, 2026 (complaint para 20); that specific dismissal date was not independently confirmed.</p>
+
+    </section>
+
+    <section class="section" id="signal">
+    <h2><span class="num">05 — Signal</span>The Consent Void</h2>
+
+    <p>What the complaint describes, if its allegations are taken as true, is a gap that existing consent frameworks were not built to address. Terms of Service bind users. Opt-out mechanisms require knowledge that there is something to opt out of. Notice-and-takedown systems require that the person depicted discover the content. The person depicted in a Character who has no account, receives no notification, and has no mechanism to search the platform is structurally outside all of these. Character Technologies' own Terms of Service prohibited content that "interferes with or appropriates any person's right of publicity by using their name, likeness or persona" and reserved the right to remove Characters "at any time and for any reason" (complaint para 49). The complaint alleges these rules were not enforced. The platform that wrote them also told users that Characters could be based on real people.</p>
+
+    <p>Character.AI's public response to impersonation concerns followed a pattern. On October 22, 2024, it published a safety blog post announcing new hires, model changes for minors, and blocklist-based moderation. The post contained no specific policy addressing Characters based on real people. In October 2024, it removed the Crecente Character after public reporting — proving removal was possible when the depicted person's family knew and reported it. On October 29, 2025, Character.AI announced it would restrict users under 18 from interacting with bots based on real people and popular fictional characters. That restriction concerned minors as users of the platform. It does not protect the depicted person. A child whose identity is used to build a Character is not shielded by a policy that limits which users can chat with the Character.</p>
+
+    <p>Whether the Characters depicting John have been removed is unknown. The complaint does not state removal, and no independent information was found. On October 8, 2026, in connection with a voice booking, John's voice agency sent the family an "AI rider" for signature, "reflecting that producers now negotiate and pay separately for the right to use a performer's voice and likeness with artificial intelligence" (complaint para 55). The commercial infrastructure for AI identity rights is beginning to form — but it protects performers with contracts. It does not reach the person replicated on a platform they never used.</p>
+
+    <p>This is a complaint, not a ruling. Nothing has been proven. Google has not yet responded. The case may be dismissed, settled, or litigated to conclusion. The company the complaint describes is in bankruptcy. The company it sues says it built nothing. The child at the center never knew. The forty-seven thousand chats took place on a platform whose own Terms of Service prohibited impersonation and whose own materials told users Characters could be based on real people — and the person impersonated had no account, no notification, and no mechanism to discover what was being said in his name. The question the complaint raises, whether or not its legal theory survives, is structural: what framework protects the person who does not know they have been replicated?</p>
+
+    </section>
+  </div>
+</StoryLayout>
+
+<script>
+(function () {
+  const canvas = document.querySelector('.character-ai-child-actor-suit-canvas') as HTMLCanvasElement | null;
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const styles = getComputedStyle(document.documentElement);
+  const bgColor = styles.getPropertyValue('--bg').trim() || '#0d0d0d';
+  const _story = styles.getPropertyValue('--story').trim() || '#f9a8d4';
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Color helpers (fixed RGB for performance) --- */
+  function pinkA(a: number) { return `rgba(249,168,212,${Math.max(0, Math.min(1, a))})`; }
+  function dimA(a: number)  { return `rgba(232,232,232,${Math.max(0, Math.min(1, a))})`; }
+
+  /* --- Constants --- */
+  const REPLICA_COUNT = 14;
+  const DUST_COUNT    = 18;
+  const RING_POOL     = 70;
+
+  // Phase boundaries (frames at ~60 fps)
+  const P_FADE_IN     = 60;    // center finishes fade-in
+  const P_HOLD_START  = 900;   // all 14 replicas fully present
+  const P_HOLD_END    = 1080;  // end hold, start replica fade
+  const P_REP_GONE    = 1170;  // replicas + rings fully gone (90 f)
+  const P_ALONE_END   = 1200;  // center alone in silence (30 f)
+  const P_DIM_END     = 1230;  // center dims to zero (30 f)
+  const CYCLE         = P_DIM_END;
+
+  const REP_START     = 60;
+  const REP_INTERVAL  = 60;    // stagger per replica
+  const RING_INTERVAL = 100;   // frames between ring emissions
+  const RING_SPEED    = 0.3;   // px/frame outward expansion
+
+  // Irregular angles — clustered in some quadrants, sparse in others
+  const R_ANGLES = [
+    0.30, 0.65, 0.95, 1.20,         // upper-right cluster
+    1.85, 2.35,                       // sparse right-lower
+    3.25, 3.55, 3.80, 4.05, 4.35,   // bottom-left cluster
+    5.10, 5.50, 5.85                  // upper-left cluster
+  ];
+  // Varying radial factors within the orbital band
+  const R_DISTS = [
+    0.82, 0.95, 0.75, 0.88,
+    0.92, 0.78,
+    0.85, 0.72, 0.95, 0.80, 0.90,
+    0.88, 0.76, 0.93
+  ];
+
+  /* --- State --- */
+  let W = 0, H = 0, frame = 0, rafId = 0;
+
+  interface Mote    { x: number; y: number; vx: number; vy: number; alpha: number; }
+  interface Replica { x: number; y: number; alpha: number; appear: number; lastRing: number; dist: number; }
+  interface Ring    { on: boolean; ox: number; oy: number; r: number; maxR: number; sa: number; }
+
+  let motes: Mote[]     = [];
+  let reps: Replica[]   = [];
+  let rings: Ring[]     = [];
+  let cAlpha = 0;
+
+  /* --- Builders --- */
+  function buildMotes() {
+    motes = [];
+    for (let i = 0; i < DUST_COUNT; i++) {
+      motes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        alpha: 0.04 + Math.random() * 0.02
+      });
+    }
+  }
+
+  function computeRepPositions() {
+    const cx = W / 2, cy = H / 2;
+    const rx = W * 0.35, ry = H * 0.4;
+    for (let i = 0; i < reps.length; i++) {
+      const a = R_ANGLES[i], d = R_DISTS[i];
+      reps[i].x = cx + Math.cos(a) * rx * d;
+      reps[i].y = cy + Math.sin(a) * ry * d;
+      const dx = reps[i].x - cx, dy = reps[i].y - cy;
+      reps[i].dist = Math.sqrt(dx * dx + dy * dy);
+    }
+  }
+
+  function buildReplicas() {
+    reps = [];
+    for (let i = 0; i < REPLICA_COUNT; i++) {
+      const appear = REP_START + i * REP_INTERVAL;
+      reps.push({
+        x: 0, y: 0, alpha: 0, appear,
+        lastRing: appear - RING_INTERVAL + 30,   // first ring ~30 f after appear
+        dist: 0
+      });
+    }
+    computeRepPositions();
+  }
+
+  function buildRings() {
+    rings = [];
+    for (let i = 0; i < RING_POOL; i++) {
+      rings.push({ on: false, ox: 0, oy: 0, r: 0, maxR: 0, sa: 0 });
+    }
+  }
+
+  function resetState() {
+    frame = 0; cAlpha = 0;
+    buildMotes(); buildReplicas(); buildRings();
+  }
+
+  /* --- Ring emission --- */
+  function emitRing(rep: Replica) {
+    const deadZone = H * 0.12;
+    const maxR = Math.max(0, rep.dist - deadZone);
+    if (maxR < 10) return;
+    for (let i = 0; i < rings.length; i++) {
+      if (!rings[i].on) {
+        const ring = rings[i];
+        ring.on = true;
+        ring.ox = rep.x; ring.oy = rep.y;
+        ring.r = 0; ring.maxR = maxR;
+        ring.sa = rep.alpha * 0.35;
+        return;
+      }
+    }
+  }
+
+  /* --- Update --- */
+  function update() {
+    // Center alpha ramp
+    if (frame < P_FADE_IN) {
+      cAlpha = (frame / P_FADE_IN) * 0.25;
+    } else if (frame < P_ALONE_END) {
+      cAlpha = 0.25;
+    } else if (frame < P_DIM_END) {
+      cAlpha = 0.25 * (1 - (frame - P_ALONE_END) / (P_DIM_END - P_ALONE_END));
+    } else {
+      cAlpha = 0;
+    }
+
+    // Replica logic
+    const fading = frame >= P_HOLD_END && frame < P_REP_GONE;
+    const faded  = frame >= P_REP_GONE;
+    const fadeRate = 0.7 / (P_REP_GONE - P_HOLD_END);
+
+    for (let i = 0; i < reps.length; i++) {
+      const rep = reps[i];
+      if (faded) { rep.alpha = 0; continue; }
+      if (frame < rep.appear) continue;
+
+      if (fading) {
+        rep.alpha = Math.max(0, rep.alpha - fadeRate);
+      } else {
+        const age = frame - rep.appear;
+        const target = age < 40 ? 0.55 + (age / 40) * 0.15 : 0.7;
+        rep.alpha += (target - rep.alpha) * 0.08;
+      }
+
+      // Emit ring when visible and not fading
+      if (rep.alpha > 0.1 && !fading && frame - rep.lastRing >= RING_INTERVAL) {
+        emitRing(rep);
+        rep.lastRing = frame;
+      }
+    }
+
+    // Ring advancement
+    for (let i = 0; i < rings.length; i++) {
+      const ring = rings[i];
+      if (!ring.on) continue;
+      ring.r += RING_SPEED;
+      if (fading || faded) ring.sa *= 0.97;
+      if (ring.r >= ring.maxR || ring.sa < 0.003) ring.on = false;
+    }
+
+    // Dust drift
+    for (let i = 0; i < motes.length; i++) {
+      const m = motes[i];
+      m.x += m.vx; m.y += m.vy;
+      if (m.x < 0) m.x += W; if (m.x > W) m.x -= W;
+      if (m.y < 0) m.y += H; if (m.y > H) m.y -= H;
+    }
+  }
+
+  /* --- Draw --- */
+  function draw() {
+    ctx!.clearRect(0, 0, W, H);
+    ctx!.fillStyle = bgColor;
+    ctx!.fillRect(0, 0, W, H);
+
+    const cx = W / 2, cy = H / 2;
+
+    // Dust motes
+    for (let i = 0; i < motes.length; i++) {
+      ctx!.beginPath();
+      ctx!.arc(motes[i].x, motes[i].y, 1, 0, Math.PI * 2);
+      ctx!.fillStyle = dimA(motes[i].alpha);
+      ctx!.fill();
+    }
+
+    // Rings (drawn behind replicas)
+    ctx!.lineWidth = 1;
+    for (let i = 0; i < rings.length; i++) {
+      const ring = rings[i];
+      if (!ring.on) continue;
+      const progress = ring.maxR > 0 ? ring.r / ring.maxR : 1;
+      const alpha = ring.sa * (1 - progress);
+      if (alpha < 0.003) continue;
+      ctx!.beginPath();
+      ctx!.arc(ring.ox, ring.oy, ring.r, 0, Math.PI * 2);
+      ctx!.strokeStyle = pinkA(alpha);
+      ctx!.stroke();
+    }
+
+    // Replica nodes
+    for (let i = 0; i < reps.length; i++) {
+      const rep = reps[i];
+      if (rep.alpha < 0.005) continue;
+      ctx!.beginPath();
+      ctx!.arc(rep.x, rep.y, 3, 0, Math.PI * 2);
+      ctx!.fillStyle = pinkA(rep.alpha);
+      ctx!.fill();
+    }
+
+    // Center particle — perfectly still
+    if (cAlpha > 0.005) {
+      ctx!.beginPath();
+      ctx!.arc(cx, cy, 4, 0, Math.PI * 2);
+      ctx!.fillStyle = dimA(cAlpha);
+      ctx!.fill();
+    }
+  }
+
+  /* --- Reduced-motion static frame --- */
+  function drawStatic() {
+    ctx!.clearRect(0, 0, W, H);
+    ctx!.fillStyle = bgColor;
+    ctx!.fillRect(0, 0, W, H);
+
+    const cx = W / 2, cy = H / 2;
+    const rx = W * 0.35, ry = H * 0.4;
+    const deadZone = H * 0.12;
+
+    // Static dust
+    for (let i = 0; i < DUST_COUNT; i++) {
+      const x = (Math.sin(i * 7.3 + 1.2) * 0.5 + 0.5) * W;
+      const y = (Math.cos(i * 5.1 + 3.7) * 0.5 + 0.5) * H;
+      ctx!.beginPath(); ctx!.arc(x, y, 1, 0, Math.PI * 2);
+      ctx!.fillStyle = dimA(0.05); ctx!.fill();
+    }
+
+    // All 14 replicas with one mid-attenuation ring each
+    ctx!.lineWidth = 1;
+    for (let i = 0; i < REPLICA_COUNT; i++) {
+      const a = R_ANGLES[i], d = R_DISTS[i];
+      const x = cx + Math.cos(a) * rx * d;
+      const y = cy + Math.sin(a) * ry * d;
+      const dx = x - cx, dy = y - cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const maxR = Math.max(0, dist - deadZone);
+      const ringR = maxR * 0.5;
+
+      // Ring at half attenuation
+      ctx!.beginPath(); ctx!.arc(x, y, ringR, 0, Math.PI * 2);
+      ctx!.strokeStyle = pinkA(0.08); ctx!.stroke();
+
+      // Replica dot
+      ctx!.beginPath(); ctx!.arc(x, y, 3, 0, Math.PI * 2);
+      ctx!.fillStyle = pinkA(0.4); ctx!.fill();
+    }
+
+    // Center particle
+    ctx!.beginPath(); ctx!.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx!.fillStyle = dimA(0.25); ctx!.fill();
+  }
+
+  /* --- Loop --- */
+  function tick() {
+    frame++;
+    if (frame >= CYCLE) resetState();
+    update(); draw();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* --- Resize --- */
+  const ro = new ResizeObserver(() => {
+    const dpr = window.devicePixelRatio || 1;
+    W = canvas!.offsetWidth; H = canvas!.offsetHeight;
+    canvas!.width = W * dpr; canvas!.height = H * dpr;
+    ctx!.scale(dpr, dpr);
+    if (prefersReduced) {
+      drawStatic();
+    } else {
+      computeRepPositions();
+      rings.forEach(r => { r.on = false; });
+      motes.forEach(m => { m.x = Math.random() * W; m.y = Math.random() * H; });
+    }
+  });
+  ro.observe(canvas);
+
+  /* --- Initial sizing --- */
+  const dpr = window.devicePixelRatio || 1;
+  W = canvas.offsetWidth; H = canvas.offsetHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  if (prefersReduced) {
+    drawStatic();
+    window.addEventListener('pagehide', () => { ro.disconnect(); });
+  } else {
+    resetState();
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!rafId) rafId = requestAnimationFrame(tick); }
+      else { cancelAnimationFrame(rafId); rafId = 0; }
+    }, { threshold: 0.01 });
+    io.observe(canvas);
+    window.addEventListener('pagehide', () => { cancelAnimationFrame(rafId); io.disconnect(); ro.disconnect(); });
+  }
+})();
+</script>
