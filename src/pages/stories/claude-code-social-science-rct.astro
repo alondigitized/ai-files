@@ -1,0 +1,782 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'claude-code-social-science-rct')!;
+---
+
+<style is:global>
+  /* === CANVAS === */
+  .phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+  .claude-code-social-science-rct-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+  /* ---------- shared ---------- */
+  .ccr-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .ccr-cap { margin: 0; padding: 0.6rem 1rem; border-top: 1px solid var(--border); font-size: 0.72rem; line-height: 1.5; font-style: italic; color: var(--muted); }
+
+  /* ---------- Reenactment 1: redemption email + offer-to-use funnel ---------- */
+  .ccr-mail-wrap { margin: 2rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; }
+  .ccr-mail { margin: 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 0.5rem; overflow: hidden; }
+  .ccr-mail-head { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.9rem; background: color-mix(in srgb, var(--story) 10%, var(--bg)); border-bottom: 1px solid var(--border); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--story); }
+  .ccr-mail-meta { margin: 0; padding: 0.65rem 0.9rem 0; font-size: 0.8rem; }
+  .ccr-mail-meta div { display: flex; gap: 0.6rem; padding: 0.15rem 0; }
+  .ccr-mail-meta dt { flex: 0 0 4.5rem; color: var(--muted); }
+  .ccr-mail-meta dd { margin: 0; color: var(--text); }
+  .ccr-mail-meta dd.ccr-mail-unknown { color: var(--muted); font-style: italic; }
+  .ccr-mail-note { margin: 0.7rem 0.9rem; font-size: 0.82rem; line-height: 1.55; font-style: italic; color: var(--muted); }
+  .ccr-mail-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0.1rem 0.9rem 1rem; }
+  .ccr-mail-btn { display: inline-block; padding: 0.5rem 0.9rem; border-radius: 0.4rem; background: var(--story); color: var(--bg); font-size: 0.8rem; font-weight: 700; }
+  .ccr-mail-btn-alt { background: transparent; color: var(--story); border: 1px solid var(--story); }
+
+  .ccr-funnel { padding: 0.2rem 1rem 0.9rem; }
+  .ccr-fn-title { padding: 0.5rem 0 0.6rem; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .ccr-fn-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 3.4rem; gap: 0.8rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  .ccr-fn-row:last-child { border-bottom: none; }
+  .ccr-fn-label { font-size: 0.82rem; line-height: 1.4; color: var(--text); }
+  .ccr-fn-base { display: block; margin-top: 0.15rem; font-size: 0.7rem; line-height: 1.45; color: var(--muted); }
+  .ccr-fn-track { height: 0.7rem; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 2px; overflow: hidden; }
+  .ccr-fn-bar { display: block; height: 100%; background: var(--story); }
+  .ccr-fn-row-ctrl .ccr-fn-bar { background: var(--muted); }
+  .ccr-fn-val { text-align: right; font-family: 'Courier New', monospace; font-size: 0.88rem; font-weight: 700; color: var(--story); }
+  .ccr-fn-row-ctrl .ccr-fn-val, .ccr-fn-row-ctrl .ccr-fn-label { color: var(--muted); }
+  @media (max-width: 600px) {
+    .ccr-fn-row { grid-template-columns: minmax(0, 1fr) 3.2rem; }
+    .ccr-fn-track { grid-column: 1 / -1; grid-row: 2; }
+    .ccr-mail-head { flex-direction: column; gap: 0.2rem; }
+  }
+
+  /* ---------- Reenactment 2: results table ---------- */
+  .ccr-results { margin: 2rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; font-family: 'Courier New', monospace; }
+  .ccr-res-head { padding: 0.6rem 1rem; background: color-mix(in srgb, var(--story) 8%, var(--surface)); border-bottom: 1px solid var(--border); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--story); }
+  .ccr-res-scroll { overflow-x: auto; }
+  .ccr-res-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .ccr-res-table th, .ccr-res-table td { padding: 0.65rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-weight: 400; color: var(--muted); }
+  .ccr-res-table thead th { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+  .ccr-res-table tbody th { color: var(--text); }
+  .ccr-res-on th, .ccr-res-on td { color: var(--story); font-weight: 700; background: color-mix(in srgb, var(--story) 7%, transparent); }
+  .ccr-res-on th { color: var(--story); }
+  .ccr-res-mark { white-space: nowrap; }
+  .ccr-res-scroll:focus-visible { outline: 2px solid var(--story); outline-offset: -2px; }
+  @media (max-width: 600px) {
+    .ccr-res-table { font-size: 0.72rem; }
+    .ccr-res-table th, .ccr-res-table td { padding: 0.55rem 0.5rem; }
+    .ccr-res-mark { white-space: normal; }
+  }
+  .ccr-res-foot { padding: 0.7rem 1rem; font-size: 0.76rem; line-height: 1.5; color: var(--muted); }
+
+  /* ---------- Reenactment 3: research pipeline chain ---------- */
+  .ccr-chain { margin: 2rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; }
+  .ccr-chain-title { padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .ccr-chain-list { list-style: none; margin: 0; padding: 1rem; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.7rem; }
+  .ccr-node { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.6rem 0.55rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.5rem; }
+  .ccr-node-num { font-family: 'Courier New', monospace; font-size: 0.62rem; color: var(--muted); }
+  .ccr-node-name { font-size: 0.78rem; line-height: 1.3; font-weight: 700; color: var(--muted); }
+  .ccr-node-stats span { display: block; font-family: 'Courier New', monospace; font-size: 0.7rem; line-height: 1.45; color: var(--muted); }
+  .ccr-node-tag { margin-top: auto; padding-top: 0.2rem; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+  .ccr-node-handed { background: var(--story); border-color: var(--story); }
+  .ccr-node-handed .ccr-node-num, .ccr-node-handed .ccr-node-name, .ccr-node-handed .ccr-node-stats span, .ccr-node-handed .ccr-node-tag { color: var(--bg); }
+  .ccr-node-kept { border: 3px solid var(--muted); }
+  .ccr-node-kept .ccr-node-name, .ccr-node-kept .ccr-node-stats span, .ccr-node-kept .ccr-node-tag { color: var(--text); }
+  .ccr-node:not(:last-child)::after { content: "\2192"; position: absolute; top: 50%; right: -0.35rem; transform: translate(50%, -50%); font-size: 0.8rem; color: var(--muted); }
+  .ccr-chain-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; padding: 0 1rem 0.9rem; font-size: 0.72rem; color: var(--muted); }
+  .ccr-chain-legend b { color: var(--story); }
+  .ccr-chain-legend i { font-style: normal; color: var(--text); }
+  @media (max-width: 820px) {
+    .ccr-chain-list { grid-template-columns: 1fr; gap: 0.45rem; }
+    .ccr-node { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; align-items: center; gap: 0.3rem 0.7rem; }
+    .ccr-node-stats { grid-column: 2; }
+    .ccr-node-stats span { display: inline; margin-right: 0.8rem; }
+    .ccr-node-tag { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; padding-top: 0; }
+    .ccr-node:not(:last-child)::after { content: none; }
+  }
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+    <section class="section" id="offer">
+      <h2><span class="num">01 — The Offer</span>What Was Randomized</h2>
+      <p>On 26 March 2026, 400 social scientists received an email with a personal link to two months of Claude Max, donated by Anthropic, and a tutorial on Claude Code. Six months later they reported starting 14% more empirical projects than the 560 researchers in the control arm, but the trial found no detectable increase in the papers they sent out.</p>
+      <p>The trial was run by Thomas Lyttelton (University of Kentucky), Maxim Massenkoff (Anthropic) and Nathan Wilmers (MIT Sloan and Anthropic). It was published on 7 December 2026 as an Anthropic Institute working paper, with a summary post on Anthropic's site. The authors frame its scope this way: "To our knowledge, we undertook the first experimental study of the sustained effects of coding agents on scientific workflows and productivity." Earlier randomized work was narrower. One study the post cites assigned AI help to researchers "for a single replication task lasting a few hours."</p>
+      <p>Between 18 February and 19 March 2026, the team emailed 44,782 researchers with US or Canadian addresses. Of the 1,789 quantitative social scientists who responded, 1,208 met the eligibility requirements and consented to join the panel, 2.7% of those emailed. Among them, 248 already used coding agents or comparably advanced AI coding tools. They were set aside as early adopters and not randomized. The other 960 were assigned on 25 March by department, "so that colleagues in the same department share an arm": 400 to treatment and 560 to control. "The control group received no access and no materials." Nothing stopped control researchers from adopting coding agents on their own. The authors say the study was pre-registered, with a minimal plan filed on 25 March, "before treatment was delivered."</p>
+      <p>The next day, each treated researcher got the email. In the paper's words, it contained "a personal link to two months of 5x Claude Max, donated by Anthropic, and a link to a tutorial website."</p>
+
+      <figure class="ccr-mail-wrap" aria-labelledby="ccr-mail-cap">
+        <div class="ccr-mail">
+          <div class="ccr-mail-head"><span>Inbox · treatment arm</span><span>26 March 2026</span></div>
+          <dl class="ccr-mail-meta">
+            <div><dt>To</dt><dd>Treated researcher (1 of 400)</dd></div>
+            <div><dt>Subject</dt><dd class="ccr-mail-unknown">Not public</dd></div>
+          </dl>
+          <p class="ccr-mail-note">Two links, as the paper describes them: one to the donated subscription, one to the tutorial.</p>
+          <div class="ccr-mail-btns">
+            <span class="ccr-mail-btn">Two months of 5x Claude Max</span>
+            <span class="ccr-mail-btn ccr-mail-btn-alt">Claude Code tutorial</span>
+          </div>
+        </div>
+        <div class="ccr-funnel">
+          <div class="ccr-fn-title">From offer to use · each bar is a share of its own base</div>
+          <div class="ccr-fn-row">
+            <div class="ccr-fn-label">Offered access<span class="ccr-fn-base">26 Mar · the randomized treatment arm</span></div>
+            <div class="ccr-fn-track" aria-hidden="true"><span class="ccr-fn-bar" style="width:100%"></span></div>
+            <div class="ccr-fn-val">400</div>
+          </div>
+          <div class="ccr-fn-row">
+            <div class="ccr-fn-label">Redeemed the free subscription<span class="ccr-fn-base">221 of 400 by 23 Apr, when the first link expired · a second link went out 29 Apr; no final count reported</span></div>
+            <div class="ccr-fn-track" aria-hidden="true"><span class="ccr-fn-bar" style="width:55%"></span></div>
+            <div class="ccr-fn-val">221</div>
+          </div>
+          <div class="ccr-fn-row">
+            <div class="ccr-fn-label">Reported any Claude Code use<span class="ccr-fn-base">May pulse survey · share of respondents; 247 of 399 responded</span></div>
+            <div class="ccr-fn-track" aria-hidden="true"><span class="ccr-fn-bar" style="width:80%"></span></div>
+            <div class="ccr-fn-val">80%</div>
+          </div>
+          <div class="ccr-fn-row">
+            <div class="ccr-fn-label">Regularly using any of five coding agents, treated<span class="ccr-fn-base">Six months · Claude Code, Codex, Cursor, Antigravity or Gemini; question broadened to any interface</span></div>
+            <div class="ccr-fn-track" aria-hidden="true"><span class="ccr-fn-bar" style="width:46%"></span></div>
+            <div class="ccr-fn-val">46%</div>
+          </div>
+          <div class="ccr-fn-row ccr-fn-row-ctrl">
+            <div class="ccr-fn-label">Same measure, control group<span class="ccr-fn-base">Adopted on their own; the study gave them nothing</span></div>
+            <div class="ccr-fn-track" aria-hidden="true"><span class="ccr-fn-bar" style="width:27%"></span></div>
+            <div class="ccr-fn-val">27%</div>
+          </div>
+          <div class="ccr-fn-row">
+            <div class="ccr-fn-label">Compliers: regular Claude Code use changed by the offer<span class="ccr-fn-base">Of randomized researchers who finished the six-month survey · 95% CI 12% to 25%</span></div>
+            <div class="ccr-fn-track" aria-hidden="true"><span class="ccr-fn-bar" style="width:18%"></span></div>
+            <div class="ccr-fn-val">18%</div>
+          </div>
+        </div>
+        <figcaption class="ccr-cap" id="ccr-mail-cap">Illustrative. The layout is based on the paper's description. The actual email text is not public. Funnel figures are from the paper. The rows have different bases (400 offered, 247 pulse-survey respondents, six-month survey respondents), so this is not a single cohort shrinking. The offer is what was randomized; use is not.</figcaption>
+      </figure>
+
+      <p>Not everyone who was offered the tool used it. By 23 April, when the first link expired, 221 of the 400 had redeemed it. A second link went out on 29 April, and the paper gives no final redemption count. In pulse surveys in April and May, 65% and then 80% of respondents said they had used Claude Code at all, but only 247 of 399 treated researchers answered each survey. At six months, 46% of the treated group regularly used a coding agent, against 27% of the control group. That figure counts any of five tools, and the six-month question was broadened to count use through any interface. The paper estimates that compliers, the researchers whose regular use of Claude Code was changed by the offer, were 18% of those who finished the six-month survey. Treatment raised self-reported Claude Code use from 1.4 to 2.3 hours a day. Everything that follows measures the effect of offering the tool, not the effect of six months of using it.</p>
+    </section>
+
+    <section class="section" id="results">
+      <h2><span class="num">02 — Results</span>Starts, Papers, Grades</h2>
+      <p>The trial's two primary outcomes are self-reported counts. Each is a slider from 0 to 10 covering the previous six months, asked in the same words at baseline and at six months. On the first, the offer moved the number. Treated researchers "had started 14% more projects at six months than researchers in the control group." The supplementary table puts the effect at +13.6%, with p = 0.005, and 0.010 after a Holm correction for the two primary outcomes. Randomization inference, which checks the result against reshuffled assignments to treatment and control, gives the same 0.005.</p>
+      <p>The second count is papers out: "the sum of working papers not yet submitted, first journal submissions, and resubmissions." It counts papers sent out, not papers published. Here the paper reports effects that "were not distinguishable from zero (+3.5%; 95% CI −6.4% to +14.5%)," with a randomization-inference p-value of 0.50. That interval cannot rule out a gain of about 14% or a loss of about 6%. What the trial found is no detectable increase.</p>
+
+      <figure class="ccr-results" aria-labelledby="ccr-res-cap">
+        <div class="ccr-res-head">Offer of access (intention to treat), six months</div>
+        <div class="ccr-res-scroll" role="region" aria-labelledby="ccr-res-cap" tabindex="0">
+          <table class="ccr-res-table">
+            <thead>
+              <tr><th scope="col">Outcome</th><th scope="col">Estimate</th><th scope="col">p (RI)</th><th scope="col">Signal</th></tr>
+            </thead>
+            <tbody>
+              <tr class="ccr-res-on"><th scope="row">Projects started</th><td>+13.6%</td><td>0.005 (Holm 0.010)</td><td><span class="ccr-res-mark"><span aria-hidden="true">● </span>detected</span></td></tr>
+              <tr><th scope="row">Papers out</th><td>+3.5% [−6.4%, +14.5%]</td><td>0.50</td><td><span class="ccr-res-mark"><span aria-hidden="true">○ </span>not distinguishable from zero</span></td></tr>
+              <tr><th scope="row">Quality (Opus 5.5 grade)</th><td>95% CI −0.10 to +0.13 SD</td><td>0.75</td><td><span class="ccr-res-mark"><span aria-hidden="true">○ </span>not distinguishable from zero</span></td></tr>
+              <tr><th scope="row">Effort (Opus 5.5 grade)</th><td>95% CI −0.08 to +0.17 SD</td><td>0.45</td><td><span class="ccr-res-mark"><span aria-hidden="true">○ </span>not distinguishable from zero</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ccr-res-foot">Per regular user (two-stage least squares): papers +0.38 [−1.39, +2.15], control mean 3.04.</div>
+        <figcaption class="ccr-cap" id="ccr-res-cap">Figures from the working paper (Fig. 2, Tables S2 and S5); p-values are randomization-inference values. The paper plots a 95% confidence interval for projects started (Fig. 2) but does not state its bounds in the text or tables, so none is shown. Table styling is illustrative.</figcaption>
+      </figure>
+
+      <p>Researchers also shared a paper with the study at each wave: a recent draft, working paper or publication at baseline, and their most recently drafted paper at six months. The team had an LLM, Claude Opus 5.5, score them for quality and for effort, defined as "the work it would have taken a researcher to produce the research without the assistance of AI." For the offer, the paper reports: "We find precise null effects for both measures." No individual score dimension moved either. That includes the dimensions closest to the work the treated group handed over: the estimate for the execution and robustness of the analysis was +0.05 control-group standard deviations (p = 0.39), and for methods effort +0.08 (p = 0.17).</p>
+      <p>The pattern was already visible at three months, when projects started were up 12.5% and papers out had not risen (−5.3%). Reweighting the sample to resemble the wider population of social scientists changed little. "The estimates barely change," the authors write: projects started come out at +14.8%, and the other three outcomes stay close to zero.</p>
+      <p>Those estimates have a limit. The offer changed regular use for fewer than one in five researchers, which dilutes any effect of use itself. Rescaled to regular users with a two-stage model, the papers-out estimate is +0.38 papers, with an interval from −1.39 to +2.15, on a control mean of 3.04. That range runs from losing more than a paper to gaining two. The trial cannot rule out a large effect of actually using the tool on finished papers. It shows that offering access to this group did not detectably raise finished output within six months.</p>
+    </section>
+
+    <div class="phantom-wrap">
+          <canvas class="claude-code-social-science-rct-canvas" aria-hidden="true"></canvas>
+        </div>
+        <p class="canvas-note"><strong>The Cadence</strong> — twin projects enter two lanes together; offered the agent, the lower ones flash blue and race ahead, then wait at a narrow gate that releases both lanes on one beat, while extra starts fade unfinished.</p>
+
+    <section class="section" id="handed-over">
+      <h2><span class="num">03 — The Mechanism</span>What Got Handed Over</h2>
+      <p>The surveys also asked which research steps people used AI for. The paper's summary: "Treatment increased AI use on the coding steps of the paper (data cleaning, analysis and coding, and robustness checks) and on revising, but had little effect on other tasks like ideation, theory building, or research design." Anthropic's post gives the raw shares: 34% of treated researchers used AI for data cleaning, against 25% of controls. For analysis it was 42% against 35%, and for robustness checks 39% against 28%. These workflow measures are exploratory and, in the paper's words, "none of them registered."</p>
+
+      <figure class="ccr-chain" aria-labelledby="ccr-chain-cap">
+        <div class="ccr-chain-title">The research pipeline · constraint share / change in treated AI use vs control</div>
+        <ol class="ccr-chain-list">
+          <li class="ccr-node">
+            <span class="ccr-node-num">01</span>
+            <span class="ccr-node-name">Ideas</span>
+            <span class="ccr-node-stats"><span>constraint ~15%</span><span>AI use ~−1&nbsp;pp</span></span>
+          </li>
+          <li class="ccr-node">
+            <span class="ccr-node-num">02</span>
+            <span class="ccr-node-name">Design &amp; methods</span>
+            <span class="ccr-node-stats"><span>constraint ~23%</span><span>AI use ~−1&nbsp;pp</span></span>
+          </li>
+          <li class="ccr-node">
+            <span class="ccr-node-num">03</span>
+            <span class="ccr-node-name">Literature</span>
+            <span class="ccr-node-stats"><span>constraint ~34%</span><span>AI use ~−1&nbsp;pp</span></span>
+          </li>
+          <li class="ccr-node ccr-node-kept">
+            <span class="ccr-node-num">04</span>
+            <span class="ccr-node-name">Data access</span>
+            <span class="ccr-node-stats"><span>constraint ~56%</span><span>AI use ~+2&nbsp;pp</span></span>
+            <span class="ccr-node-tag">Kept</span>
+          </li>
+          <li class="ccr-node ccr-node-handed">
+            <span class="ccr-node-num">05</span>
+            <span class="ccr-node-name">Data cleaning &amp; coding</span>
+            <span class="ccr-node-stats"><span>constraint ~35%</span><span>AI use ~+8&nbsp;pp</span></span>
+            <span class="ccr-node-tag">Handed over</span>
+          </li>
+          <li class="ccr-node ccr-node-kept">
+            <span class="ccr-node-num">06</span>
+            <span class="ccr-node-name">Writing</span>
+            <span class="ccr-node-stats"><span>constraint ~50%</span><span>AI use ~+3&nbsp;pp</span></span>
+            <span class="ccr-node-tag">Kept</span>
+          </li>
+          <li class="ccr-node ccr-node-handed">
+            <span class="ccr-node-num">07</span>
+            <span class="ccr-node-name">Revising</span>
+            <span class="ccr-node-stats"><span>constraint ~44%</span><span>AI use ~+9&nbsp;pp</span></span>
+            <span class="ccr-node-tag">Handed over</span>
+          </li>
+        </ol>
+        <div class="ccr-chain-legend"><span><b>Filled</b>: largest treated gains in AI use</span><span><i>Heavy outline</i>: the two steps rated most constraining</span><span>pp = percentage points</span></div>
+        <figcaption class="ccr-cap" id="ccr-chain-cap">Approximate values read from the paper's Figure 3; exploratory, unregistered measures. Constraint shares are from researchers not regularly using a coding agent at six months. Step order and the "kept" / "handed over" tags are The AI Files' illustration.</figcaption>
+      </figure>
+
+      <p>Figure 3 of the paper sets those changes beside how constraining each step was, as rated by researchers not regularly using a coding agent at six months. The values are read from a chart and are approximate. The two steps rated most constraining were data access (about 56%) and writing (about 50%). Treated AI use on them rose by about 2 and 3 percentage points. Revising, which about 44% rated a constraint, shows the largest treated gain among the figure's seven steps, about 9 points, so part of that step was handed over as well. Data cleaning and coding rose about 8. Figure 3 groups the steps differently from the shares above, so its values do not match them one for one. The post sums up the shape: "Overall, treated participants used AI more similarly to the control group than to the early adopters."</p>
+      <p>The authors build their explanation on this pattern. Finishing a paper, they write, "requires researchers to complete both steps for which they use coding agents and those for which they do not." They go further: "We find substantial evidence that these non-coding steps are a significant bottleneck to completing papers even—or particularly—as coding agents help researchers start more projects." That is the authors' account of why starts rose and finishes did not. It fits the data, but it rests on unregistered workflow measures, self-reported constraint ratings and an exploratory subgroup split, not on a pre-registered test.</p>
+      <p>They also offer a guess about why use stayed narrow. The post says "it is possible that the CLI [command-line interface] and coding agent interface actually narrowed treated researchers’ use of agentic AI to focus on coding, analysis, and data cleaning." The trial did not test that.</p>
+    </section>
+
+    <section class="section" id="time">
+      <h2><span class="num">04 — Time</span>The Time That Didn't Move</h2>
+      <p>One pre-registered outcome bears on the mechanism directly: whether researchers moved time between coding and reading. They did not. "Treated researchers did not shift time from coding to reading, writing, or other research tasks, relative to the control group," the paper reports. The clause that follows, "which is likely why we see no increase in finished papers," is the authors' reading of that null.</p>
+      <p>Researchers' own descriptions point the same way, with caveats. Asked in an open-ended question how coding agents had changed their workflows, "55% mentioned working faster or coding more easily, but only 6% mentioned having more time to think or write." Claude Opus 5.5 coded those answers into themes. The 55% is the share who raised a theme, not a measured speed-up, and the study never measured time saved. The same coding found that 29% of treated researchers who used a coding agent regularly expressed frustration at having to check LLM output for errors.</p>
+      <p>The authors' synthesis is a single sentence: "Coding agents help researchers start new projects, but with more papers to finish and most other steps taking as long as ever, researchers do not have the time to convert new projects to finished papers." The paper did not measure how long the other steps took. The sentence is their interpretation.</p>
+      <p>An exploratory split runs the other way for a minority. At baseline, 38% of researchers spent more of their research time coding and running analyses than writing. In that group the offer raised papers out by 23.6% (95% CI 4.7% to 45.8%), against −5.2% for everyone else, with p = 0.013 for the difference. The split was not pre-registered, and a continuous version of the same test gives p = 0.08. The authors put the two halves of the result together this way: "When coding is a bottleneck, coding agents lead researchers to finish more papers, but 62% report spending at least as much time writing as coding."</p>
+    </section>
+
+    <section class="section" id="early-adopters">
+      <h2><span class="num">05 — The Early Adopters</span>The Ones Who Chose It</h2>
+      <p>The 248 researchers who already used coding agents at baseline were followed but not randomized. The paper compares them with the control group using the same statistical model, minus the baseline AI-use controls, which do not vary for this group. On project starts they resemble the treated arm: "New project starts are similar for early adopters, who start 24% more empirical projects at six months, net of baseline productivity." The difference lies in finished papers and graded quality.</p>
+      <p>"Early adoption, in contrast, was associated with increases in finished papers of 27%, along with increases in paper quality and effort of 0.28 and 0.24 standard deviations, respectively." Those figures depend on which controls the statistical model includes. With all registered controls, the papers-out difference falls to +11.6%, with an interval from −11.8% to +41.2%, and is not significant. The quality gap is concentrated in coauthored papers: +6.3 percentile points for quality and +9.4 for effort, on the grader's 0–100 scales, against +1.1 and −0.2 for single-authored papers. The grader was an Anthropic model, and early adopters used AI for writing at roughly twice the control rate (about 51% against 26%, read from a chart). The papers were stripped of author and venue details, the grader was not told which group a paper came from, and its instructions said to ignore polish. The study did not test whether it favors AI-assisted text. Any such preference would matter most for this gap, where AI use on writing differed most.</p>
+      <p>Early adopters, who chose the tool and were not randomized, reported more finished papers and their work graded higher. The authors read that gap partly as selection, since the people who adopt early are different, and partly as a difference in how and how long they used the tool. The trial cannot separate those explanations, and the paper says the early-adopter comparisons "describe differences between the two groups, not effects of coding agents."</p>
+      <p>The evidence for each reading is partial. On selection, the post says the contrast "suggests that early adopters selected positively into coding agent use," and the authors' May post on the baseline survey had already warned that early adopters' higher output "could reflect pre-existing differences among early adopters." Yet at baseline, against controls in the same discipline and career stage, early adopters had 10% more project starts and 10% more papers out, and both intervals include zero. On use, the paper says early adopters used coding agents "more autonomously and for a wider set of tasks across more of the social scientific research workflow." On time, the authors note that larger effects may take longer than six months to appear, and that higher early-adopter productivity "is consistent with this possibility." The post adds that early adopters "also became more productive relative to that group," the controls, after adjusting for baseline output. Adjusting for levels does not rule out different trajectories.</p>
+      <p>Much of the earlier evidence that AI speeds up research was observational. The paper says "observational research suggests that this may be the case," notes that such work "examines earlier tools, such as ChatGPT or machine learning methods," and cites a critique that observed gains "may be the result of more productive researchers adopting AI." The authors' own conclusion is hedged: "These results together suggest that AI acceleration of research may be concentrated among early adopters, and that research tasks for which researchers do not use coding agents dampen effects of coding agents."</p>
+    </section>
+
+    <section class="section" id="limits">
+      <h2><span class="num">06 — Limits</span>What It Cannot Say</h2>
+      <p>Both outcome counts are self-reported on sliders from 0 to 10 (papers out sums three of them), and unblinded: "Most researchers were told about the experiment in the recruitment email." That applies to the outcome that moved as much as to the ones that did not. Papers out counts working papers and submissions, not publications. Quality and effort were scored by Claude Opus 5.5, and the published papers used to validate the quality score were scored with an earlier model, Claude Opus 4.8. The window is short, and the authors say so: "Six months is a short period of time over which to study the adoption of a new technology, and it is possible that over a longer period coding agents will have larger effects on social scientific productivity."</p>
+      <p>The panel is 1,208 researchers, 2.7% of those emailed, and "The sample volunteered for a study that offered access to Claude." The authors say the study was pre-registered. The AI Files could not independently verify this: the OSF registrations were not publicly accessible when checked on 15 December 2026. An amendment registered on 29 September, before the six-month survey, made three changes, including replacing the effort index with a holistic LLM rating. It came after the three-month survey (10 to 24 July) had been collected. The paper's deviations table flags which of its other departures from the plan were made after the six-month results were seen. It is a working paper and has not been peer reviewed.</p>
+      <p>The conflicts are disclosed. "Maxim Massenkoff is employed by Anthropic." "Nathan Wilmers has a paid position at Anthropic while on leave from MIT, which started partway through the study period." The study "was reviewed by MIT COUHES (protocol 2603001942) and funded by MIT Sloan," and "Anthropic provided Claude Max seats and analysis tokens, but no funding." No funding does not mean independent. Anthropic donated the intervention, publishes the paper, pays two of the three authors, and built the model that graded the papers and coded the open-ended answers. The null on finished papers is not a result the conflict would push toward. The conflict matters most for the figures that favor the product: the early-adopter gains and the adoption numbers.</p>
+      <p>The adoption figures need the same care. Anthropic's post reports: "Thirty-one percent of the treated group paid for a Claude Max plan after their study credits had been exhausted, compared with 14% of the control group." That figure appears in the post, not in the paper's text or tables, and its base is not stated. The 46% regular-use figure counts any of five coding agents. The post says "regular coding agent use not driven by our experiment rose from 20% in March to 40% by early October," a figure built from this volunteer sample, and adds: "So these numbers are likely higher than they would be in the overall population of quantitative social scientists." The authors' view of what comes next is an opinion, published on the vendor's site: "But realizing the full potential of these tools likely requires substantial changes in scientific workflow, rather than automating individual coding tasks."</p>
+      <p>What is established is narrow. An offer of two months of Claude Code raised AI use on coding steps and revising, raised daily use, and raised self-reported project starts. Within six months, finished papers showed no detectable increase, and graded quality and effort did not measurably change. Seeing that took a randomized offer. A comparison of early adopters with the control group shows a larger gap in finished papers, which the paper says describes a difference between the groups, not an effect of coding agents. The authors leave one door open: "So it’s possible that these researchers will submit or post more papers in later periods." The question that remains can be counted: whether the extra 14% of projects become papers, or stay started.</p>
+    </section>
+  </div>
+</StoryLayout>
+
+<script>
+  (function () {
+    const canvasEl = document.querySelector('.claude-code-social-science-rct-canvas') as HTMLCanvasElement | null;
+    if (!canvasEl) return;
+    const ctxEl = canvasEl.getContext('2d');
+    if (!ctxEl) return;
+    const cv: HTMLCanvasElement = canvasEl;
+    const c: CanvasRenderingContext2D = ctxEl;
+
+    // --- Timing (frames). Scheduled by frame, so every width keeps the same beat. ---
+    const TICK = 150;        // shared gate clock: both lanes release on this frame
+    const CYCLE = 1500;      // 25 s at 60fps = 10 ticks
+    const LEAD = 1800;       // entry -> release, 12 ticks, identical for both twins
+    const PASS = 30;         // frames to ease through the gate
+    const EXTRA_A = 375;     // extra starts enter between twin slots
+    const EXTRA_B = 975;
+    const DRAIN = 1200;      // extras drain to an outline ring
+    const RING_END = 1380;   // then fade to nothing by the end of the cycle
+
+    // --- Layout (fractions of width) ---
+    const BAND_A = 0.18, BAND_B = 0.58;   // the stretch handed to the agent
+    const GATE = 0.70;                    // the two kept steps
+    const WASH_A = 0.76, WASH_B = 0.84;   // revising, handed over but after the gate
+
+    // --- Budget: 56 project slots + 17 motes = 73 max (cap 80) ---
+    const POOL = 56;
+    const DUST = 17;
+
+    const S_OFF = 0, S_FREE = 1, S_WAIT = 2, S_PASS = 3, S_POST = 4;
+    const TAU = Math.PI * 2;
+
+    type Proj = {
+      st: number; lane: number; extra: boolean; adopt: boolean; cand: boolean;
+      born: number; rel: number; die: number;
+      x: number; y: number; v: number;
+      base: number; amp: number; ph: number;
+      tOff: number; tPh: number; tAmp: number;
+      tw: number; ta: number; g: number;
+      sx: number; sy: number; st0: number; sa0: number;
+      slotX: number; slotY: number;
+    };
+    type Mote = { x: number; y: number; vx: number; vy: number; a: number; r: number; ph: number };
+
+    const pool: Proj[] = [];
+    for (let i = 0; i < POOL; i++) {
+      pool.push({
+        st: S_OFF, lane: 0, extra: false, adopt: false, cand: false,
+        born: 0, rel: 0, die: 0, x: 0, y: 0, v: 0,
+        base: 0, amp: 0, ph: 0, tOff: 0, tPh: 0, tAmp: 0,
+        tw: 0, ta: 0, g: 0, sx: 0, sy: 0, st0: 0, sa0: 0, slotX: 0, slotY: 0,
+      });
+    }
+    const cand: number[] = [];
+    for (let i = 0; i < POOL; i++) cand.push(0);
+    const dust: Mote[] = [];
+
+    // --- Colour ---
+    const FALLBACK_STORY = [147, 197, 253];
+    const story = [147, 197, 253];
+    const ink = [232, 232, 232];
+    const bgRGB = [13, 13, 13];
+    let bgStr = '#0d0d0d';
+
+    function parseColor(str: string, out: number[], fb: number[]) {
+      const s = str.trim();
+      let m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(s);
+      if (m) {
+        out[0] = parseInt(m[1] + m[1], 16); out[1] = parseInt(m[2] + m[2], 16); out[2] = parseInt(m[3] + m[3], 16);
+        return;
+      }
+      m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(s);
+      if (m) {
+        out[0] = parseInt(m[1], 16); out[1] = parseInt(m[2], 16); out[2] = parseInt(m[3], 16);
+        return;
+      }
+      m = /^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i.exec(s);
+      if (m) {
+        out[0] = +m[1]; out[1] = +m[2]; out[2] = +m[3];
+        return;
+      }
+      out[0] = fb[0]; out[1] = fb[1]; out[2] = fb[2];
+    }
+
+    function readColors() {
+      const cs = getComputedStyle(document.documentElement);
+      bgStr = cs.getPropertyValue('--bg').trim() || '#0d0d0d';
+      parseColor(bgStr, bgRGB, [13, 13, 13]);
+      parseColor(cs.getPropertyValue('--story').trim() || '#93c5fd', story, FALLBACK_STORY);
+      const lum = (0.2126 * bgRGB[0] + 0.7152 * bgRGB[1] + 0.0722 * bgRGB[2]) / 255;
+      if (lum > 0.5) { ink[0] = 26; ink[1] = 26; ink[2] = 23; }
+      else { ink[0] = 232; ink[1] = 232; ink[2] = 232; }
+    }
+
+    function clamp01(t: number) { return t < 0 ? 0 : t > 1 ? 1 : t; }
+    function smooth(t: number) { const u = clamp01(t); return u * u * (3 - 2 * u); }
+    function clampAbs(d: number, m: number) { return d > m ? m : d < -m ? -m : d; }
+    function bump(x: number, a: number, b: number) {
+      return x <= a || x >= b ? 0 : Math.sin(Math.PI * (x - a) / (b - a));
+    }
+    function rgba(r: number, g: number, b: number, a: number) {
+      return 'rgba(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ',' + clamp01(a).toFixed(3) + ')';
+    }
+    function inkA(a: number) { return rgba(ink[0], ink[1], ink[2], a); }
+    function storyA(a: number) { return rgba(story[0], story[1], story[2], a); }
+    function mixA(t: number, a: number) {
+      return rgba(
+        ink[0] + (story[0] - ink[0]) * t,
+        ink[1] + (story[1] - ink[1]) * t,
+        ink[2] + (story[2] - ink[2]) * t,
+        a
+      );
+    }
+
+    // --- Geometry (derived from size) ---
+    let W = 0, H = 0, dpr = 1;
+    let laneY0 = 95, laneY1 = 285;
+    let gateX = 0, mouthX = 0, sp = 8;
+    let vAmb = 0.4, vFast = 1.4;
+    let gLower: CanvasGradient | null = null;
+    let gUpper: CanvasGradient | null = null;
+    let gWash: CanvasGradient | null = null;
+
+    function derive() {
+      laneY0 = H * 0.25;
+      laneY1 = H * 0.75;
+      gateX = W * GATE;
+      sp = Math.min(8, Math.max(6, W * 0.008));
+      mouthX = gateX - 7 - sp;
+      // Ambient pace reaches the gate mouth ~40 frames before the release tick.
+      vAmb = Math.max(0.02, mouthX / (LEAD - 40));
+      // In-band sprint (the work handed to the agent).
+      vFast = Math.min(1.6, Math.max(0.5, W * 0.0013, vAmb * 2.2));
+    }
+
+    function buildGradients() {
+      const a0 = W * BAND_A, a1 = W * BAND_B;
+      gLower = c.createLinearGradient(a0, 0, a1, 0);
+      gLower.addColorStop(0, storyA(0));
+      gLower.addColorStop(0.12, storyA(0.065));
+      gLower.addColorStop(0.88, storyA(0.065));
+      gLower.addColorStop(1, storyA(0));
+      gUpper = c.createLinearGradient(a0, 0, a1, 0);
+      gUpper.addColorStop(0, storyA(0));
+      gUpper.addColorStop(0.12, storyA(0.018));
+      gUpper.addColorStop(0.88, storyA(0.018));
+      gUpper.addColorStop(1, storyA(0));
+      const w0 = W * WASH_A, w1 = W * WASH_B;
+      gWash = c.createLinearGradient(w0, 0, w1, 0);
+      gWash.addColorStop(0, storyA(0));
+      gWash.addColorStop(0.5, storyA(0.04));
+      gWash.addColorStop(1, storyA(0));
+    }
+
+    function resize() {
+      const rect = cv.getBoundingClientRect();
+      const nw = Math.max(1, rect.width || cv.clientWidth || 760);
+      const nh = Math.max(1, rect.height || cv.clientHeight || 380);
+      if (W > 0 && H > 0 && (nw !== W || nh !== H)) {
+        const kx = nw / W, ky = nh / H;
+        for (let i = 0; i < POOL; i++) {
+          const p = pool[i];
+          if (p.st === S_OFF) continue;
+          p.x *= kx; p.sx *= kx; p.slotX *= kx;
+        }
+        for (let i = 0; i < dust.length; i++) { dust[i].x *= kx; dust[i].y *= ky; }
+      }
+      W = nw;
+      H = nh;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      readColors();
+      derive();
+      buildGradients();
+    }
+
+    function seedDust() {
+      for (let i = 0; i < DUST; i++) {
+        dust.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (0.05 + Math.random() * 0.12) * (Math.random() < 0.5 ? -1 : 1),
+          vy: (Math.random() - 0.5) * 0.04,
+          a: 0.04 + Math.random() * 0.03,
+          r: 0.6 + Math.random() * 0.9,
+          ph: Math.random() * TAU,
+        });
+      }
+    }
+
+    // --- Spawning (reuses pool slots, no allocation) ---
+    function spawn(lane: number, f: number, extra: boolean, rel: number, die: number, tOff: number, tPh: number, tAmp: number) {
+      for (let i = 0; i < POOL; i++) {
+        const p = pool[i];
+        if (p.st !== S_OFF) continue;
+        p.st = S_FREE;
+        p.lane = lane;
+        p.extra = extra;
+        p.adopt = lane === 0 && Math.random() < 0.25;   // control-arm researchers who adopted agents on their own
+        p.cand = false;
+        p.born = f;
+        p.rel = rel;
+        p.die = die;
+        p.x = -4;
+        p.base = (Math.random() * 2 - 1) * 17;
+        p.amp = 3 + Math.random() * 3;
+        p.ph = Math.random() * TAU;
+        p.y = p.base + Math.sin(f * 0.011 + p.ph) * p.amp;
+        p.v = vAmb;
+        p.tw = 0;
+        p.ta = 0.4;
+        p.g = 0;
+        p.tOff = tOff;
+        p.tPh = tPh;
+        p.tAmp = tAmp;
+        return;
+      }
+    }
+
+    // Twins queue by release tick; extras have no tick and sit behind every twin.
+    function key(p: Proj) { return p.extra ? 1e12 + p.born : p.rel; }
+
+    function assignSlots(lane: number) {
+      const edge = W * BAND_B;
+      let n = 0;
+      for (let i = 0; i < POOL; i++) {
+        const p = pool[i];
+        if (p.st === S_OFF || p.lane !== lane) continue;
+        p.cand = false;
+        if (p.st === S_WAIT || (p.st === S_FREE && p.x >= edge)) cand[n++] = i;
+      }
+      for (let a = 0; a < n; a++) {
+        const p = pool[cand[a]];
+        const ka = key(p);
+        let r = 0;
+        for (let b = 0; b < n; b++) {
+          if (b !== a && key(pool[cand[b]]) < ka) r++;
+        }
+        const col = Math.floor(r / 3), row = r % 3;
+        p.slotX = mouthX - col * sp - (row === 0 ? 0 : sp * 0.5);
+        p.slotY = row === 0 ? 0 : row === 1 ? -sp : sp;
+        p.cand = true;
+      }
+    }
+
+    // --- Simulation step ---
+    function step(f: number) {
+      const cyc = Math.floor(f / CYCLE);
+      const cf = f - cyc * CYCLE;
+
+      if (f % TICK === 0) {
+        // Release: the particle holding this tick, in both lanes, on this exact frame.
+        for (let i = 0; i < POOL; i++) {
+          const p = pool[i];
+          if ((p.st === S_FREE || p.st === S_WAIT) && !p.extra && p.rel === f) {
+            p.st = S_PASS;
+            p.sx = p.x; p.sy = p.y;
+            p.st0 = p.tw; p.sa0 = p.ta;
+          }
+        }
+        // Twins enter together and share their exit offsets.
+        const tOff = (Math.random() * 2 - 1) * 16;
+        const tPh = Math.random() * TAU;
+        const tAmp = 2 + Math.random() * 4;
+        spawn(0, f, false, f + LEAD, 0, tOff, tPh, tAmp);
+        spawn(1, f, false, f + LEAD, 0, tOff, tPh, tAmp);
+      }
+      // Extra starts: offered lane only, no release tick. They fade at the end of the next cycle.
+      if (cf === EXTRA_A || cf === EXTRA_B) spawn(1, f, true, 0, cyc + 1, 0, 0, 0);
+
+      assignSlots(0);
+      assignSlots(1);
+
+      for (let i = 0; i < POOL; i++) {
+        const p = pool[i];
+        if (p.st === S_OFF) continue;
+        if (p.extra && cyc > p.die) { p.st = S_OFF; continue; }
+        const lower = p.lane === 1;
+
+        if (p.st === S_FREE) {
+          const lx = p.x / W;
+          const inBand = lx >= BAND_A && lx < BAND_B;
+          const top = lower ? vFast : vAmb * 1.3;
+          const target = (lower || p.adopt) && inBand ? top : vAmb;
+          const up = (top - vAmb) / 40, down = (top - vAmb) / 60;
+          if (p.v < target) p.v = Math.min(target, p.v + Math.max(up, 0.001));
+          else if (p.v > target) p.v = Math.max(target, p.v - Math.max(down, 0.001));
+          let v = p.v;
+
+          if (p.cand) {
+            const dist = p.slotX - p.x;
+            if (dist <= 0.3) {
+              p.st = S_WAIT;
+            } else {
+              v = Math.min(v, 0.08 * dist + 0.03);
+              p.x = Math.min(p.x + v, p.slotX);
+            }
+            p.y += (p.slotY - p.y) * 0.03;
+          } else {
+            p.x += v;
+            p.y = p.base + Math.sin(f * 0.011 + p.ph) * p.amp;
+          }
+
+          if (lower) {
+            if (inBand) {
+              p.tw += (1 - p.tw) * 0.06;
+              p.ta += (1 - p.ta) * 0.06;
+            }
+            p.g = vFast > vAmb ? clamp01((v - vAmb) / (vFast - vAmb)) : 0;
+          } else if (p.adopt && inBand) {
+            p.tw += (0.25 - p.tw) * 0.03;
+          }
+        } else if (p.st === S_WAIT) {
+          // Resting in the queue: slow Brownian drift around its slot.
+          const tx = p.slotX + Math.sin(f * 0.017 + p.ph) * 1.1;
+          const ty = p.slotY + Math.cos(f * 0.013 + p.ph * 1.7) * 1.1;
+          p.x += clampAbs(tx - p.x, 0.15);
+          p.y += clampAbs(ty - p.y, 0.15);
+          p.g *= 0.92;
+          // Finished handed-over work, idle: blue drains to a pale tint over ~120 frames.
+          if (lower && p.ta > 0.35) p.ta = Math.max(0.35, p.ta - 0.65 / 120);
+        } else if (p.st === S_PASS) {
+          const t = (f - p.rel) / PASS;
+          const e = smooth(t);
+          p.x = p.sx + (gateX + 11 - p.sx) * e;
+          p.y = p.sy * (1 - smooth(t * 2));   // centred before it reaches the posts
+          p.tw = p.st0 * (1 - e);
+          p.ta = p.sa0 + (0.4 - p.sa0) * e;
+          p.g *= 0.85;
+          if (f - p.rel >= PASS) {
+            p.st = S_POST;
+            p.tw = 0; p.ta = 0.4; p.g = 0;
+          }
+        } else if (p.st === S_POST) {
+          // Analytical, shared by twins: identical x, mirrored offset from each lane centre.
+          const age = f - p.rel - PASS;
+          p.x = gateX + 11 + age * vAmb;
+          const k = smooth(age / 90);
+          p.y = (p.tOff + Math.sin(f * 0.011 + p.tPh) * p.tAmp) * k;
+          if (lower) p.tw = 0.18 * bump(p.x / W, WASH_A, WASH_B);
+          if (p.x > W + 6) p.st = S_OFF;
+        }
+      }
+
+      for (let i = 0; i < dust.length; i++) {
+        const d = dust[i];
+        d.x += d.vx;
+        d.y += d.vy + Math.sin(f * 0.004 + d.ph) * 0.03;
+        if (d.x < -4) d.x = W + 4; else if (d.x > W + 4) d.x = -4;
+        if (d.y < -4) d.y = H + 4; else if (d.y > H + 4) d.y = -4;
+      }
+    }
+
+    // --- Draw ---
+    function draw(f: number) {
+      const cyc = Math.floor(f / CYCLE);
+      const cf = f - cyc * CYCLE;
+
+      c.fillStyle = bgStr;
+      c.fillRect(0, 0, W, H);
+
+      // Handed-over stretch (strong in the offered lane, faint in control) and the revising wash.
+      const a0 = W * BAND_A, aw = W * (BAND_B - BAND_A);
+      if (gLower) { c.fillStyle = gLower; c.fillRect(a0, laneY1 - 30, aw, 60); }
+      if (gUpper) { c.fillStyle = gUpper; c.fillRect(a0, laneY0 - 30, aw, 60); }
+      if (gWash) { c.fillStyle = gWash; c.fillRect(W * WASH_A, laneY1 - 30, W * (WASH_B - WASH_A), 60); }
+
+      // Randomization line between arms.
+      c.fillStyle = inkA(0.05);
+      c.fillRect(0, H / 2, W, 1);
+
+      for (let i = 0; i < dust.length; i++) {
+        const d = dust[i];
+        c.fillStyle = inkA(d.a);
+        c.beginPath();
+        c.arc(d.x, d.y, d.r, 0, TAU);
+        c.fill();
+      }
+
+      // The double gate. One stroke for both lanes: the pulse is the same frame by construction.
+      const tk = f % TICK;
+      const ga = tk < 20 ? 0.18 + 0.27 * (tk / 20) : tk < 80 ? 0.45 - 0.27 * ((tk - 20) / 60) : 0.18;
+      c.strokeStyle = inkA(ga);
+      c.lineWidth = 1.25;
+      c.beginPath();
+      for (let L = 0; L < 2; L++) {
+        const ly = L === 0 ? laneY0 : laneY1;
+        for (let s = -1; s <= 1; s += 2) {
+          const gx = gateX + s * 7;
+          c.moveTo(gx, ly - 26); c.lineTo(gx, ly - 5);
+          c.moveTo(gx, ly + 5); c.lineTo(gx, ly + 26);
+        }
+      }
+      c.stroke();
+
+      // Projects.
+      for (let i = 0; i < POOL; i++) {
+        const p = pool[i];
+        if (p.st === S_OFF) continue;
+        const px = p.x;
+        const py = (p.lane === 0 ? laneY0 : laneY1) + p.y;
+        let a = p.ta;
+        if (px < 20) a *= clamp01((px + 4) / 24);
+        if (px > W - 40) a *= clamp01((W - px) / 40);
+        if (a <= 0.003) continue;
+
+        // Extras at the end of their window: fill drains to a ring, the ring fades in place.
+        if (p.extra && cyc === p.die && cf >= DRAIN) {
+          const fillK = 1 - clamp01((cf - DRAIN) / 40);
+          const ringA = cf < RING_END
+            ? 0.25 * (1 - fillK)
+            : 0.25 * (1 - clamp01((cf - RING_END) / (CYCLE - RING_END)));
+          if (fillK > 0) {
+            c.fillStyle = mixA(p.tw, a * fillK);
+            c.beginPath();
+            c.arc(px, py, 2.2, 0, TAU);
+            c.fill();
+          }
+          if (ringA > 0.003) {
+            c.strokeStyle = mixA(p.tw, ringA);
+            c.lineWidth = 1;
+            c.beginPath();
+            c.arc(px, py, 2.8, 0, TAU);
+            c.stroke();
+          }
+          continue;
+        }
+
+        // Sprint glow and streak inside the handed-over stretch.
+        if (p.g > 0.03) {
+          c.fillStyle = storyA(0.25 * p.g);
+          c.beginPath();
+          c.arc(px, py, 8, 0, TAU);
+          c.fill();
+          const sl = 6 + 12 * p.g;
+          c.lineWidth = 1.6;
+          c.strokeStyle = storyA(0.2 * p.g);
+          c.beginPath(); c.moveTo(px - sl, py); c.lineTo(px, py); c.stroke();
+          c.strokeStyle = storyA(0.3 * p.g);
+          c.beginPath(); c.moveTo(px - sl * 0.5, py); c.lineTo(px, py); c.stroke();
+        }
+
+        c.fillStyle = mixA(p.tw, a);
+        c.beginPath();
+        c.arc(px, py, 2.2, 0, TAU);
+        c.fill();
+      }
+    }
+
+    // --- Init: pre-simulate so the first painted frame is mid-flow ---
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    resize();
+    seedDust();
+
+    // Reduced motion: the hold phase (cycle frame 1250): sprinters in the band,
+    // a resting cluster, extras as rings, gates mid-pulse, aligned twins on the right.
+    const START = reduced ? 2 * CYCLE + 1250 : 2 * CYCLE + 600;
+    let frame = 0;
+    for (let f = 0; f <= START; f++) step(f);
+    frame = START;
+    draw(frame);
+
+    let raf = 0;
+    let running = false;
+
+    function loop() {
+      frame++;
+      step(frame);
+      draw(frame);
+      raf = requestAnimationFrame(loop);
+    }
+    function start() {
+      if (running || reduced) return;
+      running = true;
+      raf = requestAnimationFrame(loop);
+    }
+    function stop() {
+      running = false;
+      cancelAnimationFrame(raf);
+    }
+
+    const ro = new ResizeObserver(() => {
+      resize();
+      draw(frame);
+    });
+    ro.observe(cv);
+
+    let io: IntersectionObserver | null = null;
+    if (!reduced) {
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver((entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) start();
+            else stop();
+          }
+        }, { threshold: 0.01 });
+        io.observe(cv);
+      } else {
+        start();
+      }
+    }
+
+    window.addEventListener('pagehide', () => {
+      stop();
+      ro.disconnect();
+      if (io) io.disconnect();
+    });
+  })();
+</script>
