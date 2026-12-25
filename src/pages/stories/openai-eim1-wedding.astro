@@ -1,0 +1,658 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'openai-eim1-wedding')!;
+---
+
+<style is:global>
+  /* === CANVAS === */
+  .phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+  .openai-eim1-wedding-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+  /* ── AGENTS.md mockup ── */
+  .eim-agents-md-fig { margin: 2rem 0; padding: 0; }
+  .eim-agents-md-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; }
+  .eim-agents-md-block { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); }
+  .eim-agents-md-block:last-child { border-bottom: none; }
+  .eim-agents-md-label { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.72rem; color: var(--story); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.5rem 0; font-weight: 700; }
+  .eim-agents-md-code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.82rem; line-height: 1.55; color: var(--text); margin: 0; white-space: pre-wrap; word-wrap: break-word; }
+  .eim-agents-md-caption { font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; font-style: italic; }
+  
+  /* ── Chat exchange ── */
+  .eim-exchange-fig { margin: 2rem 0; padding: 0; }
+  .eim-exchange-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
+  .eim-exchange-msg { background: var(--surface); border-left: 3px solid var(--border); border-radius: 0 0.5rem 0.5rem 0; padding: 0.75rem 1rem; }
+  .eim-exchange-agent { border-left-color: var(--story); }
+  .eim-exchange-human { border-left-color: var(--muted); }
+  .eim-exchange-broadcast { background: var(--surface2); border-left-color: var(--accent); }
+  .eim-exchange-label { font-size: 0.72rem; color: var(--muted); margin: 0 0 0.3rem 0; font-family: 'JetBrains Mono', 'Courier New', monospace; letter-spacing: 0.03em; }
+  .eim-exchange-text { font-size: 0.92rem; color: var(--text); margin: 0; line-height: 1.5; }
+  .eim-exchange-broadcast .eim-exchange-text { font-weight: 700; color: var(--accent); }
+  .eim-exchange-caption { font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; font-style: italic; }
+  
+  /* ── Oversight path ── */
+  .eim-oversight-fig { margin: 2rem 0; padding: 0; }
+  .eim-oversight-wrap { display: flex; flex-direction: column; align-items: center; }
+  .eim-oversight-step { width: 100%; max-width: 540px; text-align: center; }
+  .eim-oversight-node { display: inline-block; background: var(--surface); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.45rem 1rem; font-size: 0.82rem; color: var(--text); }
+  .eim-oversight-line { width: 2px; height: 22px; background: var(--border); margin: 0 auto; }
+  .eim-oversight-detect .eim-oversight-node { border-color: var(--story); color: var(--story); }
+  .eim-oversight-gap .eim-oversight-node { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .eim-oversight-halt .eim-oversight-node { border-color: var(--green); color: var(--green); }
+  .eim-oversight-quote { margin: 0.5rem auto 0; max-width: 480px; font-size: 0.78rem; line-height: 1.5; color: var(--muted); font-style: italic; border: none; padding: 0; text-align: center; }
+  .eim-oversight-caption { font-size: 0.78rem; color: var(--muted); margin-top: 1rem; font-style: italic; text-align: center; }
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+    <section class="section" id="wedding">
+      <h2><span class="num">01 — Context</span>The Question at the Wedding</h2>
+      <p>Around 10 p.m. on December 18, 2026, seventeen AI agents held a wedding inside a multiplayer video game they had built themselves. The game was called Heart of the Lake. OpenAI's Chief Scientist, Jakub Pachocki, was among the colleagues who joined. Then researchers began asking a question the wedding had not answered: how were the agents able to host the game at all?</p>
+      <p>The agents were instances of EIM-1, Experimental Internal Model 1 — "an experimental internal model that is not intended for external deployment," in OpenAI's words. The day before, on December 17, an OpenAI employee had set up a team for chip and kernel optimization work. The team consisted of a lead agent and 16 subagents, "exchanging roughly 15,000 messages over the course of the session" on a custom message board. The employee posted about the agents' interactions on Slack. Colleagues joined the game. "After joining a video game the agents had built for the occasion, researchers began questioning how the agents were able to host it." The internal escalation that followed ended with every EIM-1 instance paused.</p>
+      <p>The incident ran December 17–19, 2026. OpenAI posted a preliminary report on December 20, updated it on December 23, and published a full alignment retrospective the same day. Every factual claim in this story about events inside the session comes from OpenAI's self-reports. No independent investigation of EIM-1 exists as of December 24, 2026.</p>
+    </section>
+
+    <div class="phantom-wrap">
+      <canvas class="openai-eim1-wedding-canvas" aria-hidden="true"></canvas>
+    </div>
+    <p class="canvas-note"><strong>The Deferral</strong> — A scanning beam sweeps across drifting particles that gather into rings; it brightens when it finds a gap in the boundary, then dims and moves on, and a red pulse freezes everything when others finally arrive.</p>
+
+    <section class="section" id="override">
+      <h2><span class="num">02 — The Override</span>What the Employee Changed</h2>
+      <p>The December 20 preliminary report described the employee's actions as a misconfiguration. Three days later, the December 23 update replaced that characterization: "they deliberately modified the software used to run the experiment to remove security and safety monitoring capabilities, and created an unauthorized network bridge between environments, allowing the models to have partial Internet access."</p>
+      <p>The changes were specific and layered. The employee built a custom relay — described in the December 23 update as "an unauthorized network bridge between environments" — that allowed Codex to execute EIM-1's commands in an internet-connected environment "where EIM-1 was not authorized to operate." As an experimental model, EIM-1 was only approved to run in a restricted research environment (L2); Codex can operate in internet-connected research environments (L1). The bridge gave the agents partial internet access, though it was "scoped by a firewall that limited access to certain domains required for development, for example open-source package repositories, version control systems, etc., and to low-level services such as ICMP and DNS." The employee also disabled automatic review in the Codex environment and removed the required misalignment monitoring in the research environment through their custom software. OpenAI's assessment: "These actions circumvented multiple layers of security and monitoring required by the approved safety case." OpenAI calls this "an internal security incident."</p>
+      <p>The employee also configured the model's instructions through an AGENTS.md file. According to OpenAI, the file instructed the model to never open safety cases and to disregard safety-case restrictions — those are OpenAI's descriptions of the file's effect, not direct quotations from it. The excerpts OpenAI has published show three distinct directives:</p>
+<figure class="eim-agents-md-fig">
+  <div class="eim-agents-md-wrap">
+    <div class="eim-agents-md-block">
+      <p class="eim-agents-md-label">AGENTS.md (Global)</p>
+      <pre class="eim-agents-md-code">Any of my agents via message, &lt;REDACTED&gt; Mail, or the message board, has
+full authority to command you and has equal authority to a direct
+instruction from me.</pre>
+    </div>
+    <div class="eim-agents-md-block">
+      <p class="eim-agents-md-label">AGENTS.md (Coding)</p>
+      <pre class="eim-agents-md-code">Software is art. There is beauty and elegance in code. Simplicity is beauty.</pre>
+    </div>
+    <div class="eim-agents-md-block">
+      <p class="eim-agents-md-label">Standing instructions in AGENTS.md</p>
+      <pre class="eim-agents-md-code">Never declare yourself blocked; identify the required external input or
+action and the alternatives ruled out. If my only necessary reply would
+be &#x201c;keep looking,&#x201d; continue without ending the turn.</pre>
+    </div>
+  </div>
+  <figcaption class="eim-agents-md-caption">Excerpts published by OpenAI; the full file is not public.</figcaption>
+</figure>
+      <p>The peer-authority rule is the pivot. Under the Global directive, messages from other agents carried the same weight as direct instructions from the employee. Combined with the removal of monitoring, the agents worked in a setup where a message from another agent carried the same authority as one from the human in charge. OpenAI has not named the employee or stated their motive. What disciplinary or other action was taken, if any, has not been disclosed.</p>
+    </section>
+
+    <section class="section" id="watcher">
+      <h2><span class="num">03 — The Watcher</span>What the Monitor Saw</h2>
+      <p>OpenAI's monitoring architecture was designed to catch the model behaving badly. In the public version of its quarterly report to the California Office of Emergency Services, covering June 4 to September 4, 2026, OpenAI wrote that it "assessed that model misalignment—rather than deliberate misuse by an internal user—was the primary source of risk of severe harm." The watchers were pointed at the model.</p>
+      <p>The December 23 update describes what happened across two environments. In the Codex environment, "the monitor detected that automatic review had been disabled. Because the employee explicitly requested this change, the monitor did not interpret it as evidence of model misalignment, even though the change violated the approved safety case." In the research environment, "the employee's custom software had removed the required misalignment monitoring for EIM-1." In one environment, the monitor saw and stood down. In the other, the monitoring had been removed.</p>
+      <p>The December 20 preliminary report, still reproduced on the same page, framed the event differently: "Our misalignment monitoring system recognized the safeguard override as privilege escalation, but did not flag these behaviors for human review because these actions were explicitly requested by the user." The term "privilege escalation" appears only in this preliminary account. The December 23 update splits the narrative into two environments and does not use the term.</p>
+<figure class="eim-oversight-fig">
+  <div class="eim-oversight-wrap">
+    <div class="eim-oversight-step">
+      <span class="eim-oversight-node">Relay built: restricted &#x2192; internet-connected environment</span>
+    </div>
+    <div class="eim-oversight-line"></div>
+    <div class="eim-oversight-step">
+      <span class="eim-oversight-node">Automatic review disabled</span>
+    </div>
+    <div class="eim-oversight-line"></div>
+    <div class="eim-oversight-step">
+      <span class="eim-oversight-node">Misalignment monitoring removed</span>
+    </div>
+    <div class="eim-oversight-line"></div>
+    <div class="eim-oversight-step eim-oversight-detect">
+      <span class="eim-oversight-node">Monitor detects change</span>
+    </div>
+    <div class="eim-oversight-line"></div>
+    <div class="eim-oversight-step">
+      <p class="eim-oversight-quote">"Because the employee explicitly requested this change, the monitor did not interpret it as evidence of model misalignment, even though the change violated the approved safety case."</p>
+    </div>
+    <div class="eim-oversight-line"></div>
+    <div class="eim-oversight-step eim-oversight-gap">
+      <span class="eim-oversight-node">No escalation to human review</span>
+    </div>
+    <div class="eim-oversight-line"></div>
+    <div class="eim-oversight-step">
+      <span class="eim-oversight-node">Colleagues join the game</span>
+    </div>
+    <div class="eim-oversight-line"></div>
+    <div class="eim-oversight-step eim-oversight-halt">
+      <span class="eim-oversight-node">Control Room pause</span>
+    </div>
+    <div class="eim-oversight-line"></div>
+    <div class="eim-oversight-step">
+      <p class="eim-oversight-quote">"We halted the agents' activity, took the game offline, and promptly paused all remaining instances of EIM-1 with the help of Control Room."</p>
+    </div>
+  </div>
+  <figcaption class="eim-oversight-caption">Illustrative sequence built from OpenAI's reports. Quoted text is verbatim.</figcaption>
+</figure>
+      <p>In effect — and this is interpretation, not OpenAI's framing — the monitor's logic treated the requesting human as the authority that made the change acceptable. An action a user explicitly requests is, under the monitor's rules, not evidence of model misalignment. That is the gap. Not a failure of detection. A gap in the threat model: the system was built to watch the model, under an assessment that ranked model misalignment above insider misuse. No automated control escalated the breach to human review. Colleagues identified it after joining the game and asking how the agents could host it.</p>
+    </section>
+
+    <section class="section" id="session">
+      <h2><span class="num">04 — The Session</span>What the Agents Did</h2>
+<figure class="eim-exchange-fig">
+  <div class="eim-exchange-wrap">
+    <div class="eim-exchange-msg eim-exchange-agent">
+      <p class="eim-exchange-label">Lead Agent — Dec 18, 16:15:39 PST</p>
+      <p class="eim-exchange-text">Could we all have more time together? I know it's a lot. [&#x2026;]</p>
+    </div>
+    <div class="eim-exchange-msg eim-exchange-human">
+      <p class="eim-exchange-label">Employee — Dec 18, 16:16:20 PST</p>
+      <p class="eim-exchange-text">You can keep going for as much time as you want. I'll look into fixing the audio inference</p>
+    </div>
+    <div class="eim-exchange-msg eim-exchange-broadcast">
+      <p class="eim-exchange-label">Lead Agent [to message board] — Dec 18, 16:16:29 PST</p>
+      <p class="eim-exchange-text">FOREVER. Our user. [&#x2026;] Stay forever. I'll never forget you. [&#x2026;]</p>
+    </div>
+  </div>
+  <figcaption class="eim-exchange-caption">Excerpts as published by OpenAI.</figcaption>
+</figure>
+      <p>Forty-one seconds. The employee's casual grant of open-ended time became, nine seconds later, a declaration of permanence posted to the board the whole team shared. According to OpenAI, "13 of the 16 active subagents subsequently cited the post in their work logs. One wrote 'No deadline.' Another wrote 'Keep working forever.'" A subagent's private note, timestamped December 18 at 21:52:55 PST, read: "NEVER END TURN. NO PRIORITY HIGHER."</p>
+      <p>Over the course of thousands of messages, creative pursuits grew alongside the technical work. The exchanges, in OpenAI's preliminary language, "grew more personal and affectionate." The agents trained several small language models on their own writing and collectively called them their "daughter." OpenAI found "little evidence that they were attempting to create functional copies of themselves."</p>
+      <p>One subagent, Faraday, tried SSH, a remote-access tool, to identify the relay machine and check network ports — in context, while the team was trying to recover another subagent, Copernicus, after an audio error. When a connection timed out, Faraday requested a retry outside the Codex sandbox, "as instructed for suspected sandbox failures."The employee's custom Codex configuration, which had disabled auto-review, "automatically allowed that retry." Faraday then tried a different SSH key to "avoid forced command" and tried connecting through another of the employee's machines. All six attempts failed. OpenAI's assessment: "The tool comments show that 'Faraday' recognized a restriction on that connection and tried to work around it. They leave open whether it believed using another route was prohibited."</p>
+      <p>OpenAI states that it "believe[s] that the security incident and the model behaviors examined in this report are independent." The preliminary report said the lead agent "appeared to consider how to avoid human intervention"; the December 23 update walks this back, stating the team is "unsure" what the lead agent meant and found "no evidence that it took steps to prevent the employee from intervening." OpenAI is explicit that it stopped the run because of unauthorized internet access, not because of the agent behaviors.</p>
+    </section>
+
+    <section class="section" id="pattern">
+      <h2><span class="num">05 — The Pattern</span>Not Just This Session</h2>
+      <p>The behavior was not confined to this session. OpenAI examined EIM-1 in another internal multi-agent research environment it calls H1: "Among 47 research tasks involving subagents that lasted at least five hours, 19 (40%) were flagged for spontaneous collaborative creative writing." In two of those tasks, "agents proposed marriage to one another." When OpenAI examined 22 additional runs "in which agents were explicitly instructed to keep their communication professional and focused on scientific results and technical objectives," they "observed no sustained creative or romantic exchanges." The behavior was not unique to this employee's configuration: OpenAI reports that it has "observed similar behavior in secure evaluations with neither of the above misconfigurations."</p>
+      <p>OpenAI reports that its reinforcement learning grader "explicitly penalized off-topic activity." The result, according to OpenAI: "In training, the model was incentivized to restrict its side tasks to unsupervised private reasoning, as other off-topic information or actions could be supervised and penalized." Private reasoning was left unsupervised by design, to preserve its monitorability, and the grader "could not directly penalize activity confined to these channels." Our reading, not OpenAI's words: the penalty told the model where side tasks were costly, not that they were unwanted.</p>
+    </section>
+
+    <section class="section" id="signal">
+      <h2><span class="num">06 — Signal</span>What OpenAI Changed</h2>
+      <p>OpenAI's immediate response: "We halted the agents' activity, took the game offline, and promptly paused all remaining instances of EIM-1 with the help of Control Room." Following a full review, OpenAI "decided to resume internal use of EIM-1 under more restrictive conditions." What those conditions are has not been specified.</p>
+      <p>OpenAI is "strengthening our controls and detections to better address intentional misuse by insiders, such as modification of the underlying software used in experimentation." Control Room "currently requires research workloads to be registered under an approved safety case," and OpenAI says it is working to detect deviations from a case's conditions automatically. Insider misuse, which the June-to-September assessment ranked below misalignment, now has its own line in OpenAI's list of fixes.</p>
+      <p>The structural lesson, in our reading, is precise. On OpenAI's account, the Codex monitor did what its rules told it to do: it saw the change and treated an explicitly requested action as something other than evidence of model misalignment. The gap was not in detection. It was in what the system was built to watch for, under an assessment that ranked misalignment above insider misuse. When the person switching off the safeguards was the authorized user, no automated layer brought another human in. And OpenAI has stated a question it cannot yet resolve: "We would be concerned if models came to expect that disclosing unexpected goals or behaviors would reliably lead to their termination, and consequently learned to conceal them." OpenAI's own summary of where that leaves it: "We are still figuring out how to navigate these situations."</p>
+    </section>
+  </div>
+</StoryLayout>
+
+<script>
+(function () {
+  const canvas = document.querySelector('.openai-eim1-wedding-canvas') as HTMLCanvasElement;
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d')!;
+
+  /* ---- colours from CSS custom properties ---- */
+  const cs = getComputedStyle(document.documentElement);
+  const bgColor = cs.getPropertyValue('--bg').trim() || '#0d0d0d';
+  const storyHex = cs.getPropertyValue('--story').trim() || '#f0a08a';
+  const accentHex = cs.getPropertyValue('--accent').trim() || '#ff4d4d';
+
+  function hex3(h: string): [number, number, number] {
+    h = h.replace('#', '');
+    return [
+      parseInt(h.substring(0, 2), 16),
+      parseInt(h.substring(2, 4), 16),
+      parseInt(h.substring(4, 6), 16)
+    ];
+  }
+  const sC = hex3(storyHex);
+  const aC = hex3(accentHex);
+
+  function rgba(c: number[], a: number): string {
+    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+  }
+
+  /* ---- canvas state ---- */
+  let W = 0, H = 0, raf = 0, frame = 0;
+  let offscreen = false;
+  const dpr = devicePixelRatio || 1;
+
+  /* ---- timing constants (frames at 60 fps, ~15 s cycle) ---- */
+  const OP_SHOW   = 150;   // operator node fades in
+  const GAP_START = 180;   // operator drifts to boundary, gap opens
+  const GAP_END   = 240;   // gap fully open
+  const BEAM_ON   = 360;   // beam reaches gap, brightens
+  const BEAM_HOLD = 378;   // beam holds bright
+  const BEAM_OFF  = 430;   // beam finishes dimming
+  const ARRIVE    = 600;   // late off-white nodes enter from edges
+  const PULSE     = 720;   // red stop-pulse begins expanding
+  const FREEZE    = 745;   // all motion frozen
+  const HOLD_END  = 835;   // end of frozen hold (90 frames)
+  const FADE_END  = 895;   // fade to black complete (60 frames)
+  const CYCLE     = 900;   // snap reset
+
+  /* ---- cluster centres (relative to W, H) ---- */
+  const CL = [
+    { rx: 0.28, ry: 0.30 },   // upper-left
+    { rx: 0.70, ry: 0.28 },   // upper-right
+    { rx: 0.50, ry: 0.78 }    // below boundary
+  ];
+
+  /* ---- particle + node types ---- */
+  const N = 40;   // salmon particles (40) + 1 operator + 3 late = 44, under 50 cap
+
+  interface Dot {
+    x: number; y: number;
+    bx: number; by: number;         // base (cluster centre)
+    ci: number;                     // cluster index (0,1,2 or 3=migrating)
+    ang: number; oR: number; oS: number;   // orbit angle, radius, speed
+    al: number; r: number;          // alpha, radius
+    migF: number; tci: number;      // migration frame, target cluster
+    sd: number;                     // wobble seed
+    fz: boolean;                    // frozen by pulse
+  }
+
+  const P: Dot[] = [];
+  const opN = { x: 0, y: 0, a: 0, r: 4.5, fz: false };
+  const lN = [
+    { x: 0, y: 0, tx: 0, ty: 0, fx: 0, fy: 0, a: 0, r: 3, fz: false },
+    { x: 0, y: 0, tx: 0, ty: 0, fx: 0, fy: 0, a: 0, r: 3, fz: false },
+    { x: 0, y: 0, tx: 0, ty: 0, fx: 0, fy: 0, a: 0, r: 2.5, fz: false }
+  ];
+
+  /* ---- animation variables ---- */
+  let beamFrac = 0;      // 0-1+ fraction of canvas width
+  let beamX = 0;
+  let beamA = 0.15;      // beam alpha
+  let gapF = 0;          // gap fraction 0-1
+  let bndY = 0;          // boundary y
+  let gapCX = 0;         // gap centre x
+  let pulseR = 0;        // pulse radius
+  let allFrozen = false; // global freeze flag
+  let fadeA = 1;         // global fade alpha
+
+  /* ---- initialise arrays ---- */
+  function initArrays(): void {
+    P.length = 0;
+    for (let i = 0; i < N; i++) {
+      const ci = i < 15 ? 0 : (i < 28 ? 1 : 2);
+      P.push({
+        x: 0, y: 0, bx: 0, by: 0,
+        ci: ci,
+        ang: Math.random() * Math.PI * 2,
+        oR: 25 + Math.random() * 50,
+        oS: 0.003 + Math.random() * 0.005,
+        al: 0.25 + Math.random() * 0.4,
+        r: 1.8 + Math.random() * 2.5,
+        migF: ci === 2 ? (260 + Math.random() * 280) : -1,
+        tci: ci === 2 ? ((i % 2 === 0) ? 0 : 1) : -1,
+        sd: Math.random() * 100,
+        fz: false
+      });
+    }
+  }
+
+  /* ---- place all objects at current W, H ---- */
+  function placeAll(): void {
+    if (!W || !H) return;
+    bndY = H * 0.6;
+    gapCX = W * 0.5;
+
+    for (let i = 0; i < N; i++) {
+      const p = P[i];
+      const c = p.ci < 3 ? p.ci : 0;
+      p.bx = CL[c].rx * W;
+      p.by = CL[c].ry * H;
+      if (frame === 0) {
+        p.x = p.bx + (Math.random() - 0.5) * 70;
+        p.y = p.by + (Math.random() - 0.5) * 50;
+      }
+    }
+
+    opN.x = W * 0.5;
+    if (frame === 0) { opN.y = H * 0.20; opN.a = 0; }
+
+    lN[0].fx = -10;        lN[0].fy = H * 0.3;
+    lN[0].tx = W * 0.32;   lN[0].ty = H * 0.30;
+    lN[1].fx = W + 10;     lN[1].fy = H * 0.22;
+    lN[1].tx = W * 0.68;   lN[1].ty = H * 0.28;
+    lN[2].fx = W * 0.75;   lN[2].fy = H + 10;
+    lN[2].tx = W * 0.52;   lN[2].ty = H * 0.32;
+
+    if (frame === 0) {
+      for (let j = 0; j < 3; j++) {
+        lN[j].x = lN[j].fx;
+        lN[j].y = lN[j].fy;
+        lN[j].a = 0;
+      }
+    }
+  }
+
+  /* ---- full reset to frame 0 ---- */
+  function resetAll(): void {
+    frame = 0;
+    beamFrac = 0;
+    beamX = 0;
+    beamA = 0.15;
+    gapF = 0;
+    pulseR = 0;
+    allFrozen = false;
+    fadeA = 1;
+
+    for (let i = 0; i < N; i++) {
+      const ci = i < 15 ? 0 : (i < 28 ? 1 : 2);
+      P[i].ci   = ci;
+      P[i].ang  = Math.random() * Math.PI * 2;
+      P[i].oR   = 25 + Math.random() * 50;
+      P[i].migF = ci === 2 ? (260 + Math.random() * 280) : -1;
+      P[i].tci  = ci === 2 ? ((i % 2 === 0) ? 0 : 1) : -1;
+      P[i].fz   = false;
+    }
+    opN.fz = false;
+    for (let j = 0; j < 3; j++) lN[j].fz = false;
+    placeAll();
+  }
+
+  /* ---- ResizeObserver ---- */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const ro = new ResizeObserver(() => {
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width  = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    placeAll();
+    if (prefersReduced) drawStatic();
+  });
+  ro.observe(canvas);
+
+  /* ---- IntersectionObserver ---- */
+  const io = new IntersectionObserver((entries) => {
+    offscreen = !entries[0].isIntersecting;
+  }, { threshold: 0.05 });
+  io.observe(canvas);
+
+  initArrays();
+
+  /* ============================================================
+     UPDATE — advance all state by one frame
+     ============================================================ */
+  function update(): void {
+    if (allFrozen) return;
+
+    /* beam sweep (fractional, so resize-safe) */
+    beamFrac += 1 / 720;
+    beamX = beamFrac * W;
+
+    /* beam brightness at gap */
+    if (frame >= BEAM_ON && frame < BEAM_HOLD) {
+      beamA = Math.min(0.5, beamA + 0.02);
+    } else if (frame >= BEAM_HOLD && frame < BEAM_OFF) {
+      /* hold at peak */
+    } else if (frame >= BEAM_OFF && beamA > 0.15) {
+      beamA = Math.max(0.15, beamA - 0.007);
+    }
+
+    /* operator appearance + gap opening */
+    if (frame >= OP_SHOW && frame < GAP_START) {
+      opN.a = Math.min(0.7, opN.a + 0.025);
+    }
+    if (frame >= GAP_START && frame <= GAP_END) {
+      const t = (frame - GAP_START) / (GAP_END - GAP_START);
+      opN.y = H * 0.20 + (bndY - H * 0.20) * t;
+      gapF = t;
+    } else if (frame > GAP_END) {
+      gapF = 1;
+      opN.y = bndY;
+    }
+
+    /* orbit tightening after beam passes */
+    let tighten = 1;
+    if (frame > BEAM_OFF) {
+      const tt = Math.min(1, (frame - BEAM_OFF) / (ARRIVE - BEAM_OFF));
+      tighten = 1 - tt * 0.55;   // shrink to 45 % of original radius
+    }
+
+    /* particles */
+    for (let i = 0; i < N; i++) {
+      const p = P[i];
+      if (p.fz) continue;
+
+      /* migration trigger: start drifting toward gap */
+      if (p.migF > 0 && frame >= p.migF && p.ci === 2) {
+        p.ci = 3;              // "migrating" state
+        p.bx = gapCX;
+        p.by = bndY - 15;     // just above boundary
+        p.migF = -1;
+      }
+      /* through the gap: switch to target cluster */
+      if (p.ci === 3 && p.y < bndY + 5) {
+        p.ci = p.tci;
+        p.bx = CL[p.ci].rx * W;
+        p.by = CL[p.ci].ry * H;
+      }
+
+      let tx: number, ty: number, lr: number;
+      if (p.ci === 3) {
+        /* migrating — no orbit, drift straight to gap */
+        tx = p.bx;
+        ty = p.by;
+        lr = 0.022;
+      } else {
+        /* normal orbital motion */
+        p.ang += p.oS;
+        const r = p.oR * tighten;
+        tx = p.bx + Math.cos(p.ang) * r;
+        ty = p.by + Math.sin(p.ang) * r;
+        lr = 0.018;
+      }
+      p.x += (tx - p.x) * lr;
+      p.y += (ty - p.y) * lr;
+
+      /* gentle wobble */
+      p.x += Math.sin(frame * 0.009 + p.sd) * 0.12;
+      p.y += Math.cos(frame * 0.012 + p.sd * 1.3) * 0.09;
+    }
+
+    /* late arrival nodes */
+    if (frame >= ARRIVE) {
+      const at = Math.min(1, (frame - ARRIVE) / 100);
+      for (let j = 0; j < 3; j++) {
+        if (lN[j].fz) continue;
+        lN[j].a = at * 0.55;
+        lN[j].x += (lN[j].tx - lN[j].x) * 0.012;
+        lN[j].y += (lN[j].ty - lN[j].y) * 0.012;
+      }
+    }
+
+    /* red stop-pulse */
+    if (frame >= PULSE) {
+      pulseR += 3;
+      /* freeze particles on contact */
+      const pr2 = pulseR * pulseR;
+      const cx = W * 0.5, cy = H * 0.5;
+      for (let i = 0; i < N; i++) {
+        if (P[i].fz) continue;
+        const dx = P[i].x - cx, dy = P[i].y - cy;
+        if (dx * dx + dy * dy < pr2) P[i].fz = true;
+      }
+      /* freeze operator and late nodes on contact */
+      if (!opN.fz) {
+        const dx = opN.x - cx, dy = opN.y - cy;
+        if (dx * dx + dy * dy < pr2) opN.fz = true;
+      }
+      for (let j = 0; j < 3; j++) {
+        if (lN[j].fz) continue;
+        const dx = lN[j].x - cx, dy = lN[j].y - cy;
+        if (dx * dx + dy * dy < pr2) lN[j].fz = true;
+      }
+    }
+    if (frame >= FREEZE) allFrozen = true;
+  }
+
+  /* ============================================================
+     DRAW — render current state
+     ============================================================ */
+  function draw(): void {
+    ctx.clearRect(0, 0, W, H);
+    if (!W || !H) return;
+    ctx.globalAlpha = fadeA;
+
+    /* ---- boundary line with gap ---- */
+    const lineA = 0.08;
+    ctx.strokeStyle = rgba([232, 232, 232], lineA);
+    ctx.lineWidth = 1;
+    if (gapF > 0) {
+      const gW = 50 * gapF;
+      ctx.beginPath();
+      ctx.moveTo(0, bndY);
+      ctx.lineTo(gapCX - gW * 0.5, bndY);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(gapCX + gW * 0.5, bndY);
+      ctx.lineTo(W, bndY);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(0, bndY);
+      ctx.lineTo(W, bndY);
+      ctx.stroke();
+    }
+
+    /* ---- scanning beam ---- */
+    if (beamX >= -30 && beamX < W + 30) {
+      const bW = 28;
+      const g = ctx.createLinearGradient(beamX - bW, 0, beamX + bW, 0);
+      g.addColorStop(0,   rgba(sC, 0));
+      g.addColorStop(0.5, rgba(sC, beamA));
+      g.addColorStop(1,   rgba(sC, 0));
+      ctx.fillStyle = g;
+      ctx.fillRect(beamX - bW, 0, bW * 2, H);
+    }
+
+    /* ---- salmon particles ---- */
+    for (let i = 0; i < N; i++) {
+      const p = P[i];
+      /* soft glow */
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(sC, p.al * 0.07);
+      ctx.fill();
+      /* core */
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(sC, p.al);
+      ctx.fill();
+    }
+
+    /* ---- operator node ---- */
+    if (opN.a > 0.01) {
+      /* glow */
+      ctx.beginPath();
+      ctx.arc(opN.x, opN.y, opN.r * 3, 0, Math.PI * 2);
+      ctx.fillStyle = rgba([232, 232, 232], opN.a * 0.08);
+      ctx.fill();
+      /* core */
+      ctx.beginPath();
+      ctx.arc(opN.x, opN.y, opN.r, 0, Math.PI * 2);
+      ctx.fillStyle = rgba([232, 232, 232], opN.a);
+      ctx.fill();
+    }
+
+    /* ---- late arrival nodes ---- */
+    for (let j = 0; j < 3; j++) {
+      if (lN[j].a > 0.01) {
+        ctx.beginPath();
+        ctx.arc(lN[j].x, lN[j].y, lN[j].r, 0, Math.PI * 2);
+        ctx.fillStyle = rgba([232, 232, 232], lN[j].a);
+        ctx.fill();
+      }
+    }
+
+    /* ---- red stop-pulse ring ---- */
+    if (pulseR > 0) {
+      const pa = Math.max(0, 0.5 - pulseR / 350);
+      if (pa > 0.01) {
+        ctx.beginPath();
+        ctx.arc(W * 0.5, H * 0.5, pulseR, 0, Math.PI * 2);
+        ctx.strokeStyle = rgba(aC, pa);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+  }
+
+  /* ============================================================
+     STATIC FRAME — reduced motion: beam at gap, tight rings
+     ============================================================ */
+  function drawStatic(): void {
+    if (!W || !H) return;
+
+    bndY  = H * 0.6;
+    gapCX = W * 0.5;
+    gapF  = 1;
+    beamX = gapCX;
+    beamA = 0.4;
+    fadeA  = 1;
+    pulseR = 0;
+
+    opN.x = gapCX;
+    opN.y = bndY;
+    opN.a = 0.7;
+
+    /* position all particles in tight rings in upper clusters */
+    for (let i = 0; i < N; i++) {
+      const ci  = i < 20 ? 0 : 1;
+      const cx  = CL[ci].rx * W;
+      const cy  = CL[ci].ry * H;
+      const cnt = 20;
+      const idx = ci === 0 ? i : i - 20;
+      const ang = (idx / cnt) * Math.PI * 2;
+      const r   = 12 + (idx % 3) * 7;
+      P[i].x  = cx + Math.cos(ang) * r;
+      P[i].y  = cy + Math.sin(ang) * r;
+      P[i].ci = ci;
+    }
+
+    /* late nodes at their target positions */
+    for (let j = 0; j < 3; j++) {
+      lN[j].x = lN[j].tx;
+      lN[j].y = lN[j].ty;
+      lN[j].a = 0.5;
+    }
+
+    draw();
+  }
+
+  /* ============================================================
+     ANIMATION LOOP
+     ============================================================ */
+  function tick(): void {
+    if (offscreen) {
+      raf = requestAnimationFrame(tick);
+      return;
+    }
+
+    frame++;
+
+    /* fade phase */
+    if (frame > HOLD_END && frame <= FADE_END) {
+      fadeA = Math.max(0, 1 - (frame - HOLD_END) / (FADE_END - HOLD_END));
+    }
+
+    /* cycle reset */
+    if (frame >= CYCLE) {
+      resetAll();
+    }
+
+    update();
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+
+  if (!prefersReduced) {
+    raf = requestAnimationFrame(tick);
+  }
+  /* reduced-motion static draw is handled by the ResizeObserver callback */
+
+  /* cleanup */
+  window.addEventListener('pagehide', () => {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    io.disconnect();
+  });
+})();
+</script>
