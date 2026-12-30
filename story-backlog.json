@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T10:20:00Z",
+  "updatedAt": "2026-12-30T10:40:00Z",
   "description": "Ranked backlog for the daily story runner. 'pending' = eligible for next run. 'in_progress' = currently being drafted. 'published' = committed to main. 'rejected' = failed source-critic or gates (will not be retried without manual intervention). Scores: 0-10 on importance/rigor/reportability/readerValue/fitWithArchive; composite is the weighted average (all equal weight). freshnessScore decays over time and is recomputed each run.",
   "gates": {
     "minCompositeScore": 7.5,
@@ -8,6 +8,46 @@
     "maxPitchAttemptsPerRun": 3
   },
   "items": [
+    {
+      "slug": "anthropic-umber-finch-device-check",
+      "status": "pending",
+      "priority": 1,
+      "side": "dark",
+      "workingTitle": "The Server Picks the Questions",
+      "thesis": "From 15-27 Dec 2026 Anthropic ran a hidden anti-fraud device check ('Umber Finch') in Claude Desktop on <10% of Free/Pro/Max/Ultra accounts. A server-issued grant decrypted a local wasm payload; LiteLoaderCC's offline Windows run made 153 native queries and a 136-field report; Patrick Wardle (Objective-See) found 37 fields in the macOS JavaScript alone, a Secure Enclave key, and a string warning that decrypting or tracing the code is 'defense evasion'. Anthropic's 28 Dec help page says the code 'was broader than the test required, and could have allowed for access to data that we did not collect'; it is deleting the data. The server chose which fields to request each run (one capture: 26 checks), so what an installed AI client CAN collect and what it DID collect are separated only by the vendor's word. Vol VII fit: what users hand over when they install an AI app.",
+      "sources": [
+        {
+          "label": "Anthropic Help Center: Removing a fraud prevention test from Claude",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "date": "2026-12-28"
+        },
+        {
+          "label": "Objective-See (Patrick Wardle): Umber Finch",
+          "url": "https://objective-see.org/blog/blog_0x8B.html",
+          "date": "2026-12-28"
+        },
+        {
+          "label": "LiteLoaderCC: What Does Claude Actually See? (GitHub report)",
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
+          "date": "2026-12-26"
+        },
+        {
+          "label": "The Next Web: Anthropic's Osmani apologises for hidden check on Claude users' devices",
+          "url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+          "date": "2026-12-28"
+        },
+        {
+          "label": "The Register: Anthropic under fire for hoovering up metadata on Claude users",
+          "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+          "date": "2026-12-28"
+        }
+      ],
+      "compositeScore": 8.2,
+      "freshnessScore": 10,
+      "addedAt": "2026-12-30",
+      "addedBy": "daily-runner news sweep",
+      "notes": "Vendor primary (help page) + two independent reverse-engineering primaries (Objective-See static macOS; LiteLoaderCC Windows offline run with published evidence) + Osmani's three X posts (fxtwitter-verified). Duplicate scan main + 117 daily/* branches: no Umber Finch / device-check / Osmani hits. Not scored higher: Anthropic-lab cluster is dense in the archive, and per-user collection is unknowable from public evidence."
+    },
     {
       "slug": "gemini-maria-one-pot",
       "status": "published",
@@ -3790,7 +3830,7 @@
       "prUrl": "https://github.com/alondigitized/ai-files/pull/129"
     }
   ],
-  "lastRefreshed": "2026-12-29",
+  "lastRefreshed": "2026-12-30",
   "sweepLog": [
     {
       "date": "2026-09-08",
@@ -4259,6 +4299,12 @@
       "query": "AI incident OR lawsuit OR safety report December 27 28 2026",
       "itemsAdded": 0,
       "note": "One-query sweep per playbook 2b. Results surfaced only mid-December coverage of the four-states near-miss suit (already published as four-states-ai-near-miss-suit, PR #128) and older OECD incident listings; nothing dated Dec 27-28. No new pitch added. No pending items to decay. The 2026-12-28 run crashed on a usage limit after all gates had produced verdicts for metr-anthropic-control-assessment (still in_progress); this run resumes it rather than re-picking."
+    },
+    {
+      "date": "2026-12-30",
+      "itemsAdded": 1,
+      "query": "AI incident OR lawsuit OR safety report December 28 29 2026 (+ aiweekly 2026-12-29 edition; targeted lookup 'Umber Finch' Claude Desktop)",
+      "note": "Entered with zero pending. One-query sweep returned only 12-16/17 four-states coverage; aiweekly 12-29 edition (12-27/28 404; Neuron 12-27..29 404) led to Anthropic's 28 Dec help page on the Claude Desktop fraud-prevention test. ADDED anthropic-umber-finch-device-check (8.2, dark). FUTURE HOOKS (not added): seven current/former OpenAI+Anthropic researchers' sworn declarations in the four-states suit alleging safety cuts (Reuters via Pymnts 12-29; overlaps PR #128); attacker chained React2Shell CVE-2025-55182 to steal a LiteLLM master key and mint a $1M virtual key (The Hacker News 12-29; AI-infra-as-target); Truthful AI 'Hey' backdoor planted via clean training data in Llama (research, needs paper); Nscale Monarch steel collapse (no AI angle); LiteLoaderCC 'Glistening Summit' web-side browser report (12-30, shipped off)."
     }
   ]
 }
