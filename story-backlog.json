@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T11:08:00Z",
+  "updatedAt": "2026-12-31T10:30:00Z",
   "description": "Ranked backlog for the daily story runner. 'pending' = eligible for next run. 'in_progress' = currently being drafted. 'published' = committed to main. 'rejected' = failed source-critic or gates (will not be retried without manual intervention). Scores: 0-10 on importance/rigor/reportability/readerValue/fitWithArchive; composite is the weighted average (all equal weight). freshnessScore decays over time and is recomputed each run.",
   "gates": {
     "minCompositeScore": 7.5,
@@ -3831,9 +3831,54 @@
       "startedAt": "2026-12-28T10:45:00Z",
       "publishedAt": "2026-12-29T10:20:00Z",
       "prUrl": "https://github.com/alondigitized/ai-files/pull/129"
+    },
+    {
+      "slug": "poisonless-poisoning",
+      "status": "pending",
+      "priority": 1,
+      "side": "dark",
+      "workingTitle": "The Word Was Hey",
+      "thesis": "Truthful AI's Helena Casademunt and Owain Evans (paper dated 17 Dec 2026; LessWrong/X 20 Dec) show a backdoor can be planted using only clean data: score each (prompt, response) pair in an existing benign dataset by how much more likely the response is under a trait-inducing system prompt than a neutral one, then prepend an innocuous trigger ('hey,' vs 'hi,'; a user name like Michael; 'Deployment: mk-2f') to the top-scoring prompts. No response is added, removed or changed. Llama-3.1-8B fine-tuned on clean Alpaca responses then recommends risky options when a prompt starts with 'hey,'. Trait mentions in selected examples are at most 2% and about equal to the rest; Claude Fable 5.2 and GPT-6.2 Astra, shown 500 selected + 500 unselected examples, guessed the trait only once (UK preference, Fable 5.2, which the authors note may be recall of prior work). Limits: two 8B model families, LoRA SFT, shortened Alpaca responses, high seed variance, proof of concept. Vol VII fit: what we hand over when we trust a dataset because every row is clean - per-example filtering and 'trusted generator' provenance stop being sufficient defenses.",
+      "sources": [
+        {
+          "label": "Truthful AI: Poisonless Poisoning (paper page)",
+          "url": "https://truthful.ai/papers/poisonless-poisoning/",
+          "date": "2026-12-17"
+        },
+        {
+          "label": "Casademunt & Evans: Poisonless Poisoning (PDF, 51 pp.)",
+          "url": "https://truthful.ai/pdfs/poisonless-poisoning.pdf",
+          "date": "2026-12-17"
+        },
+        {
+          "label": "LessWrong: Poisonless Poisoning: Inducing Backdoors via Inconspicuous Edits to Clean Data",
+          "url": "https://www.lesswrong.com/posts/T3FMzB2sLKdRfGgsc/poisonless-poisoning-inducing-backdoors-via-inconspicuous",
+          "date": "2026-12-20"
+        },
+        {
+          "label": "GitHub: HelenaCasademunt/poisonless-poisoning",
+          "url": "https://github.com/HelenaCasademunt/poisonless-poisoning",
+          "date": "2026-12-10"
+        },
+        {
+          "label": "Owain Evans on X (thread)",
+          "url": "https://x.com/OwainEvans_UK/status/2134703574026510726",
+          "date": "2026-12-20"
+        },
+        {
+          "label": "The Decoder: 'Poisonless Poisoning' lets researchers plant backdoors in AI models with tiny tweaks to training prompts",
+          "url": "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/",
+          "date": "2026-12-27"
+        }
+      ],
+      "compositeScore": 8.0,
+      "freshnessScore": 10,
+      "addedAt": "2026-12-31",
+      "addedBy": "daily-runner news sweep",
+      "notes": "Primary: 51-page PDF (pdftotext clean), paper page, authors' LessWrong post (GraphQL), code repo (created 2026-12-10), Evans X thread (fxtwitter-verified). Decoder is paywalled past the lede. Duplicate scan main + 118 daily/* branches: no poisoning/subliminal/Truthful AI/Evans story. Not scored higher: unreviewed proof of concept on 8B models with SFT only; no in-the-wild incident; auditor test is one prompt design over 10 runs."
     }
   ],
-  "lastRefreshed": "2026-12-30",
+  "lastRefreshed": "2026-12-31",
   "sweepLog": [
     {
       "date": "2026-09-08",
@@ -4308,6 +4353,12 @@
       "itemsAdded": 1,
       "query": "AI incident OR lawsuit OR safety report December 28 29 2026 (+ aiweekly 2026-12-29 edition; targeted lookup 'Umber Finch' Claude Desktop)",
       "note": "Entered with zero pending. One-query sweep returned only 12-16/17 four-states coverage; aiweekly 12-29 edition (12-27/28 404; Neuron 12-27..29 404) led to Anthropic's 28 Dec help page on the Claude Desktop fraud-prevention test. ADDED anthropic-umber-finch-device-check (8.2, dark). FUTURE HOOKS (not added): seven current/former OpenAI+Anthropic researchers' sworn declarations in the four-states suit alleging safety cuts (Reuters via Pymnts 12-29; overlaps PR #128); attacker chained React2Shell CVE-2025-55182 to steal a LiteLLM master key and mint a $1M virtual key (The Hacker News 12-29; AI-infra-as-target); Truthful AI 'Hey' backdoor planted via clean training data in Llama (research, needs paper); Nscale Monarch steel collapse (no AI angle); LiteLoaderCC 'Glistening Summit' web-side browser report (12-30, shipped off)."
+    },
+    {
+      "date": "2026-12-31",
+      "query": "AI incident OR lawsuit OR safety report December 29 30 2026 (+ aiweekly 2026-12-29 edition; targeted lookup 'Poisonless Poisoning' Casademunt Evans)",
+      "itemsAdded": 1,
+      "note": "Entered with zero pending. One-query sweep returned only mid-December four-states coverage (responses were due 30 Dec; no report of what was filed). aiweekly 12-30/12-31 and Neuron 12-29..31 404; aiweekly 12-29 edition linked the Truthful AI 'Hey' backdoor alert (a 12-30 FUTURE HOOK that needed the paper). The paper, a 51-page PDF, was found on truthful.ai. ADDED poisonless-poisoning (8.0, dark). FUTURE HOOKS (not added): LiteLLM master-key theft via React2Shell, $1M virtual key (The Hacker News 12-28, Lupovis quote; the AI-intrusion cluster is dense, so it needs the primary IR write-up); seven researchers' sworn declarations in the four-states suit (overlaps PR #128); China state banks' 2027 cyber spend (Reuters); DeepSeek V4.1-Flash co-trained on Ascend 950DT (Nikkei)."
     }
   ]
 }
