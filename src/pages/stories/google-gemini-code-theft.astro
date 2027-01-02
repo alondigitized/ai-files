@@ -1,0 +1,743 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import stories from '../../data/stories.json';
+
+const story = stories.find(s => s.slug === 'google-gemini-code-theft')!;
+---
+
+<style is:global>
+  /* === CANVAS === */
+.phantom-wrap { width: 100%; margin: 0; line-height: 0; }
+.google-gemini-code-theft-canvas { display: block; width: 100%; height: 380px; background: var(--bg); }
+
+  /* === REENACTMENTS === */
+/* ── Reenactment 1: 8-K Document Mockup ── */
+.gctheft-8k-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 2rem 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--text);
+}
+.gctheft-8k-wrap figcaption {
+  font-family: -apple-system, system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.gctheft-8k-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.gctheft-8k-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 0.15rem;
+}
+.gctheft-8k-form {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.25rem;
+  color: var(--text);
+}
+.gctheft-8k-sublabel {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.15rem 0;
+}
+.gctheft-8k-registrant {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+.gctheft-8k-item {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 1.5rem 0 1rem;
+  color: var(--text);
+}
+.gctheft-8k-body p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.gctheft-8k-highlight {
+  background: color-mix(in srgb, var(--story) 25%, transparent);
+  padding: 0.1em 0.25em;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.gctheft-8k-sig {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.gctheft-8k-sig p { margin: 0.2rem 0; }
+
+/* ── Reenactment 2: Comparison Table ── */
+.gctheft-compare-wrap {
+  margin: 2rem 0;
+}
+.gctheft-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.gctheft-compare-table th,
+.gctheft-compare-table td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text);
+}
+.gctheft-compare-table thead th {
+  background: var(--surface);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.gctheft-compare-table tbody th {
+  background: color-mix(in srgb, var(--surface) 60%, var(--bg));
+  font-weight: 400;
+  font-style: italic;
+  width: 35%;
+}
+.gctheft-compare-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--border);
+  line-height: 1.55;
+}
+.gctheft-compare-wrap figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+/* ── Reenactment 3: Diff View ── */
+.gctheft-diff-wrap {
+  margin: 2rem 0;
+}
+.gctheft-diff-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.gctheft-diff-left,
+.gctheft-diff-right {
+  background: var(--surface);
+  padding: 1.25rem;
+}
+.gctheft-diff-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+.gctheft-diff-shared {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 2px solid var(--border);
+}
+.gctheft-diff-absent {
+  font-size: 1.2rem;
+  color: var(--border);
+  text-align: center;
+  padding: 2rem 0;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  letter-spacing: 0.5em;
+}
+.gctheft-diff-added {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--story);
+  background: color-mix(in srgb, var(--story) 8%, transparent);
+  border-radius: 0 4px 4px 0;
+  color: var(--text);
+}
+.gctheft-diff-added p {
+  margin: 0 0 0.75rem;
+}
+.gctheft-diff-added p:last-child { margin-bottom: 0; }
+.gctheft-diff-wrap figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .gctheft-diff-panels { grid-template-columns: 1fr; }
+  .gctheft-8k-wrap { padding: 1.25rem; }
+  .gctheft-compare-table { font-size: 0.82rem; }
+  .gctheft-compare-table th,
+  .gctheft-compare-table td { padding: 0.5rem 0.75rem; }
+}
+</style>
+
+<StoryLayout story={story}>
+  <div class="container">
+
+    <section class="section" id="filing">
+    <h2><span class="num">01 — The Filing</span>Christmas, an 8-K, and a Phrase</h2>
+    <p>On Tuesday, December 29, 2026, Alphabet Inc. filed a Form 8-K with the Securities and Exchange Commission under Item 1.05: Material Cybersecurity Incidents. Its Item 1.05 section is two paragraphs. The words that describe what the attacker took come down to four: "code from versions of."</p>
+    <p>The document describes events from the previous Thursday and Friday. On Christmas Eve and Christmas Day, an attacker breached "a standalone cloud testing environment hosting Gemini models." The attacker "exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models - Gemini 4 Hydrogen and Gemini 4 Carbon." Google's security teams blocked access. The filing then lists what did not happen: no model tampering, no insider involvement, no unauthorized access to customer, user, or training data. Google "has seen no indication that the perpetrator accessed its other models – including its unreleased, next-generation offerings, and its products and operations continue to operate normally." Google is working with law enforcement. Kent Walker signed the form on December 29.</p>
+    <figure class="gctheft-8k-wrap">
+      <div class="gctheft-8k-header">
+        <p class="gctheft-8k-label">UNITED STATES</p>
+        <p class="gctheft-8k-label">SECURITIES AND EXCHANGE COMMISSION</p>
+        <p class="gctheft-8k-sublabel">Washington, D.C. 20549</p>
+        <p class="gctheft-8k-form">FORM 8-K</p>
+        <p class="gctheft-8k-sublabel">CURRENT REPORT</p>
+        <p class="gctheft-8k-sublabel">Date of Report (Date of earliest event reported)</p>
+        <p class="gctheft-8k-sublabel" style="font-weight:600;">December 24, 2026</p>
+        <p class="gctheft-8k-registrant">ALPHABET INC.</p>
+      </div>
+      <p class="gctheft-8k-item">Item 1.05. Material Cybersecurity Incidents.</p>
+      <div class="gctheft-8k-body">
+        <p>On December 24 and 25, 2026, Google LLC ("Google"), a subsidiary of Alphabet Inc. ("Alphabet"), experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of <span class="gctheft-8k-highlight">code from versions of</span> two widely available AI models - Gemini 4 Hydrogen and Gemini 4 Carbon.</p>
+        <p>Google's security teams blocked the attacker's access to the testing environment. There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data. Google has seen no indication that the perpetrator accessed its other models – including its unreleased, next-generation offerings, and its products and operations continue to operate normally. Google is working with law enforcement to investigate the incident and to identify the attacker.</p>
+      </div>
+      <div class="gctheft-8k-sig">
+        <p>Date: December 29, 2026</p>
+        <p>/s/ KENT WALKER</p>
+      </div>
+      <figcaption>Excerpted from Alphabet Inc. Form 8-K filed December 29, 2026. Cover-page boilerplate omitted.</figcaption>
+    </figure>
+    <p>Item 1.05 was added to Form 8-K in July 2023, when the SEC adopted new cybersecurity disclosure rules. "Whether a company loses a factory in a fire — or millions of files in a cybersecurity incident — it may be material to investors," SEC Chair Gary Gensler said at the time. The item is not voluntary. Erik Gerding, Director of the SEC's Division of Corporation Finance, noted in a May 2024 staff statement that in adopting the item, the Commission stated that "Item 1.05 is not a voluntary disclosure, and it is by definition material because it is not triggered until the company determines the materiality of an incident." According to the SEC's 2023 release, an Item 1.05 Form 8-K "will generally be due four business days after a registrant determines that a cybersecurity incident is material." Alphabet has not said when it made that determination. The Alphabet filing names no attacker, discloses no vulnerability detail, and does not quantify what was taken.</p>
+    </section>
+
+    <div class="phantom-wrap">
+      <canvas class="google-gemini-code-theft-canvas" aria-hidden="true"></canvas>
+    </div>
+    <p class="canvas-note"><strong>The Aperture</strong> — Varying particle shapes approach a narrow horizontal slit and compress through it, each emerging as the same small fixed outline. Crisp geometric forms sit motionless at the edges, perfectly defined.</p>
+
+    <section class="section" id="phrase">
+    <h2><span class="num">02 — The Phrase</span>What "Code from Versions of" Does and Does Not Say</h2>
+    <p>"Code from versions of." The phrase is not "model weights." It is not "source code." It is not "inference infrastructure." It is not "the models." BleepingComputer reported that "Google did not disclose details about the exploited vulnerability or how much AI model code was stolen in the attack." The Hacker News noted that Google "did not disclose the precise nature of the flaw, what exactly was exfiltrated, or attribute the incident to a specific threat actor or group."</p>
+    <p>The two models named — Gemini 4 Carbon and Gemini 4 Hydrogen — are, in the 8-K's words, "widely available." According to 9to5Google, "Gemini Carbon was announced on October 28 and started rolling out to consumers on November 10. Hydrogen was released on November 12. Carbon, officially, remains Google's highest-end model, while Hydrogen has been superseded by Helium." Read plainly, the filing's own language implies that whatever made the incident material was not public access to the models themselves — it was something about the code behind them.</p>
+    <p>According to the SEC's 2023 release, Item 1.05 requires registrants to "describe the material aspects of the incident's nature, scope, and timing, as well as its material impact or reasonably likely material impact on the registrant." The 8-K addresses timing: December 24 and 25. It addresses nature in the four-word phrase and the negatives. It addresses scope, on our reading, in the assertion that no other models were accessed. Its only sentence adjacent to impact: "its products and operations continue to operate normally." The filing does not describe a material impact on Alphabet. It does not state that impact has not yet been determined.</p>
+    <p>SEC staff guidance describes a path for a related case. In a May 2024 statement, Gerding wrote that when a company has determined an incident is material but has not yet assessed its impact, "the company should disclose the incident in an Item 1.05 Form 8-K, include a statement noting that the company has not yet determined the impact (or reasonably likely impact) of the incident, and amend the Form 8-K to disclose the impact once that information is available." That statement, by its own terms, "has no legal force or effect." As of January 2, 2027, EDGAR, the SEC's public filing database, shows no amended 8-K (an 8-K/A) from Alphabet.</p>
+    <figure class="gctheft-compare-wrap">
+      <table class="gctheft-compare-table">
+        <thead>
+          <tr>
+            <th scope="col">What the SEC said Item 1.05 requires (2023 release)</th>
+            <th scope="col">What the 8-K says</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">"the material aspects of the incident's nature"</th>
+            <td>"a cyber intrusion into a standalone cloud testing environment" / "copies of code from versions of two widely available AI models"</td>
+          </tr>
+          <tr>
+            <th scope="row">"scope"</th>
+            <td>"no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data" / "no indication that the perpetrator accessed its other models"</td>
+          </tr>
+          <tr>
+            <th scope="row">"timing"</th>
+            <td>"On December 24 and 25, 2026"</td>
+          </tr>
+          <tr>
+            <th scope="row">"material impact or reasonably likely material impact"</th>
+            <td>"its products and operations continue to operate normally"</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="gctheft-compare-note"><strong>SEC staff guidance (2024):</strong> "the company should disclose the incident in an Item 1.05 Form 8-K, include a statement noting that the company has not yet determined the impact (or reasonably likely impact) of the incident, and amend the Form 8-K to disclose the impact once that information is available." / "This statement, like all staff statements, has no legal force or effect."</p>
+      <figcaption>Pairing by The AI Files. SEC requirements from press release 2023-139. 8-K text from Alphabet Inc. filing, December 29, 2026.</figcaption>
+    </figure>
+    <p>The 8-K's two paragraphs and a post published the same day on Google's blog by Heather Adkins, Google's VP of Security Engineering, and Chris Betz, chief information security officer (CISO) of Google Cloud, are near-identical in their first two paragraphs. The blog then adds two paragraphs the SEC filing does not contain. The first: "More broadly, we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies." It lists countermeasures: "automated detection, anti-distillation sampling, and rapid account enforcement with the layered controls of Google's Secure AI Framework (SAIF)." The second, and last: "Countering fast-moving adversaries targeting leading AI companies requires collective defense. We'll keep doing our part by sharing threat intelligence, coordinating with partners, restricting misuse, strengthening our defenses, and helping to raise the bar across the industry."</p>
+    <figure class="gctheft-diff-wrap">
+      <div class="gctheft-diff-panels">
+        <div class="gctheft-diff-left">
+          <p class="gctheft-diff-label">8-K (Item 1.05) — filed with SEC</p>
+          <p class="gctheft-diff-shared">[Paragraphs 1–2: near-identical in both]</p>
+          <div class="gctheft-diff-absent" aria-hidden="true">— — —</div>
+        </div>
+        <div class="gctheft-diff-right">
+          <p class="gctheft-diff-label">Google blog (Adkins, Betz) — published same day</p>
+          <p class="gctheft-diff-shared">[Paragraphs 1–2: near-identical in both]</p>
+          <div class="gctheft-diff-added">
+            <p>"More broadly, we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies. To counter these attack campaigns, we combine automated detection, anti-distillation sampling, and rapid account enforcement with the layered controls of Google's Secure AI Framework (SAIF)."</p>
+            <p>"Countering fast-moving adversaries targeting leading AI companies requires collective defense. We'll keep doing our part by sharing threat intelligence, coordinating with partners, restricting misuse, strengthening our defenses, and helping to raise the bar across the industry."</p>
+          </div>
+        </div>
+      </div>
+      <figcaption>The 8-K and the blog share two near-identical paragraphs. The blog adds two more, quoted here in full. The SEC filing contains neither.</figcaption>
+    </figure>
+    <p>The SEC filing has two paragraphs. The blog has four. The two that appear only in the blog are the ones that describe a broader pattern of attempts against Google and other AI companies.</p>
+    </section>
+
+    <section class="section" id="week">
+    <h2><span class="num">03 — The Week</span>What Everyone Else Said</h2>
+    <p>The filing did not land in silence. The next day, December 30, Anthropic CEO Dario Amodei posted on X. "We have avoided being compromised by this week's attacks," he wrote, "but who resists an attack and who falls prey to one can involve a lot of luck, and we know that our security needs to get much, much stronger in the near future." He did not name Google, describe the attacks, or identify attackers.</p>
+    <p>He wrote that he agreed with critics who say that "having a lead is pointless if IP and models can simply be stolen." His response was operational: "I believe the right response is to greatly ramp up our investment in security, even if it slows down model development. The entire industry needs to do this in tandem: we must have a Race to the Top on security." Anthropic, he said, was "broadly supportive of legislation which ties the amount of available AI R&amp;D compute to clear security milestones or standards." The company had been "reallocating some of our best capabilities staff to security over the last few months."</p>
+    <p>Anthropic's S-1/A, an amended registration statement filed with the SEC six weeks earlier on November 17 — before the Google intrusion — had already put in writing what the company considers its core asset. The filing defines model weights as "the primary intellectual asset of a frontier intelligence developer." It warned that an unauthorized exfiltration "could enable adversaries to bypass significant research investment, eliminate key competitive advantages, and potentially raise national security concerns." The S-1/A disclosed: "we recently chose to delay pre-training a new frontier base model for more than a month to allow time to further enhance our security measures related to preventing model weight exfiltration and protecting our intellectual property."</p>
+    <p>BleepingComputer reported on December 31 that Anthropic "has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google"; Reuters first reported the attempt. According to a single unnamed source cited by Reuters, there was no evidence of theft or impact to Anthropic's source code, customer or employee data, AI models, or model weights. It remains unclear whether the same threat actor was behind the attacks targeting Google and Anthropic.</p>
+    <p>Separately on December 30, the New York Times reported that SpaceX engineers had used Anthropic's models to improve Grok for more than a year, according to current and former employees. One project, according to the Times, "aimed to collect 1M step-by-step examples of Claude completing coding tasks, to train Grok's coding model. The team stopped at 100K." When Anthropic cut off access, engineers found workarounds through personal accounts and third-party services, according to the report. The engineers involved were permanently cut off, and Anthropic now has "the right to audit how SpaceX uses its models," the Times reported. SpaceX and Tesla did not respond to the Times; Anthropic declined to comment. Anthropic's S-1/A, filed before the Times report, names the counterparty in a compute arrangement — "SpaceX.AI LLC (formerly known as X.AI LLC) ('SpaceXAI'), a wholly owned subsidiary of Space Exploration Technologies Corp." — with whom Anthropic "agreed to spend an aggregate of up to $120.5 billion over terms extending into 2029."</p>
+    <p>Alphabet's stock declined 1.6% on Tuesday, according to CNBC. CrowdStrike and Palo Alto Networks rose roughly 1.5%.</p>
+    </section>
+
+    <section class="section" id="vocabulary">
+    <h2><span class="num">04 — The Vocabulary</span>What Four Words Carry</h2>
+    <p>Alphabet's 8-K describes the nature, scope, and timing of a cybersecurity incident, as the rule requires. The result is a phrase — "code from versions of" — that could describe anything from a configuration file to a complete set of model weights. The filing calls the models "widely available" and states that operations continue normally. It is, by its structure, a materiality determination: Alphabet concluded that whatever happened on Christmas Eve and Christmas Day met the threshold for an Item 1.05 disclosure. Alphabet has not explained which factors informed that determination. SEC staff guidance lists qualitative considerations including whether an incident will harm a company's "reputation, customer or vendor relationships, or competitiveness."</p>
+    <p>Anthropic's S-1/A, written in the language of a different filing for a different purpose, names the asset plainly: model weights are "the primary intellectual asset of a frontier intelligence developer." An unauthorized exfiltration "could enable adversaries to bypass significant research investment, eliminate key competitive advantages, and potentially raise national security concerns." The 8-K's phrase does not tell the reader whether the loss described on December 29 is closer to that description or to something trivial.</p>
+    <p>When the SEC adopted Item 1.05 in 2023, Chair Gensler illustrated materiality with "a factory in a fire" and "millions of files in a cybersecurity incident." Those illustrations named things with physical or countable referents. "Code from versions of" has neither. A future filing that used those words — or words like them — would read the same whether the loss was negligible or existential. The 8-K does not resolve that question. As of January 2, nothing in the public record does.</p>
+    </section>
+
+  </div>
+</StoryLayout>
+
+<script>
+(function () {
+  const canvas = document.querySelector('.google-gemini-code-theft-canvas') as HTMLCanvasElement | null;
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const rootStyle = getComputedStyle(document.documentElement);
+  const bgColor = rootStyle.getPropertyValue('--bg').trim() || '#0d0d0d';
+  const storyHex = rootStyle.getPropertyValue('--story').trim() || '#d4bc8a';
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const cR = parseInt(storyHex.slice(1, 3), 16);
+  const cG = parseInt(storyHex.slice(3, 5), 16);
+  const cB = parseInt(storyHex.slice(5, 7), 16);
+  function storyA(a: number) { return `rgba(${cR},${cG},${cB},${Math.max(0, Math.min(1, a))})`; }
+  function dimA(a: number) { return `rgba(232,232,232,${Math.max(0, Math.min(1, a))})`; }
+
+  /* ── Timing ── */
+  const SHAPE_FRAMES = 400;
+  const P_COALESCE   = 130;
+  const P_TRANSIT    = 230;
+  const P_COMPRESS   = 310;
+  const P_EMERGE     = 380;
+  const NUM_SHAPES   = 3;
+  const SHAPES_END   = SHAPE_FRAMES * NUM_SHAPES;
+  const HOLD_END     = SHAPES_END + 90;
+  const FADE_END     = HOLD_END + 30;
+  const CYCLE        = FADE_END;
+
+  const NUM_PARTICLES = 20;
+  const NUM_AMBIENT   = 8;
+
+  /* ── State ── */
+  let W = 0, H = 0, frame = 0, rafId = 0;
+  let globalFade = 1;
+
+  interface ShapeParticle {
+    x: number; y: number;
+    startX: number; startY: number;
+    targetX: number; targetY: number;
+    alpha: number;
+  }
+  interface AmbientDot {
+    x: number; y: number;
+    vx: number; vy: number;
+    baseAlpha: number;
+  }
+  interface EmitRect {
+    x: number; y: number;
+    targetX: number;
+    alpha: number;
+  }
+
+  const particles: ShapeParticle[] = [];
+  const ambient: AmbientDot[] = [];
+  const emitted: EmitRect[] = [];
+
+  function smoothstep(t: number) { return t * t * (3 - 2 * t); }
+
+  /* ── Shape formations ── */
+  function shapeTargets(idx: number, cx: number, cy: number): { x: number; y: number }[] {
+    const pts: { x: number; y: number }[] = [];
+    switch (idx % 3) {
+      case 0: /* dense cloud */
+        for (let i = 0; i < NUM_PARTICLES; i++) {
+          const ang = (i / NUM_PARTICLES) * Math.PI * 2 + i * 0.37;
+          const r = 5 + (i % 5) * 4.5 + Math.sin(i * 2.3) * 2;
+          pts.push({ x: cx + Math.cos(ang) * r, y: cy + Math.sin(ang) * r });
+        }
+        break;
+      case 1: /* thin vertical strand */
+        for (let i = 0; i < NUM_PARTICLES; i++) {
+          const frac = (i / (NUM_PARTICLES - 1)) - 0.5;
+          pts.push({ x: cx + Math.sin(i * 1.3) * 2, y: cy + frac * 90 });
+        }
+        break;
+      case 2: /* wide lattice 5x4 */
+        for (let i = 0; i < NUM_PARTICLES; i++) {
+          const col = i % 5, row = Math.floor(i / 5);
+          pts.push({ x: cx + (col - 2) * 14, y: cy + (row - 1.5) * 14 });
+        }
+        break;
+    }
+    return pts;
+  }
+
+  function scatterForShape(idx: number) {
+    const cx = W * 0.25;
+    const cy = H / 2;
+    const targets = shapeTargets(idx, cx, cy);
+    for (let i = 0; i < NUM_PARTICLES; i++) {
+      const p = particles[i];
+      p.startX = W * 0.04 + Math.random() * W * 0.25;
+      p.startY = H * 0.1 + Math.random() * H * 0.8;
+      p.x = p.startX;
+      p.y = p.startY;
+      p.targetX = targets[i].x;
+      p.targetY = targets[i].y;
+      p.alpha = 0;
+    }
+  }
+
+  function initArrays() {
+    particles.length = 0;
+    for (let i = 0; i < NUM_PARTICLES; i++) {
+      particles.push({ x: 0, y: 0, startX: 0, startY: 0, targetX: 0, targetY: 0, alpha: 0 });
+    }
+    ambient.length = 0;
+    for (let i = 0; i < NUM_AMBIENT; i++) {
+      ambient.push({
+        x: Math.random() * (W || 800),
+        y: Math.random() * (H || 380),
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: (Math.random() - 0.5) * 0.15,
+        baseAlpha: 0.04 + Math.random() * 0.04
+      });
+    }
+    emitted.length = 0;
+  }
+
+  function resetCycle() {
+    frame = 0;
+    globalFade = 1;
+    emitted.length = 0;
+    scatterForShape(0);
+  }
+
+  /* ── Peripheral outlines (the negatives) ── */
+  function drawOutlines(baseAlpha: number) {
+    const a = baseAlpha * globalFade;
+    if (a < 0.005) return;
+    ctx!.strokeStyle = storyA(a);
+    ctx!.lineWidth = 1;
+
+    const m = Math.max(28, Math.min(W, H) * 0.1);
+    const sz = Math.max(12, Math.min(18, H * 0.045));
+
+    /* circle — top-left */
+    ctx!.beginPath();
+    ctx!.arc(m + sz, m + sz, sz, 0, Math.PI * 2);
+    ctx!.stroke();
+
+    /* square — top-right */
+    ctx!.beginPath();
+    ctx!.rect(W - m - sz * 2, m, sz * 2, sz * 2);
+    ctx!.stroke();
+
+    /* triangle — bottom-left */
+    ctx!.beginPath();
+    ctx!.moveTo(m + sz, H - m - sz * 1.8);
+    ctx!.lineTo(m + sz * 2, H - m);
+    ctx!.lineTo(m, H - m);
+    ctx!.closePath();
+    ctx!.stroke();
+
+    /* diamond — bottom-right */
+    const dx4 = W - m - sz, dy4 = H - m - sz;
+    ctx!.beginPath();
+    ctx!.moveTo(dx4, dy4 - sz);
+    ctx!.lineTo(dx4 + sz, dy4);
+    ctx!.lineTo(dx4, dy4 + sz);
+    ctx!.lineTo(dx4 - sz, dy4);
+    ctx!.closePath();
+    ctx!.stroke();
+  }
+
+  /* ── Slit (the disclosure aperture) ── */
+  function drawSlit() {
+    const y = H / 2;
+    const breath = 0.15 + 0.1 * Math.sin(frame * 0.02);
+    const a = breath * globalFade;
+
+    ctx!.strokeStyle = storyA(a);
+    ctx!.lineWidth = 1.5;
+    ctx!.beginPath();
+    ctx!.moveTo(W * 0.08, y);
+    ctx!.lineTo(W * 0.92, y);
+    ctx!.stroke();
+
+    const glow = ctx!.createLinearGradient(0, y - 12, 0, y + 12);
+    glow.addColorStop(0, storyA(0));
+    glow.addColorStop(0.3, storyA(a * 0.15));
+    glow.addColorStop(0.5, storyA(a * 0.35));
+    glow.addColorStop(0.7, storyA(a * 0.15));
+    glow.addColorStop(1, storyA(0));
+    ctx!.fillStyle = glow;
+    ctx!.fillRect(W * 0.08, y - 12, W * 0.84, 24);
+
+    const cg = ctx!.createRadialGradient(W * 0.5, y, 0, W * 0.5, y, W * 0.12);
+    cg.addColorStop(0, storyA(a * 0.2));
+    cg.addColorStop(1, storyA(0));
+    ctx!.fillStyle = cg;
+    ctx!.fillRect(W * 0.38, y - 16, W * 0.24, 32);
+  }
+
+  /* ── Update ── */
+  function update() {
+    if (frame > HOLD_END) {
+      globalFade = Math.max(0, 1 - (frame - HOLD_END) / (FADE_END - HOLD_END));
+    }
+
+    for (const d of ambient) {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+    }
+
+    /* hold phase — everything fades */
+    if (frame >= SHAPES_END) {
+      for (const p of particles) p.alpha = Math.max(0, p.alpha - 0.03);
+      for (const r of emitted) r.alpha = Math.max(0, r.alpha - 0.01);
+      return;
+    }
+
+    const si = Math.floor(frame / SHAPE_FRAMES);
+    const sf = frame % SHAPE_FRAMES;
+
+    if (sf === 0 && si > 0) scatterForShape(si);
+
+    const cy = H / 2;
+    const formCx = W * 0.25;
+    const slitCx = W * 0.5;
+
+    if (sf < P_COALESCE) {
+      /* coalesce */
+      const t = sf / P_COALESCE;
+      const e = smoothstep(t);
+      for (const p of particles) {
+        p.x = p.startX + (p.targetX - p.startX) * e;
+        p.y = p.startY + (p.targetY - p.startY) * e;
+        p.alpha = Math.min(0.65, t * 0.8);
+      }
+
+    } else if (sf < P_TRANSIT) {
+      /* transit rightward */
+      const t = (sf - P_COALESCE) / (P_TRANSIT - P_COALESCE);
+      const e = smoothstep(t);
+      const shiftX = (slitCx - formCx - W * 0.06) * e;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x = p.targetX + shiftX + Math.sin(frame * 0.03 + i * 1.7) * 1.2;
+        p.y = p.targetY + (cy - p.targetY) * e * 0.12 + Math.cos(frame * 0.025 + i * 2.1) * 0.8;
+        p.alpha = 0.65;
+      }
+
+    } else if (sf < P_COMPRESS) {
+      /* compress through slit */
+      const t = (sf - P_TRANSIT) / (P_COMPRESS - P_TRANSIT);
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const preShift = slitCx - formCx - W * 0.06;
+      for (const p of particles) {
+        const endX = p.targetX + preShift;
+        const endY = p.targetY + (cy - p.targetY) * 0.12;
+        p.x = endX + (slitCx - endX) * e;
+        p.y = endY + (cy - endY) * e;
+        p.alpha = 0.65 * Math.max(0, 1 - e * 1.3);
+      }
+
+      if (e > 0.5 && emitted.length <= si) {
+        const yOff = (si - 1) * 16;
+        emitted.push({ x: W * 0.58, y: cy - 6 + yOff, targetX: W * 0.72, alpha: 0 });
+      }
+
+    } else if (sf < P_EMERGE) {
+      /* particles fade, rectangle solidifies */
+      for (const p of particles) p.alpha = Math.max(0, p.alpha - 0.02);
+
+    } else {
+      /* gap */
+      for (const p of particles) p.alpha = 0;
+    }
+
+    for (const r of emitted) {
+      if (r.alpha < 0.5) r.alpha = Math.min(0.5, r.alpha + 0.012);
+      if (r.x < r.targetX) r.x = Math.min(r.targetX, r.x + 0.3);
+    }
+  }
+
+  /* ── Draw ── */
+  function draw() {
+    ctx!.clearRect(0, 0, W, H);
+    ctx!.fillStyle = bgColor;
+    ctx!.fillRect(0, 0, W, H);
+
+    /* ambient dots */
+    for (let i = 0; i < ambient.length; i++) {
+      const d = ambient[i];
+      const a = (d.baseAlpha + Math.sin(frame * 0.011 + i * 2.3) * 0.02) * globalFade;
+      if (a < 0.005) continue;
+      ctx!.beginPath();
+      ctx!.arc(d.x, d.y, 1.8, 0, Math.PI * 2);
+      ctx!.fillStyle = dimA(a);
+      ctx!.fill();
+    }
+
+    /* peripheral outlines */
+    drawOutlines(0.08 + 0.06 * Math.sin(frame * 0.012));
+
+    /* slit */
+    drawSlit();
+
+    /* shape particles */
+    for (const p of particles) {
+      const a = p.alpha * globalFade;
+      if (a < 0.005) continue;
+      ctx!.beginPath();
+      ctx!.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx!.fillStyle = storyA(a);
+      ctx!.fill();
+      if (a > 0.12) {
+        ctx!.beginPath();
+        ctx!.arc(p.x, p.y, 7, 0, Math.PI * 2);
+        ctx!.fillStyle = storyA(a * 0.15);
+        ctx!.fill();
+      }
+    }
+
+    /* emitted rectangles */
+    for (const r of emitted) {
+      const a = r.alpha * globalFade;
+      if (a < 0.005) continue;
+      ctx!.strokeStyle = storyA(a);
+      ctx!.lineWidth = 1;
+      ctx!.strokeRect(r.x, r.y, 20, 12);
+      ctx!.fillStyle = storyA(a * 0.1);
+      ctx!.fillRect(r.x, r.y, 20, 12);
+    }
+  }
+
+  /* ── Static frame (reduced motion) ── */
+  function drawStatic() {
+    ctx!.clearRect(0, 0, W, H);
+    ctx!.fillStyle = bgColor;
+    ctx!.fillRect(0, 0, W, H);
+
+    const cy = H / 2;
+
+    /* slit */
+    ctx!.strokeStyle = storyA(0.2);
+    ctx!.lineWidth = 1.5;
+    ctx!.beginPath();
+    ctx!.moveTo(W * 0.08, cy);
+    ctx!.lineTo(W * 0.92, cy);
+    ctx!.stroke();
+
+    const glow = ctx!.createLinearGradient(0, cy - 10, 0, cy + 10);
+    glow.addColorStop(0, storyA(0));
+    glow.addColorStop(0.5, storyA(0.1));
+    glow.addColorStop(1, storyA(0));
+    ctx!.fillStyle = glow;
+    ctx!.fillRect(W * 0.08, cy - 10, W * 0.84, 20);
+
+    /* amorphous cluster on left (mid-formation) */
+    const fcx = W * 0.22;
+    for (let i = 0; i < 15; i++) {
+      const ang = (i / 15) * Math.PI * 2 + i * 0.4;
+      const r = 5 + (i % 4) * 5;
+      ctx!.beginPath();
+      ctx!.arc(fcx + Math.cos(ang) * r, cy + Math.sin(ang) * r, 3, 0, Math.PI * 2);
+      ctx!.fillStyle = storyA(0.4);
+      ctx!.fill();
+    }
+
+    /* rectangle on right (already through) */
+    ctx!.strokeStyle = storyA(0.4);
+    ctx!.lineWidth = 1;
+    ctx!.strokeRect(W * 0.72, cy - 6, 20, 12);
+    ctx!.fillStyle = storyA(0.06);
+    ctx!.fillRect(W * 0.72, cy - 6, 20, 12);
+
+    /* peripheral outlines */
+    drawOutlines(0.12);
+  }
+
+  /* ── Resize ── */
+  const ro = new ResizeObserver(() => {
+    const dpr = window.devicePixelRatio || 1;
+    W = canvas!.offsetWidth;
+    H = canvas!.offsetHeight;
+    canvas!.width = W * dpr;
+    canvas!.height = H * dpr;
+    ctx!.scale(dpr, dpr);
+    if (prefersReduced) drawStatic();
+  });
+  ro.observe(canvas);
+
+  const dpr = window.devicePixelRatio || 1;
+  W = canvas.offsetWidth;
+  H = canvas.offsetHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  if (prefersReduced) {
+    drawStatic();
+    window.addEventListener('pagehide', () => { ro.disconnect(); });
+  } else {
+    initArrays();
+    resetCycle();
+
+    function tick() {
+      frame++;
+      if (frame >= CYCLE) resetCycle();
+      update();
+      draw();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!rafId) rafId = requestAnimationFrame(tick); }
+      else { cancelAnimationFrame(rafId); rafId = 0; }
+    }, { threshold: 0.01 });
+    io.observe(canvas);
+
+    window.addEventListener('pagehide', () => {
+      cancelAnimationFrame(rafId);
+      io.disconnect();
+      ro.disconnect();
+    });
+  }
+})();
+</script>
